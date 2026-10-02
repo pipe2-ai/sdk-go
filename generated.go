@@ -4524,11 +4524,16 @@ func (v *PipelineModelsPipeline_models) GetModel() PipelineModelsPipeline_models
 //
 // columns and relationships of "models"
 type PipelineModelsPipeline_modelsModelModels struct {
-	Slug        string  `json:"slug"`
-	Label       string  `json:"label"`
-	Public_name *string `json:"public_name"`
-	Description string  `json:"description"`
-	Provider    string  `json:"provider"`
+	Slug             string  `json:"slug"`
+	Label            string  `json:"label"`
+	Public_name      *string `json:"public_name"`
+	Description      string  `json:"description"`
+	Long_description *string `json:"long_description"`
+	Provider         string  `json:"provider"`
+	// Pipe2 editorial output-quality score. NULL means not yet assessed.
+	Quality_score *int16 `json:"quality_score"`
+	// An array relationship
+	Capabilities []PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities `json:"capabilities"`
 	// An object relationship
 	Provider_info PipelineModelsPipeline_modelsModelModelsProvider_infoProviders `json:"provider_info"`
 	Icon_url      *string                                                        `json:"icon_url"`
@@ -4548,8 +4553,21 @@ func (v *PipelineModelsPipeline_modelsModelModels) GetPublic_name() *string { re
 // GetDescription returns PipelineModelsPipeline_modelsModelModels.Description, and is useful for accessing the field via an interface.
 func (v *PipelineModelsPipeline_modelsModelModels) GetDescription() string { return v.Description }
 
+// GetLong_description returns PipelineModelsPipeline_modelsModelModels.Long_description, and is useful for accessing the field via an interface.
+func (v *PipelineModelsPipeline_modelsModelModels) GetLong_description() *string {
+	return v.Long_description
+}
+
 // GetProvider returns PipelineModelsPipeline_modelsModelModels.Provider, and is useful for accessing the field via an interface.
 func (v *PipelineModelsPipeline_modelsModelModels) GetProvider() string { return v.Provider }
+
+// GetQuality_score returns PipelineModelsPipeline_modelsModelModels.Quality_score, and is useful for accessing the field via an interface.
+func (v *PipelineModelsPipeline_modelsModelModels) GetQuality_score() *int16 { return v.Quality_score }
+
+// GetCapabilities returns PipelineModelsPipeline_modelsModelModels.Capabilities, and is useful for accessing the field via an interface.
+func (v *PipelineModelsPipeline_modelsModelModels) GetCapabilities() []PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities {
+	return v.Capabilities
+}
 
 // GetProvider_info returns PipelineModelsPipeline_modelsModelModels.Provider_info, and is useful for accessing the field via an interface.
 func (v *PipelineModelsPipeline_modelsModelModels) GetProvider_info() PipelineModelsPipeline_modelsModelModelsProvider_infoProviders {
@@ -4562,6 +4580,19 @@ func (v *PipelineModelsPipeline_modelsModelModels) GetIcon_url() *string { retur
 // GetTranslations returns PipelineModelsPipeline_modelsModelModels.Translations, and is useful for accessing the field via an interface.
 func (v *PipelineModelsPipeline_modelsModelModels) GetTranslations() []PipelineModelsPipeline_modelsModelModelsTranslationsModel_translations {
 	return v.Translations
+}
+
+// PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities includes the requested fields of the GraphQL type model_capabilities.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "model_capabilities"
+type PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities struct {
+	Capability_slug string `json:"capability_slug"`
+}
+
+// GetCapability_slug returns PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities.Capability_slug, and is useful for accessing the field via an interface.
+func (v *PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities) GetCapability_slug() string {
+	return v.Capability_slug
 }
 
 // PipelineModelsPipeline_modelsModelModelsProvider_infoProviders includes the requested fields of the GraphQL type providers.
@@ -9741,7 +9772,12 @@ query PipelineModels ($slug: String!) {
 			label
 			public_name
 			description
+			long_description
 			provider
+			quality_score
+			capabilities {
+				capability_slug
+			}
 			provider_info {
 				label
 			}
