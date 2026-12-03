@@ -58,6 +58,34 @@ func (v *AddAffiliateCodeResponse) GetAdd_affiliate_code() AddAffiliateCodeAdd_a
 	return v.Add_affiliate_code
 }
 
+// ArchiveConversationResponse is returned by ArchiveConversation on success.
+type ArchiveConversationResponse struct {
+	// update single row of the table: "conversations"
+	Update_conversations_by_pk *ArchiveConversationUpdate_conversations_by_pkConversations `json:"update_conversations_by_pk"`
+}
+
+// GetUpdate_conversations_by_pk returns ArchiveConversationResponse.Update_conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *ArchiveConversationResponse) GetUpdate_conversations_by_pk() *ArchiveConversationUpdate_conversations_by_pkConversations {
+	return v.Update_conversations_by_pk
+}
+
+// ArchiveConversationUpdate_conversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type ArchiveConversationUpdate_conversations_by_pkConversations struct {
+	Id          string  `json:"id"`
+	Archived_at *string `json:"archived_at"`
+}
+
+// GetId returns ArchiveConversationUpdate_conversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *ArchiveConversationUpdate_conversations_by_pkConversations) GetId() string { return v.Id }
+
+// GetArchived_at returns ArchiveConversationUpdate_conversations_by_pkConversations.Archived_at, and is useful for accessing the field via an interface.
+func (v *ArchiveConversationUpdate_conversations_by_pkConversations) GetArchived_at() *string {
+	return v.Archived_at
+}
+
 // AssetImportStatusAsset_imports_by_pkAsset_imports includes the requested fields of the GraphQL type asset_imports.
 // The GraphQL type's documentation follows.
 //
@@ -117,11 +145,35 @@ func (v *AssetImportStatusAsset_imports_by_pkAsset_imports) GetFinished_at() *st
 //
 // columns and relationships of "assets"
 type AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets struct {
-	Url string `json:"url"`
+	Url           string   `json:"url"`
+	Type          string   `json:"type"`
+	Thumbnail_url *string  `json:"thumbnail_url"`
+	Duration_sec  *float64 `json:"duration_sec"`
+	Size_bytes    int64    `json:"size_bytes"`
 }
 
 // GetUrl returns AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets.Url, and is useful for accessing the field via an interface.
 func (v *AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets) GetUrl() string { return v.Url }
+
+// GetType returns AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets.Type, and is useful for accessing the field via an interface.
+func (v *AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets) GetType() string {
+	return v.Type
+}
+
+// GetThumbnail_url returns AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets) GetThumbnail_url() *string {
+	return v.Thumbnail_url
+}
+
+// GetDuration_sec returns AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets.Duration_sec, and is useful for accessing the field via an interface.
+func (v *AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets) GetDuration_sec() *float64 {
+	return v.Duration_sec
+}
+
+// GetSize_bytes returns AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets.Size_bytes, and is useful for accessing the field via an interface.
+func (v *AssetImportStatusAsset_imports_by_pkAsset_importsAssetAssets) GetSize_bytes() int64 {
+	return v.Size_bytes
+}
 
 // AssetImportStatusResponse is returned by AssetImportStatus on success.
 type AssetImportStatusResponse struct {
@@ -134,50 +186,132 @@ func (v *AssetImportStatusResponse) GetAsset_imports_by_pk() *AssetImportStatusA
 	return v.Asset_imports_by_pk
 }
 
-type Assets_aggregate_bool_exp struct {
-	Count *Assets_aggregate_bool_exp_count `json:"count"`
+// Boolean expression to filter rows from the table "asset_tag_counts". All fields are combined with a logical 'AND'.
+type Asset_tag_counts_bool_exp struct {
+	And         []Asset_tag_counts_bool_exp `json:"_and"`
+	Not         *Asset_tag_counts_bool_exp  `json:"_not"`
+	Or          []Asset_tag_counts_bool_exp `json:"_or"`
+	Asset_count *Int_comparison_exp         `json:"asset_count"`
+	Tag         *String_comparison_exp      `json:"tag"`
+	Type        *String_comparison_exp      `json:"type"`
 }
 
-// GetCount returns Assets_aggregate_bool_exp.Count, and is useful for accessing the field via an interface.
-func (v *Assets_aggregate_bool_exp) GetCount() *Assets_aggregate_bool_exp_count { return v.Count }
+// GetAnd returns Asset_tag_counts_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetAnd() []Asset_tag_counts_bool_exp { return v.And }
 
-type Assets_aggregate_bool_exp_count struct {
-	Arguments []Assets_select_column `json:"arguments"`
-	Distinct  *bool                  `json:"distinct"`
-	Filter    *Assets_bool_exp       `json:"filter"`
-	Predicate Int_comparison_exp     `json:"predicate"`
+// GetNot returns Asset_tag_counts_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetNot() *Asset_tag_counts_bool_exp { return v.Not }
+
+// GetOr returns Asset_tag_counts_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetOr() []Asset_tag_counts_bool_exp { return v.Or }
+
+// GetAsset_count returns Asset_tag_counts_bool_exp.Asset_count, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetAsset_count() *Int_comparison_exp { return v.Asset_count }
+
+// GetTag returns Asset_tag_counts_bool_exp.Tag, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetTag() *String_comparison_exp { return v.Tag }
+
+// GetType returns Asset_tag_counts_bool_exp.Type, and is useful for accessing the field via an interface.
+func (v *Asset_tag_counts_bool_exp) GetType() *String_comparison_exp { return v.Type }
+
+type Asset_tags_aggregate_bool_exp struct {
+	Count *Asset_tags_aggregate_bool_exp_count `json:"count"`
 }
 
-// GetArguments returns Assets_aggregate_bool_exp_count.Arguments, and is useful for accessing the field via an interface.
-func (v *Assets_aggregate_bool_exp_count) GetArguments() []Assets_select_column { return v.Arguments }
+// GetCount returns Asset_tags_aggregate_bool_exp.Count, and is useful for accessing the field via an interface.
+func (v *Asset_tags_aggregate_bool_exp) GetCount() *Asset_tags_aggregate_bool_exp_count {
+	return v.Count
+}
 
-// GetDistinct returns Assets_aggregate_bool_exp_count.Distinct, and is useful for accessing the field via an interface.
-func (v *Assets_aggregate_bool_exp_count) GetDistinct() *bool { return v.Distinct }
+type Asset_tags_aggregate_bool_exp_count struct {
+	Arguments []Asset_tags_select_column `json:"arguments"`
+	Distinct  *bool                      `json:"distinct"`
+	Filter    *Asset_tags_bool_exp       `json:"filter"`
+	Predicate Int_comparison_exp         `json:"predicate"`
+}
 
-// GetFilter returns Assets_aggregate_bool_exp_count.Filter, and is useful for accessing the field via an interface.
-func (v *Assets_aggregate_bool_exp_count) GetFilter() *Assets_bool_exp { return v.Filter }
+// GetArguments returns Asset_tags_aggregate_bool_exp_count.Arguments, and is useful for accessing the field via an interface.
+func (v *Asset_tags_aggregate_bool_exp_count) GetArguments() []Asset_tags_select_column {
+	return v.Arguments
+}
 
-// GetPredicate returns Assets_aggregate_bool_exp_count.Predicate, and is useful for accessing the field via an interface.
-func (v *Assets_aggregate_bool_exp_count) GetPredicate() Int_comparison_exp { return v.Predicate }
+// GetDistinct returns Asset_tags_aggregate_bool_exp_count.Distinct, and is useful for accessing the field via an interface.
+func (v *Asset_tags_aggregate_bool_exp_count) GetDistinct() *bool { return v.Distinct }
+
+// GetFilter returns Asset_tags_aggregate_bool_exp_count.Filter, and is useful for accessing the field via an interface.
+func (v *Asset_tags_aggregate_bool_exp_count) GetFilter() *Asset_tags_bool_exp { return v.Filter }
+
+// GetPredicate returns Asset_tags_aggregate_bool_exp_count.Predicate, and is useful for accessing the field via an interface.
+func (v *Asset_tags_aggregate_bool_exp_count) GetPredicate() Int_comparison_exp { return v.Predicate }
+
+// Boolean expression to filter rows from the table "asset_tags". All fields are combined with a logical 'AND'.
+type Asset_tags_bool_exp struct {
+	And      []Asset_tags_bool_exp  `json:"_and"`
+	Not      *Asset_tags_bool_exp   `json:"_not"`
+	Or       []Asset_tags_bool_exp  `json:"_or"`
+	Asset_id *Uuid_comparison_exp   `json:"asset_id"`
+	Tag      *String_comparison_exp `json:"tag"`
+	Type     *String_comparison_exp `json:"type"`
+}
+
+// GetAnd returns Asset_tags_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetAnd() []Asset_tags_bool_exp { return v.And }
+
+// GetNot returns Asset_tags_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetNot() *Asset_tags_bool_exp { return v.Not }
+
+// GetOr returns Asset_tags_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetOr() []Asset_tags_bool_exp { return v.Or }
+
+// GetAsset_id returns Asset_tags_bool_exp.Asset_id, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetAsset_id() *Uuid_comparison_exp { return v.Asset_id }
+
+// GetTag returns Asset_tags_bool_exp.Tag, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetTag() *String_comparison_exp { return v.Tag }
+
+// GetType returns Asset_tags_bool_exp.Type, and is useful for accessing the field via an interface.
+func (v *Asset_tags_bool_exp) GetType() *String_comparison_exp { return v.Type }
+
+// select columns of table "asset_tags"
+type Asset_tags_select_column string
+
+const (
+	// column name
+	Asset_tags_select_columnAssetId Asset_tags_select_column = "asset_id"
+	// column name
+	Asset_tags_select_columnTag Asset_tags_select_column = "tag"
+	// column name
+	Asset_tags_select_columnType Asset_tags_select_column = "type"
+)
+
+var AllAsset_tags_select_column = []Asset_tags_select_column{
+	Asset_tags_select_columnAssetId,
+	Asset_tags_select_columnTag,
+	Asset_tags_select_columnType,
+}
 
 // Boolean expression to filter rows from the table "assets". All fields are combined with a logical 'AND'.
 type Assets_bool_exp struct {
-	And             []Assets_bool_exp            `json:"_and"`
-	Not             *Assets_bool_exp             `json:"_not"`
-	Or              []Assets_bool_exp            `json:"_or"`
-	Created_at      *Timestamptz_comparison_exp  `json:"created_at"`
-	Duration_sec    *Numeric_comparison_exp      `json:"duration_sec"`
-	Id              *Uuid_comparison_exp         `json:"id"`
-	Metadata        *Jsonb_comparison_exp        `json:"metadata"`
-	Pipeline_run    *Pipeline_runs_bool_exp      `json:"pipeline_run"`
-	Pipeline_run_id *Uuid_comparison_exp         `json:"pipeline_run_id"`
-	Preview_frames  *String_array_comparison_exp `json:"preview_frames"`
-	Size_bytes      *Bigint_comparison_exp       `json:"size_bytes"`
-	Tags            *String_array_comparison_exp `json:"tags"`
-	Thumbnail_url   *String_comparison_exp       `json:"thumbnail_url"`
-	Type            *String_comparison_exp       `json:"type"`
-	Url             *String_comparison_exp       `json:"url"`
-	User            *Users_bool_exp              `json:"user"`
+	And                []Assets_bool_exp              `json:"_and"`
+	Not                *Assets_bool_exp               `json:"_not"`
+	Or                 []Assets_bool_exp              `json:"_or"`
+	Created_at         *Timestamptz_comparison_exp    `json:"created_at"`
+	Duration_sec       *Numeric_comparison_exp        `json:"duration_sec"`
+	Hidden_in_library  *Boolean_comparison_exp        `json:"hidden_in_library"`
+	Id                 *Uuid_comparison_exp           `json:"id"`
+	Last_used_at       *Timestamptz_comparison_exp    `json:"last_used_at"`
+	Metadata           *Jsonb_comparison_exp          `json:"metadata"`
+	Pipeline_run       *Pipeline_runs_bool_exp        `json:"pipeline_run"`
+	Pipeline_run_id    *Uuid_comparison_exp           `json:"pipeline_run_id"`
+	Preview_frames     *String_array_comparison_exp   `json:"preview_frames"`
+	Size_bytes         *Bigint_comparison_exp         `json:"size_bytes"`
+	Tag_rows           *Asset_tags_bool_exp           `json:"tag_rows"`
+	Tag_rows_aggregate *Asset_tags_aggregate_bool_exp `json:"tag_rows_aggregate"`
+	Tags               *String_array_comparison_exp   `json:"tags"`
+	Thumbnail_url      *String_comparison_exp         `json:"thumbnail_url"`
+	Type               *String_comparison_exp         `json:"type"`
+	Url                *String_comparison_exp         `json:"url"`
+	User               *Users_bool_exp                `json:"user"`
 }
 
 // GetAnd returns Assets_bool_exp.And, and is useful for accessing the field via an interface.
@@ -195,8 +329,14 @@ func (v *Assets_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v
 // GetDuration_sec returns Assets_bool_exp.Duration_sec, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetDuration_sec() *Numeric_comparison_exp { return v.Duration_sec }
 
+// GetHidden_in_library returns Assets_bool_exp.Hidden_in_library, and is useful for accessing the field via an interface.
+func (v *Assets_bool_exp) GetHidden_in_library() *Boolean_comparison_exp { return v.Hidden_in_library }
+
 // GetId returns Assets_bool_exp.Id, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetLast_used_at returns Assets_bool_exp.Last_used_at, and is useful for accessing the field via an interface.
+func (v *Assets_bool_exp) GetLast_used_at() *Timestamptz_comparison_exp { return v.Last_used_at }
 
 // GetMetadata returns Assets_bool_exp.Metadata, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetMetadata() *Jsonb_comparison_exp { return v.Metadata }
@@ -213,6 +353,14 @@ func (v *Assets_bool_exp) GetPreview_frames() *String_array_comparison_exp { ret
 // GetSize_bytes returns Assets_bool_exp.Size_bytes, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetSize_bytes() *Bigint_comparison_exp { return v.Size_bytes }
 
+// GetTag_rows returns Assets_bool_exp.Tag_rows, and is useful for accessing the field via an interface.
+func (v *Assets_bool_exp) GetTag_rows() *Asset_tags_bool_exp { return v.Tag_rows }
+
+// GetTag_rows_aggregate returns Assets_bool_exp.Tag_rows_aggregate, and is useful for accessing the field via an interface.
+func (v *Assets_bool_exp) GetTag_rows_aggregate() *Asset_tags_aggregate_bool_exp {
+	return v.Tag_rows_aggregate
+}
+
 // GetTags returns Assets_bool_exp.Tags, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetTags() *String_array_comparison_exp { return v.Tags }
 
@@ -228,46 +376,768 @@ func (v *Assets_bool_exp) GetUrl() *String_comparison_exp { return v.Url }
 // GetUser returns Assets_bool_exp.User, and is useful for accessing the field via an interface.
 func (v *Assets_bool_exp) GetUser() *Users_bool_exp { return v.User }
 
-// select columns of table "assets"
-type Assets_select_column string
+// AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output includes the requested fields of the GraphQL type assistant_answer_plan_output.
+type AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output struct {
+	Plan_message_id string `json:"plan_message_id"`
+	// The plan after the answer: declined, running, or pending when the price had gone up and nothing ran.
+	Status string `json:"status"`
+	// True when the host asked for the price again and it had gone up: nothing was started, and the plan holds the new figures for the next answer.
+	Price_changed bool `json:"price_changed"`
+}
 
-const (
-	// column name
-	Assets_select_columnCreatedAt Assets_select_column = "created_at"
-	// column name
-	Assets_select_columnDurationSec Assets_select_column = "duration_sec"
-	// column name
-	Assets_select_columnId Assets_select_column = "id"
-	// column name
-	Assets_select_columnMetadata Assets_select_column = "metadata"
-	// column name
-	Assets_select_columnPipelineRunId Assets_select_column = "pipeline_run_id"
-	// column name
-	Assets_select_columnPreviewFrames Assets_select_column = "preview_frames"
-	// column name
-	Assets_select_columnSizeBytes Assets_select_column = "size_bytes"
-	// column name
-	Assets_select_columnTags Assets_select_column = "tags"
-	// column name
-	Assets_select_columnThumbnailUrl Assets_select_column = "thumbnail_url"
-	// column name
-	Assets_select_columnType Assets_select_column = "type"
-	// column name
-	Assets_select_columnUrl Assets_select_column = "url"
-)
+// GetPlan_message_id returns AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
 
-var AllAssets_select_column = []Assets_select_column{
-	Assets_select_columnCreatedAt,
-	Assets_select_columnDurationSec,
-	Assets_select_columnId,
-	Assets_select_columnMetadata,
-	Assets_select_columnPipelineRunId,
-	Assets_select_columnPreviewFrames,
-	Assets_select_columnSizeBytes,
-	Assets_select_columnTags,
-	Assets_select_columnThumbnailUrl,
-	Assets_select_columnType,
-	Assets_select_columnUrl,
+// GetStatus returns AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output) GetStatus() string {
+	return v.Status
+}
+
+// GetPrice_changed returns AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output.Price_changed, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output) GetPrice_changed() bool {
+	return v.Price_changed
+}
+
+// AssistantAnswerPlanResponse is returned by AssistantAnswerPlan on success.
+type AssistantAnswerPlanResponse struct {
+	// Say yes or no to a plan the assistant proposed. A yes asks for the price again; at the same price or a lower one the plan runs, and at a higher one nothing runs and the plan shows the new price.
+	Assistant_answer_plan AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output `json:"assistant_answer_plan"`
+}
+
+// GetAssistant_answer_plan returns AssistantAnswerPlanResponse.Assistant_answer_plan, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanResponse) GetAssistant_answer_plan() AssistantAnswerPlanAssistant_answer_planAssistant_answer_plan_output {
+	return v.Assistant_answer_plan
+}
+
+// AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output includes the requested fields of the GraphQL type assistant_answer_plan_output.
+type AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output struct {
+	Plan_message_id string `json:"plan_message_id"`
+	// The plan after the answer: declined, running, or pending when the price had gone up and nothing ran.
+	Status string `json:"status"`
+	// True when the host asked for the price again and it had gone up: nothing was started, and the plan holds the new figures for the next answer.
+	Price_changed bool `json:"price_changed"`
+}
+
+// GetPlan_message_id returns AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
+
+// GetStatus returns AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output) GetStatus() string {
+	return v.Status
+}
+
+// GetPrice_changed returns AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output.Price_changed, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output) GetPrice_changed() bool {
+	return v.Price_changed
+}
+
+// AssistantAnswerPlanRevisionResponse is returned by AssistantAnswerPlanRevision on success.
+type AssistantAnswerPlanRevisionResponse struct {
+	// Say yes or no to a plan the assistant proposed. A yes asks for the price again; at the same price or a lower one the plan runs, and at a higher one nothing runs and the plan shows the new price.
+	Assistant_answer_plan AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output `json:"assistant_answer_plan"`
+}
+
+// GetAssistant_answer_plan returns AssistantAnswerPlanRevisionResponse.Assistant_answer_plan, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerPlanRevisionResponse) GetAssistant_answer_plan() AssistantAnswerPlanRevisionAssistant_answer_planAssistant_answer_plan_output {
+	return v.Assistant_answer_plan
+}
+
+// AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output includes the requested fields of the GraphQL type assistant_answer_schedule_output.
+type AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output struct {
+	Message_id string `json:"message_id"`
+	// saved, declined, or stale (the task changed after this review was prepared).
+	Status      string `json:"status"`
+	Schedule_id string `json:"schedule_id"`
+}
+
+// GetMessage_id returns AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output.Message_id, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output) GetMessage_id() string {
+	return v.Message_id
+}
+
+// GetStatus returns AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output) GetStatus() string {
+	return v.Status
+}
+
+// GetSchedule_id returns AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output.Schedule_id, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output) GetSchedule_id() string {
+	return v.Schedule_id
+}
+
+// AssistantAnswerScheduleResponse is returned by AssistantAnswerSchedule on success.
+type AssistantAnswerScheduleResponse struct {
+	// Confirm or decline the exact schedule review shown in your chat. Creation and edits require a browser session; an edit that has changed since review is not applied. Confirmation does not run the task immediately.
+	Assistant_answer_schedule AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output `json:"assistant_answer_schedule"`
+}
+
+// GetAssistant_answer_schedule returns AssistantAnswerScheduleResponse.Assistant_answer_schedule, and is useful for accessing the field via an interface.
+func (v *AssistantAnswerScheduleResponse) GetAssistant_answer_schedule() AssistantAnswerScheduleAssistant_answer_scheduleAssistant_answer_schedule_output {
+	return v.Assistant_answer_schedule
+}
+
+// AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output includes the requested fields of the GraphQL type assistant_cancel_turn_output.
+type AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output struct {
+	Success bool `json:"success"`
+}
+
+// GetSuccess returns AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output.Success, and is useful for accessing the field via an interface.
+func (v *AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output) GetSuccess() bool {
+	return v.Success
+}
+
+// AssistantCancelTurnResponse is returned by AssistantCancelTurn on success.
+type AssistantCancelTurnResponse struct {
+	// Stop a turn of the assistant that is in progress; what it used so far is charged, the rest of its hold returns.
+	Assistant_cancel_turn AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output `json:"assistant_cancel_turn"`
+}
+
+// GetAssistant_cancel_turn returns AssistantCancelTurnResponse.Assistant_cancel_turn, and is useful for accessing the field via an interface.
+func (v *AssistantCancelTurnResponse) GetAssistant_cancel_turn() AssistantCancelTurnAssistant_cancel_turnAssistant_cancel_turn_output {
+	return v.Assistant_cancel_turn
+}
+
+// AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output includes the requested fields of the GraphQL type assistant_change_step_files_output.
+type AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output struct {
+	// The plan after the change: pending, still waiting for a yes.
+	Status string `json:"status"`
+}
+
+// GetStatus returns AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantChangeStepFilesResponse is returned by AssistantChangeStepFiles on success.
+type AssistantChangeStepFilesResponse struct {
+	// Choose other files of the chat for one step of a plan that is waiting for a yes, in the order the step should take them. The step is priced again and the plan shows the new price. Nothing runs.
+	Assistant_change_step_files AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output `json:"assistant_change_step_files"`
+}
+
+// GetAssistant_change_step_files returns AssistantChangeStepFilesResponse.Assistant_change_step_files, and is useful for accessing the field via an interface.
+func (v *AssistantChangeStepFilesResponse) GetAssistant_change_step_files() AssistantChangeStepFilesAssistant_change_step_filesAssistant_change_step_files_output {
+	return v.Assistant_change_step_files
+}
+
+// AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output includes the requested fields of the GraphQL type assistant_change_step_model_output.
+type AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output struct {
+	Plan_message_id string `json:"plan_message_id"`
+	// The plan after the model change: pending, still waiting for a yes.
+	Status string `json:"status"`
+}
+
+// GetPlan_message_id returns AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
+
+// GetStatus returns AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantChangeStepModelResponse is returned by AssistantChangeStepModel on success.
+type AssistantChangeStepModelResponse struct {
+	// Switch the model of one pending plan step (and its batch group), re-quote affected steps, and re-seal the plan without calling an LLM.
+	Assistant_change_step_model AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output `json:"assistant_change_step_model"`
+}
+
+// GetAssistant_change_step_model returns AssistantChangeStepModelResponse.Assistant_change_step_model, and is useful for accessing the field via an interface.
+func (v *AssistantChangeStepModelResponse) GetAssistant_change_step_model() AssistantChangeStepModelAssistant_change_step_modelAssistant_change_step_model_output {
+	return v.Assistant_change_step_model
+}
+
+// AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules includes the requested fields of the GraphQL type assistant_schedules.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_schedules"
+type AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules struct {
+	Id string `json:"id"`
+}
+
+// GetId returns AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules.Id, and is useful for accessing the field via an interface.
+func (v *AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules) GetId() string {
+	return v.Id
+}
+
+// AssistantDeleteScheduleResponse is returned by AssistantDeleteSchedule on success.
+type AssistantDeleteScheduleResponse struct {
+	// delete single row from the table: "assistant_schedules"
+	Delete_assistant_schedules_by_pk *AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules `json:"delete_assistant_schedules_by_pk"`
+}
+
+// GetDelete_assistant_schedules_by_pk returns AssistantDeleteScheduleResponse.Delete_assistant_schedules_by_pk, and is useful for accessing the field via an interface.
+func (v *AssistantDeleteScheduleResponse) GetDelete_assistant_schedules_by_pk() *AssistantDeleteScheduleDelete_assistant_schedules_by_pkAssistant_schedules {
+	return v.Delete_assistant_schedules_by_pk
+}
+
+// AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output includes the requested fields of the GraphQL type assistant_edit_checkpoint_output.
+type AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Status          string `json:"status"`
+}
+
+// GetPlan_message_id returns AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
+
+// GetStatus returns AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantEditCheckpointResponse is returned by AssistantEditCheckpoint on success.
+type AssistantEditCheckpointResponse struct {
+	// Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop EditAgentWorkflow.
+	Assistant_edit_checkpoint AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output `json:"assistant_edit_checkpoint"`
+}
+
+// GetAssistant_edit_checkpoint returns AssistantEditCheckpointResponse.Assistant_edit_checkpoint, and is useful for accessing the field via an interface.
+func (v *AssistantEditCheckpointResponse) GetAssistant_edit_checkpoint() AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output {
+	return v.Assistant_edit_checkpoint
+}
+
+// AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output includes the requested fields of the GraphQL type assistant_edit_overage_output.
+type AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Status          string `json:"status"`
+}
+
+// GetPlan_message_id returns AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
+
+// GetStatus returns AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantEditOverageResponse is returned by AssistantEditOverage on success.
+type AssistantEditOverageResponse struct {
+	// Approve or decline additional credits requested mid-edit by EditAgentWorkflow.
+	Assistant_edit_overage AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output `json:"assistant_edit_overage"`
+}
+
+// GetAssistant_edit_overage returns AssistantEditOverageResponse.Assistant_edit_overage, and is useful for accessing the field via an interface.
+func (v *AssistantEditOverageResponse) GetAssistant_edit_overage() AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output {
+	return v.Assistant_edit_overage
+}
+
+// AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output includes the requested fields of the GraphQL type assistant_patch_project_output.
+type AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output struct {
+	Run_id     string `json:"run_id"`
+	Project_id string `json:"project_id"`
+	Audio_only bool   `json:"audio_only"`
+	Status     string `json:"status"`
+}
+
+// GetRun_id returns AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output.Run_id, and is useful for accessing the field via an interface.
+func (v *AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output) GetRun_id() string {
+	return v.Run_id
+}
+
+// GetProject_id returns AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output.Project_id, and is useful for accessing the field via an interface.
+func (v *AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output) GetProject_id() string {
+	return v.Project_id
+}
+
+// GetAudio_only returns AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output.Audio_only, and is useful for accessing the field via an interface.
+func (v *AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output) GetAudio_only() bool {
+	return v.Audio_only
+}
+
+// GetStatus returns AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantPatchProjectResponse is returned by AssistantPatchProject on success.
+type AssistantPatchProjectResponse struct {
+	// Apply deterministic virtual-timeline patch operations directly to a project without an LLM round-trip.
+	Assistant_patch_project AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output `json:"assistant_patch_project"`
+}
+
+// GetAssistant_patch_project returns AssistantPatchProjectResponse.Assistant_patch_project, and is useful for accessing the field via an interface.
+func (v *AssistantPatchProjectResponse) GetAssistant_patch_project() AssistantPatchProjectAssistant_patch_projectAssistant_patch_project_output {
+	return v.Assistant_patch_project
+}
+
+// AssistantPauseScheduleResponse is returned by AssistantPauseSchedule on success.
+type AssistantPauseScheduleResponse struct {
+	// update single row of the table: "assistant_schedules"
+	Update_assistant_schedules_by_pk *AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules `json:"update_assistant_schedules_by_pk"`
+}
+
+// GetUpdate_assistant_schedules_by_pk returns AssistantPauseScheduleResponse.Update_assistant_schedules_by_pk, and is useful for accessing the field via an interface.
+func (v *AssistantPauseScheduleResponse) GetUpdate_assistant_schedules_by_pk() *AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules {
+	return v.Update_assistant_schedules_by_pk
+}
+
+// AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules includes the requested fields of the GraphQL type assistant_schedules.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_schedules"
+type AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules struct {
+	Id     string `json:"id"`
+	Status string `json:"status"`
+}
+
+// GetId returns AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules.Id, and is useful for accessing the field via an interface.
+func (v *AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules) GetId() string {
+	return v.Id
+}
+
+// GetStatus returns AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules.Status, and is useful for accessing the field via an interface.
+func (v *AssistantPauseScheduleUpdate_assistant_schedules_by_pkAssistant_schedules) GetStatus() string {
+	return v.Status
+}
+
+// AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output includes the requested fields of the GraphQL type assistant_rollback_project_output.
+type AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output struct {
+	Run_id     string `json:"run_id"`
+	Project_id string `json:"project_id"`
+	Version    int    `json:"version"`
+	Status     string `json:"status"`
+}
+
+// GetRun_id returns AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output.Run_id, and is useful for accessing the field via an interface.
+func (v *AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output) GetRun_id() string {
+	return v.Run_id
+}
+
+// GetProject_id returns AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output.Project_id, and is useful for accessing the field via an interface.
+func (v *AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output) GetProject_id() string {
+	return v.Project_id
+}
+
+// GetVersion returns AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output.Version, and is useful for accessing the field via an interface.
+func (v *AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output) GetVersion() int {
+	return v.Version
+}
+
+// GetStatus returns AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantRollbackProjectResponse is returned by AssistantRollbackProject on success.
+type AssistantRollbackProjectResponse struct {
+	// Restore a prior project timeline version directly without an LLM round-trip.
+	Assistant_rollback_project AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output `json:"assistant_rollback_project"`
+}
+
+// GetAssistant_rollback_project returns AssistantRollbackProjectResponse.Assistant_rollback_project, and is useful for accessing the field via an interface.
+func (v *AssistantRollbackProjectResponse) GetAssistant_rollback_project() AssistantRollbackProjectAssistant_rollback_projectAssistant_rollback_project_output {
+	return v.Assistant_rollback_project
+}
+
+// AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output includes the requested fields of the GraphQL type assistant_send_message_output.
+type AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output struct {
+	Conversation_id string `json:"conversation_id"`
+	Turn_id         string `json:"turn_id"`
+}
+
+// GetConversation_id returns AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output.Conversation_id, and is useful for accessing the field via an interface.
+func (v *AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output) GetConversation_id() string {
+	return v.Conversation_id
+}
+
+// GetTurn_id returns AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output.Turn_id, and is useful for accessing the field via an interface.
+func (v *AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output) GetTurn_id() string {
+	return v.Turn_id
+}
+
+// AssistantRunScheduleResponse is returned by AssistantRunSchedule on success.
+type AssistantRunScheduleResponse struct {
+	// Run a scheduled task now, as one of its runs. It counts against the month's limit and writes into the task's chat; the next time the task is due does not change. Returns at once.
+	Assistant_run_schedule AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output `json:"assistant_run_schedule"`
+}
+
+// GetAssistant_run_schedule returns AssistantRunScheduleResponse.Assistant_run_schedule, and is useful for accessing the field via an interface.
+func (v *AssistantRunScheduleResponse) GetAssistant_run_schedule() AssistantRunScheduleAssistant_run_scheduleAssistant_send_message_output {
+	return v.Assistant_run_schedule
+}
+
+// AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output includes the requested fields of the GraphQL type assistant_save_schedule_output.
+type AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output struct {
+	Id string `json:"id"`
+	// active, or paused (a task that was paused stays paused when it is changed).
+	Status string `json:"status"`
+	// When the task is due next, in UTC; null while it is paused.
+	Next_run_at *string `json:"next_run_at"`
+}
+
+// GetId returns AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output.Id, and is useful for accessing the field via an interface.
+func (v *AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output) GetId() string {
+	return v.Id
+}
+
+// GetStatus returns AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output) GetStatus() string {
+	return v.Status
+}
+
+// GetNext_run_at returns AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output.Next_run_at, and is useful for accessing the field via an interface.
+func (v *AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output) GetNext_run_at() *string {
+	return v.Next_run_at
+}
+
+// AssistantSaveScheduleResponse is returned by AssistantSaveSchedule on success.
+type AssistantSaveScheduleResponse struct {
+	// Make a scheduled task, or change one (the id is the person's to choose, so a save repeated is the same save). A task is a message the assistant answers again at a time of day, every day, week or month, within a limit for each run and for each month. A task that is saved is due at the next time its rhythm names.
+	Assistant_save_schedule AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output `json:"assistant_save_schedule"`
+}
+
+// GetAssistant_save_schedule returns AssistantSaveScheduleResponse.Assistant_save_schedule, and is useful for accessing the field via an interface.
+func (v *AssistantSaveScheduleResponse) GetAssistant_save_schedule() AssistantSaveScheduleAssistant_save_scheduleAssistant_save_schedule_output {
+	return v.Assistant_save_schedule
+}
+
+// Scheduled tasks (docs/design/assistant-chat.md, 9): what the person has, with what each spent this month and how its last run ended; one of them by the chat its runs are written in (the banner of that chat);
+// and the four things they do to one. A save names the task by an id the page made, so a save repeated is the same save.
+type AssistantScheduleRow struct {
+	Id              string   `json:"id"`
+	Conversation_id *string  `json:"conversation_id"`
+	Title           string   `json:"title"`
+	Task            string   `json:"task"`
+	Asset_ids       []string `json:"asset_ids"`
+	Cadence         string   `json:"cadence"`
+	Weekday         *int16   `json:"weekday"`
+	Month_day       *int16   `json:"month_day"`
+	At_time         string   `json:"at_time"`
+	Timezone        string   `json:"timezone"`
+	Max_run_mc      int64    `json:"max_run_mc"`
+	Max_month_mc    int64    `json:"max_month_mc"`
+	Status          string   `json:"status"`
+	Paused_reason   *string  `json:"paused_reason"`
+	Next_run_at     *string  `json:"next_run_at"`
+	Last_run_at     *string  `json:"last_run_at"`
+	// A computed field, executes function "assistant_schedule_month_spent_mc"
+	Month_spent_mc *int64 `json:"month_spent_mc"`
+	// A computed field, executes function "assistant_schedule_last_status"
+	Last_status *string `json:"last_status"`
+}
+
+// GetId returns AssistantScheduleRow.Id, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetId() string { return v.Id }
+
+// GetConversation_id returns AssistantScheduleRow.Conversation_id, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetConversation_id() *string { return v.Conversation_id }
+
+// GetTitle returns AssistantScheduleRow.Title, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetTitle() string { return v.Title }
+
+// GetTask returns AssistantScheduleRow.Task, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetTask() string { return v.Task }
+
+// GetAsset_ids returns AssistantScheduleRow.Asset_ids, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetAsset_ids() []string { return v.Asset_ids }
+
+// GetCadence returns AssistantScheduleRow.Cadence, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetCadence() string { return v.Cadence }
+
+// GetWeekday returns AssistantScheduleRow.Weekday, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetWeekday() *int16 { return v.Weekday }
+
+// GetMonth_day returns AssistantScheduleRow.Month_day, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetMonth_day() *int16 { return v.Month_day }
+
+// GetAt_time returns AssistantScheduleRow.At_time, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetAt_time() string { return v.At_time }
+
+// GetTimezone returns AssistantScheduleRow.Timezone, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetTimezone() string { return v.Timezone }
+
+// GetMax_run_mc returns AssistantScheduleRow.Max_run_mc, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetMax_run_mc() int64 { return v.Max_run_mc }
+
+// GetMax_month_mc returns AssistantScheduleRow.Max_month_mc, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetMax_month_mc() int64 { return v.Max_month_mc }
+
+// GetStatus returns AssistantScheduleRow.Status, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetStatus() string { return v.Status }
+
+// GetPaused_reason returns AssistantScheduleRow.Paused_reason, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetPaused_reason() *string { return v.Paused_reason }
+
+// GetNext_run_at returns AssistantScheduleRow.Next_run_at, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetNext_run_at() *string { return v.Next_run_at }
+
+// GetLast_run_at returns AssistantScheduleRow.Last_run_at, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetLast_run_at() *string { return v.Last_run_at }
+
+// GetMonth_spent_mc returns AssistantScheduleRow.Month_spent_mc, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetMonth_spent_mc() *int64 { return v.Month_spent_mc }
+
+// GetLast_status returns AssistantScheduleRow.Last_status, and is useful for accessing the field via an interface.
+func (v *AssistantScheduleRow) GetLast_status() *string { return v.Last_status }
+
+// AssistantSendMessageAssistant_send_messageAssistant_send_message_output includes the requested fields of the GraphQL type assistant_send_message_output.
+type AssistantSendMessageAssistant_send_messageAssistant_send_message_output struct {
+	Conversation_id string `json:"conversation_id"`
+	Message_id      string `json:"message_id"`
+	Turn_id         string `json:"turn_id"`
+}
+
+// GetConversation_id returns AssistantSendMessageAssistant_send_messageAssistant_send_message_output.Conversation_id, and is useful for accessing the field via an interface.
+func (v *AssistantSendMessageAssistant_send_messageAssistant_send_message_output) GetConversation_id() string {
+	return v.Conversation_id
+}
+
+// GetMessage_id returns AssistantSendMessageAssistant_send_messageAssistant_send_message_output.Message_id, and is useful for accessing the field via an interface.
+func (v *AssistantSendMessageAssistant_send_messageAssistant_send_message_output) GetMessage_id() string {
+	return v.Message_id
+}
+
+// GetTurn_id returns AssistantSendMessageAssistant_send_messageAssistant_send_message_output.Turn_id, and is useful for accessing the field via an interface.
+func (v *AssistantSendMessageAssistant_send_messageAssistant_send_message_output) GetTurn_id() string {
+	return v.Turn_id
+}
+
+// AssistantSendMessageResponse is returned by AssistantSendMessage on success.
+type AssistantSendMessageResponse struct {
+	// Say something to the assistant; a null conversation starts a chat. With unattended true nobody is there to answer, so the assistant asks no question, opens no form and decides from what it has; its plans still wait for a yes. Returns at once, the answer comes through the subscriptions of the chat.
+	Assistant_send_message AssistantSendMessageAssistant_send_messageAssistant_send_message_output `json:"assistant_send_message"`
+}
+
+// GetAssistant_send_message returns AssistantSendMessageResponse.Assistant_send_message, and is useful for accessing the field via an interface.
+func (v *AssistantSendMessageResponse) GetAssistant_send_message() AssistantSendMessageAssistant_send_messageAssistant_send_message_output {
+	return v.Assistant_send_message
+}
+
+// AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output includes the requested fields of the GraphQL type assistant_save_schedule_output.
+type AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output struct {
+	Id string `json:"id"`
+	// active, or paused (a task that was paused stays paused when it is changed).
+	Status string `json:"status"`
+	// When the task is due next, in UTC; null while it is paused.
+	Next_run_at *string `json:"next_run_at"`
+}
+
+// GetId returns AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output.Id, and is useful for accessing the field via an interface.
+func (v *AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output) GetId() string {
+	return v.Id
+}
+
+// GetStatus returns AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output) GetStatus() string {
+	return v.Status
+}
+
+// GetNext_run_at returns AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output.Next_run_at, and is useful for accessing the field via an interface.
+func (v *AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output) GetNext_run_at() *string {
+	return v.Next_run_at
+}
+
+// AssistantSetScheduleStatusResponse is returned by AssistantSetScheduleStatus on success.
+type AssistantSetScheduleStatusResponse struct {
+	// Resume a scheduled task (status must be active). Checks that there are enough credits and the task's files are still in the library, then schedules the next run.
+	Assistant_set_schedule_status AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output `json:"assistant_set_schedule_status"`
+}
+
+// GetAssistant_set_schedule_status returns AssistantSetScheduleStatusResponse.Assistant_set_schedule_status, and is useful for accessing the field via an interface.
+func (v *AssistantSetScheduleStatusResponse) GetAssistant_set_schedule_status() AssistantSetScheduleStatusAssistant_set_schedule_statusAssistant_save_schedule_output {
+	return v.Assistant_set_schedule_status
+}
+
+// AssistantStepModelsAssistant_step_modelsAssistant_step_models_output includes the requested fields of the GraphQL type assistant_step_models_output.
+type AssistantStepModelsAssistant_step_modelsAssistant_step_models_output struct {
+	Plan_message_id    string                                                                                                   `json:"plan_message_id"`
+	Step               string                                                                                                   `json:"step"`
+	Pipeline           string                                                                                                   `json:"pipeline"`
+	Current_model      string                                                                                                   `json:"current_model"`
+	Routed_model       *string                                                                                                  `json:"routed_model"`
+	Routed_model_label *string                                                                                                  `json:"routed_model_label"`
+	Group_size         int                                                                                                      `json:"group_size"`
+	Options            []AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option `json:"options"`
+}
+
+// GetPlan_message_id returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetPlan_message_id() string {
+	return v.Plan_message_id
+}
+
+// GetStep returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Step, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetStep() string {
+	return v.Step
+}
+
+// GetPipeline returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Pipeline, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetPipeline() string {
+	return v.Pipeline
+}
+
+// GetCurrent_model returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Current_model, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetCurrent_model() string {
+	return v.Current_model
+}
+
+// GetRouted_model returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Routed_model, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetRouted_model() *string {
+	return v.Routed_model
+}
+
+// GetRouted_model_label returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Routed_model_label, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetRouted_model_label() *string {
+	return v.Routed_model_label
+}
+
+// GetGroup_size returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Group_size, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetGroup_size() int {
+	return v.Group_size
+}
+
+// GetOptions returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_output.Options, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_output) GetOptions() []AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option {
+	return v.Options
+}
+
+// AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option includes the requested fields of the GraphQL type assistant_step_model_option.
+type AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option struct {
+	Slug                string  `json:"slug"`
+	Label               string  `json:"label"`
+	Provider            *string `json:"provider"`
+	Description         *string `json:"description"`
+	Is_auto             bool    `json:"is_auto"`
+	Routed_model        *string `json:"routed_model"`
+	Routed_model_label  *string `json:"routed_model_label"`
+	Estimate_mc         int     `json:"estimate_mc"`
+	Ceiling_mc          int     `json:"ceiling_mc"`
+	Partial             bool    `json:"partial"`
+	Compatible          bool    `json:"compatible"`
+	Incompatible_reason *string `json:"incompatible_reason"`
+	May_refuse          bool    `json:"may_refuse"`
+	Over_plan_limit     bool    `json:"over_plan_limit"`
+}
+
+// GetSlug returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Slug, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetSlug() string {
+	return v.Slug
+}
+
+// GetLabel returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Label, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetLabel() string {
+	return v.Label
+}
+
+// GetProvider returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Provider, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetProvider() *string {
+	return v.Provider
+}
+
+// GetDescription returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Description, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetDescription() *string {
+	return v.Description
+}
+
+// GetIs_auto returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Is_auto, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetIs_auto() bool {
+	return v.Is_auto
+}
+
+// GetRouted_model returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Routed_model, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetRouted_model() *string {
+	return v.Routed_model
+}
+
+// GetRouted_model_label returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Routed_model_label, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetRouted_model_label() *string {
+	return v.Routed_model_label
+}
+
+// GetEstimate_mc returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Estimate_mc, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetEstimate_mc() int {
+	return v.Estimate_mc
+}
+
+// GetCeiling_mc returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Ceiling_mc, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetCeiling_mc() int {
+	return v.Ceiling_mc
+}
+
+// GetPartial returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Partial, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetPartial() bool {
+	return v.Partial
+}
+
+// GetCompatible returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Compatible, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetCompatible() bool {
+	return v.Compatible
+}
+
+// GetIncompatible_reason returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Incompatible_reason, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetIncompatible_reason() *string {
+	return v.Incompatible_reason
+}
+
+// GetMay_refuse returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.May_refuse, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetMay_refuse() bool {
+	return v.May_refuse
+}
+
+// GetOver_plan_limit returns AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option.Over_plan_limit, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsAssistant_step_modelsAssistant_step_models_outputOptionsAssistant_step_model_option) GetOver_plan_limit() bool {
+	return v.Over_plan_limit
+}
+
+// AssistantStepModelsResponse is returned by AssistantStepModels on success.
+type AssistantStepModelsResponse struct {
+	// List available models and live credit estimates for one step of a plan waiting for confirmation, without starting a turn or calling an LLM.
+	Assistant_step_models AssistantStepModelsAssistant_step_modelsAssistant_step_models_output `json:"assistant_step_models"`
+}
+
+// GetAssistant_step_models returns AssistantStepModelsResponse.Assistant_step_models, and is useful for accessing the field via an interface.
+func (v *AssistantStepModelsResponse) GetAssistant_step_models() AssistantStepModelsAssistant_step_modelsAssistant_step_models_output {
+	return v.Assistant_step_models
+}
+
+// AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output includes the requested fields of the GraphQL type assistant_stop_plan_output.
+type AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output struct {
+	// The plan after the stop: stopped, or the status it had already reached.
+	Status string `json:"status"`
+}
+
+// GetStatus returns AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output.Status, and is useful for accessing the field via an interface.
+func (v *AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output) GetStatus() string {
+	return v.Status
+}
+
+// AssistantStopPlanResponse is returned by AssistantStopPlan on success.
+type AssistantStopPlanResponse struct {
+	// Stop a plan that is running. Steps that have not started never start, the running ones are cancelled and refund as a cancelled run does, and the finished ones keep their result.
+	Assistant_stop_plan AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output `json:"assistant_stop_plan"`
+}
+
+// GetAssistant_stop_plan returns AssistantStopPlanResponse.Assistant_stop_plan, and is useful for accessing the field via an interface.
+func (v *AssistantStopPlanResponse) GetAssistant_stop_plan() AssistantStopPlanAssistant_stop_planAssistant_stop_plan_output {
+	return v.Assistant_stop_plan
+}
+
+// AssistantTranscribeAssistant_transcribeAssistant_transcribe_output includes the requested fields of the GraphQL type assistant_transcribe_output.
+type AssistantTranscribeAssistant_transcribeAssistant_transcribe_output struct {
+	Text string `json:"text"`
+}
+
+// GetText returns AssistantTranscribeAssistant_transcribeAssistant_transcribe_output.Text, and is useful for accessing the field via an interface.
+func (v *AssistantTranscribeAssistant_transcribeAssistant_transcribe_output) GetText() string {
+	return v.Text
+}
+
+// AssistantTranscribeResponse is returned by AssistantTranscribe on success.
+type AssistantTranscribeResponse struct {
+	// Turn a recording of the person's voice (up to 60 seconds, base64) into the words they said, to put in the box of the assistant. The recording is not kept.
+	Assistant_transcribe AssistantTranscribeAssistant_transcribeAssistant_transcribe_output `json:"assistant_transcribe"`
+}
+
+// GetAssistant_transcribe returns AssistantTranscribeResponse.Assistant_transcribe, and is useful for accessing the field via an interface.
+func (v *AssistantTranscribeResponse) GetAssistant_transcribe() AssistantTranscribeAssistant_transcribeAssistant_transcribe_output {
+	return v.Assistant_transcribe
 }
 
 // Boolean expression to compare columns of type "bigint". All fields are combined with logical 'AND'.
@@ -414,73 +1284,13 @@ func (v *CancelPipelineRunCancel_pipeline_runCancel_pipeline_run_output) GetSucc
 
 // CancelPipelineRunResponse is returned by CancelPipelineRun on success.
 type CancelPipelineRunResponse struct {
-	// Cancel a running pipeline and refund credits
+	// Stop a pending or running pipeline run. It is charged for the work it already did, and the rest of the credits held for it are returned
 	Cancel_pipeline_run *CancelPipelineRunCancel_pipeline_runCancel_pipeline_run_output `json:"cancel_pipeline_run"`
 }
 
 // GetCancel_pipeline_run returns CancelPipelineRunResponse.Cancel_pipeline_run, and is useful for accessing the field via an interface.
 func (v *CancelPipelineRunResponse) GetCancel_pipeline_run() *CancelPipelineRunCancel_pipeline_runCancel_pipeline_run_output {
 	return v.Cancel_pipeline_run
-}
-
-// CancelSubscriptionCancel_subscriptionCancel_subscription_output includes the requested fields of the GraphQL type cancel_subscription_output.
-type CancelSubscriptionCancel_subscriptionCancel_subscription_output struct {
-	Success              bool   `json:"success"`
-	Message              string `json:"message"`
-	Cancel_at_period_end bool   `json:"cancel_at_period_end"`
-}
-
-// GetSuccess returns CancelSubscriptionCancel_subscriptionCancel_subscription_output.Success, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionCancel_subscriptionCancel_subscription_output) GetSuccess() bool {
-	return v.Success
-}
-
-// GetMessage returns CancelSubscriptionCancel_subscriptionCancel_subscription_output.Message, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionCancel_subscriptionCancel_subscription_output) GetMessage() string {
-	return v.Message
-}
-
-// GetCancel_at_period_end returns CancelSubscriptionCancel_subscriptionCancel_subscription_output.Cancel_at_period_end, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionCancel_subscriptionCancel_subscription_output) GetCancel_at_period_end() bool {
-	return v.Cancel_at_period_end
-}
-
-// CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output includes the requested fields of the GraphQL type cancel_subscription_plan_change_output.
-type CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output struct {
-	Success   bool `json:"success"`
-	Cancelled bool `json:"cancelled"`
-}
-
-// GetSuccess returns CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output.Success, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output) GetSuccess() bool {
-	return v.Success
-}
-
-// GetCancelled returns CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output.Cancelled, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output) GetCancelled() bool {
-	return v.Cancelled
-}
-
-// CancelSubscriptionPlanChangeResponse is returned by CancelSubscriptionPlanChange on success.
-type CancelSubscriptionPlanChangeResponse struct {
-	// Cancel the current user's pending downgrade
-	Cancel_subscription_plan_change CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output `json:"cancel_subscription_plan_change"`
-}
-
-// GetCancel_subscription_plan_change returns CancelSubscriptionPlanChangeResponse.Cancel_subscription_plan_change, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionPlanChangeResponse) GetCancel_subscription_plan_change() CancelSubscriptionPlanChangeCancel_subscription_plan_changeCancel_subscription_plan_change_output {
-	return v.Cancel_subscription_plan_change
-}
-
-// CancelSubscriptionResponse is returned by CancelSubscription on success.
-type CancelSubscriptionResponse struct {
-	// Cancel your subscription at the end of the current billing period
-	Cancel_subscription CancelSubscriptionCancel_subscriptionCancel_subscription_output `json:"cancel_subscription"`
-}
-
-// GetCancel_subscription returns CancelSubscriptionResponse.Cancel_subscription, and is useful for accessing the field via an interface.
-func (v *CancelSubscriptionResponse) GetCancel_subscription() CancelSubscriptionCancel_subscriptionCancel_subscription_output {
-	return v.Cancel_subscription
 }
 
 // ChangeAvatarChange_avatarChange_avatar_output includes the requested fields of the GraphQL type change_avatar_output.
@@ -560,6 +1370,109 @@ func (v *ChangePasswordResponse) GetChange_password() ChangePasswordChange_passw
 	return v.Change_password
 }
 
+// ChatMessage includes the GraphQL fields of messages requested by the fragment ChatMessage.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type ChatMessage struct {
+	Id              string          `json:"id"`
+	Conversation_id string          `json:"conversation_id"`
+	Turn_id         *string         `json:"turn_id"`
+	Seq             int64           `json:"seq"`
+	Role            string          `json:"role"`
+	Kind            string          `json:"kind"`
+	Status          *string         `json:"status"`
+	Parts           json.RawMessage `json:"parts"`
+	Text            string          `json:"text"`
+	Created_at      string          `json:"created_at"`
+}
+
+// GetId returns ChatMessage.Id, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetId() string { return v.Id }
+
+// GetConversation_id returns ChatMessage.Conversation_id, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetConversation_id() string { return v.Conversation_id }
+
+// GetTurn_id returns ChatMessage.Turn_id, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetTurn_id() *string { return v.Turn_id }
+
+// GetSeq returns ChatMessage.Seq, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetSeq() int64 { return v.Seq }
+
+// GetRole returns ChatMessage.Role, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetRole() string { return v.Role }
+
+// GetKind returns ChatMessage.Kind, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetKind() string { return v.Kind }
+
+// GetStatus returns ChatMessage.Status, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetStatus() *string { return v.Status }
+
+// GetParts returns ChatMessage.Parts, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetParts() json.RawMessage { return v.Parts }
+
+// GetText returns ChatMessage.Text, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetText() string { return v.Text }
+
+// GetCreated_at returns ChatMessage.Created_at, and is useful for accessing the field via an interface.
+func (v *ChatMessage) GetCreated_at() string { return v.Created_at }
+
+// ChatTurnState includes the GraphQL fields of turns requested by the fragment ChatTurnState.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "turns"
+type ChatTurnState struct {
+	Id          string  `json:"id"`
+	Status      string  `json:"status"`
+	Stop_reason *string `json:"stop_reason"`
+	Error       *string `json:"error"`
+	Charged_mc  int64   `json:"charged_mc"`
+	Created_at  string  `json:"created_at"`
+}
+
+// GetId returns ChatTurnState.Id, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetId() string { return v.Id }
+
+// GetStatus returns ChatTurnState.Status, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetStatus() string { return v.Status }
+
+// GetStop_reason returns ChatTurnState.Stop_reason, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetStop_reason() *string { return v.Stop_reason }
+
+// GetError returns ChatTurnState.Error, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetError() *string { return v.Error }
+
+// GetCharged_mc returns ChatTurnState.Charged_mc, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetCharged_mc() int64 { return v.Charged_mc }
+
+// GetCreated_at returns ChatTurnState.Created_at, and is useful for accessing the field via an interface.
+func (v *ChatTurnState) GetCreated_at() string { return v.Created_at }
+
+// ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response includes the requested fields of the GraphQL type message_ratings_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "message_ratings"
+type ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
+}
+
+// ClearMessageRatingResponse is returned by ClearMessageRating on success.
+type ClearMessageRatingResponse struct {
+	// delete data from the table: "message_ratings"
+	Delete_message_ratings *ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response `json:"delete_message_ratings"`
+}
+
+// GetDelete_message_ratings returns ClearMessageRatingResponse.Delete_message_ratings, and is useful for accessing the field via an interface.
+func (v *ClearMessageRatingResponse) GetDelete_message_ratings() *ClearMessageRatingDelete_message_ratingsMessage_ratings_mutation_response {
+	return v.Delete_message_ratings
+}
+
 // CompleteMultipartUploadComplete_multipart_uploadCreate_asset_output includes the requested fields of the GraphQL type create_asset_output.
 type CompleteMultipartUploadComplete_multipart_uploadCreate_asset_output struct {
 	Id         string   `json:"id"`
@@ -637,6 +1550,176 @@ type ConfirmAccountDeletionResponse struct {
 func (v *ConfirmAccountDeletionResponse) GetConfirm_account_deletion() ConfirmAccountDeletionConfirm_account_deletionConfirm_account_deletion_output {
 	return v.Confirm_account_deletion
 }
+
+// Boolean expression to filter rows from the table "content_restrictions". All fields are combined with a logical 'AND'.
+type Content_restrictions_bool_exp struct {
+	And         []Content_restrictions_bool_exp `json:"_and"`
+	Not         *Content_restrictions_bool_exp  `json:"_not"`
+	Or          []Content_restrictions_bool_exp `json:"_or"`
+	Applies_to  *String_comparison_exp          `json:"applies_to"`
+	Description *String_comparison_exp          `json:"description"`
+	Slug        *String_comparison_exp          `json:"slug"`
+}
+
+// GetAnd returns Content_restrictions_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetAnd() []Content_restrictions_bool_exp { return v.And }
+
+// GetNot returns Content_restrictions_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetNot() *Content_restrictions_bool_exp { return v.Not }
+
+// GetOr returns Content_restrictions_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetOr() []Content_restrictions_bool_exp { return v.Or }
+
+// GetApplies_to returns Content_restrictions_bool_exp.Applies_to, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetApplies_to() *String_comparison_exp { return v.Applies_to }
+
+// GetDescription returns Content_restrictions_bool_exp.Description, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetDescription() *String_comparison_exp { return v.Description }
+
+// GetSlug returns Content_restrictions_bool_exp.Slug, and is useful for accessing the field via an interface.
+func (v *Content_restrictions_bool_exp) GetSlug() *String_comparison_exp { return v.Slug }
+
+// Boolean expression to filter rows from the table "conversations". All fields are combined with a logical 'AND'.
+type Conversations_bool_exp struct {
+	And                []Conversations_bool_exp     `json:"_and"`
+	Not                *Conversations_bool_exp      `json:"_not"`
+	Or                 []Conversations_bool_exp     `json:"_or"`
+	Archived_at        *Timestamptz_comparison_exp  `json:"archived_at"`
+	Created_at         *Timestamptz_comparison_exp  `json:"created_at"`
+	Credits_mc         *Bigint_comparison_exp       `json:"credits_mc"`
+	Files              *Bigint_comparison_exp       `json:"files"`
+	Id                 *Uuid_comparison_exp         `json:"id"`
+	Last_line          *String_comparison_exp       `json:"last_line"`
+	Last_message_at    *Timestamptz_comparison_exp  `json:"last_message_at"`
+	Last_seen_at       *Timestamptz_comparison_exp  `json:"last_seen_at"`
+	Messages           *Messages_bool_exp           `json:"messages"`
+	Messages_aggregate *Messages_aggregate_bool_exp `json:"messages_aggregate"`
+	Status             *String_comparison_exp       `json:"status"`
+	Title              *String_comparison_exp       `json:"title"`
+	Turns              *Turns_bool_exp              `json:"turns"`
+	Turns_aggregate    *Turns_aggregate_bool_exp    `json:"turns_aggregate"`
+	Updated_at         *Timestamptz_comparison_exp  `json:"updated_at"`
+}
+
+// GetAnd returns Conversations_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetAnd() []Conversations_bool_exp { return v.And }
+
+// GetNot returns Conversations_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetNot() *Conversations_bool_exp { return v.Not }
+
+// GetOr returns Conversations_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetOr() []Conversations_bool_exp { return v.Or }
+
+// GetArchived_at returns Conversations_bool_exp.Archived_at, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetArchived_at() *Timestamptz_comparison_exp { return v.Archived_at }
+
+// GetCreated_at returns Conversations_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetCredits_mc returns Conversations_bool_exp.Credits_mc, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetCredits_mc() *Bigint_comparison_exp { return v.Credits_mc }
+
+// GetFiles returns Conversations_bool_exp.Files, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetFiles() *Bigint_comparison_exp { return v.Files }
+
+// GetId returns Conversations_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetLast_line returns Conversations_bool_exp.Last_line, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetLast_line() *String_comparison_exp { return v.Last_line }
+
+// GetLast_message_at returns Conversations_bool_exp.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetLast_message_at() *Timestamptz_comparison_exp {
+	return v.Last_message_at
+}
+
+// GetLast_seen_at returns Conversations_bool_exp.Last_seen_at, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetLast_seen_at() *Timestamptz_comparison_exp { return v.Last_seen_at }
+
+// GetMessages returns Conversations_bool_exp.Messages, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetMessages() *Messages_bool_exp { return v.Messages }
+
+// GetMessages_aggregate returns Conversations_bool_exp.Messages_aggregate, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetMessages_aggregate() *Messages_aggregate_bool_exp {
+	return v.Messages_aggregate
+}
+
+// GetStatus returns Conversations_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetTitle returns Conversations_bool_exp.Title, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
+
+// GetTurns returns Conversations_bool_exp.Turns, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetTurns() *Turns_bool_exp { return v.Turns }
+
+// GetTurns_aggregate returns Conversations_bool_exp.Turns_aggregate, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetTurns_aggregate() *Turns_aggregate_bool_exp {
+	return v.Turns_aggregate
+}
+
+// GetUpdated_at returns Conversations_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Conversations_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp { return v.Updated_at }
+
+// Ordering options when selecting data from "conversations".
+type Conversations_order_by struct {
+	Archived_at        *Order_by                    `json:"archived_at"`
+	Created_at         *Order_by                    `json:"created_at"`
+	Credits_mc         *Order_by                    `json:"credits_mc"`
+	Files              *Order_by                    `json:"files"`
+	Id                 *Order_by                    `json:"id"`
+	Last_line          *Order_by                    `json:"last_line"`
+	Last_message_at    *Order_by                    `json:"last_message_at"`
+	Last_seen_at       *Order_by                    `json:"last_seen_at"`
+	Messages_aggregate *Messages_aggregate_order_by `json:"messages_aggregate"`
+	Status             *Order_by                    `json:"status"`
+	Title              *Order_by                    `json:"title"`
+	Turns_aggregate    *Turns_aggregate_order_by    `json:"turns_aggregate"`
+	Updated_at         *Order_by                    `json:"updated_at"`
+}
+
+// GetArchived_at returns Conversations_order_by.Archived_at, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetArchived_at() *Order_by { return v.Archived_at }
+
+// GetCreated_at returns Conversations_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetCredits_mc returns Conversations_order_by.Credits_mc, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetCredits_mc() *Order_by { return v.Credits_mc }
+
+// GetFiles returns Conversations_order_by.Files, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetFiles() *Order_by { return v.Files }
+
+// GetId returns Conversations_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetId() *Order_by { return v.Id }
+
+// GetLast_line returns Conversations_order_by.Last_line, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetLast_line() *Order_by { return v.Last_line }
+
+// GetLast_message_at returns Conversations_order_by.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetLast_message_at() *Order_by { return v.Last_message_at }
+
+// GetLast_seen_at returns Conversations_order_by.Last_seen_at, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetLast_seen_at() *Order_by { return v.Last_seen_at }
+
+// GetMessages_aggregate returns Conversations_order_by.Messages_aggregate, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetMessages_aggregate() *Messages_aggregate_order_by {
+	return v.Messages_aggregate
+}
+
+// GetStatus returns Conversations_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetTitle returns Conversations_order_by.Title, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetTitle() *Order_by { return v.Title }
+
+// GetTurns_aggregate returns Conversations_order_by.Turns_aggregate, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetTurns_aggregate() *Turns_aggregate_order_by {
+	return v.Turns_aggregate
+}
+
+// GetUpdated_at returns Conversations_order_by.Updated_at, and is useful for accessing the field via an interface.
+func (v *Conversations_order_by) GetUpdated_at() *Order_by { return v.Updated_at }
 
 // CreateAssetCreate_assetCreate_asset_output includes the requested fields of the GraphQL type create_asset_output.
 type CreateAssetCreate_assetCreate_asset_output struct {
@@ -872,6 +1955,168 @@ func (v *CreatePersonalAccessTokenResponse) GetCreate_personal_access_token() Cr
 	return v.Create_personal_access_token
 }
 
+// CreateStyleKitInsert_style_kits_oneStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type CreateStyleKitInsert_style_kits_oneStyle_kits struct {
+	Id                  string          `json:"id"`
+	Slug                *string         `json:"slug"`
+	Name                string          `json:"name"`
+	Summary             string          `json:"summary"`
+	Category            string          `json:"category"`
+	Input_mode          string          `json:"input_mode"`
+	Style_markdown      string          `json:"style_markdown"`
+	Reference_asset_ids json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string         `json:"source_project_id"`
+	Is_builtin          bool            `json:"is_builtin"`
+	Preview_poster_url  *string         `json:"preview_poster_url"`
+	Preview_video_url   *string         `json:"preview_video_url"`
+	Before_poster_url   *string         `json:"before_poster_url"`
+	Before_video_url    *string         `json:"before_video_url"`
+	Prompt_hint         string          `json:"prompt_hint"`
+	Featured            bool            `json:"featured"`
+	Tags                json.RawMessage `json:"tags"`
+	I18n                json.RawMessage `json:"i18n"`
+	Example_slug        *string         `json:"example_slug"`
+	Sort_order          int             `json:"sort_order"`
+	Created_at          string          `json:"created_at"`
+	Updated_at          string          `json:"updated_at"`
+}
+
+// GetId returns CreateStyleKitInsert_style_kits_oneStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns CreateStyleKitInsert_style_kits_oneStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns CreateStyleKitInsert_style_kits_oneStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns CreateStyleKitInsert_style_kits_oneStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns CreateStyleKitInsert_style_kits_oneStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns CreateStyleKitInsert_style_kits_oneStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetStyle_markdown returns CreateStyleKitInsert_style_kits_oneStyle_kits.Style_markdown, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetStyle_markdown() string {
+	return v.Style_markdown
+}
+
+// GetReference_asset_ids returns CreateStyleKitInsert_style_kits_oneStyle_kits.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetReference_asset_ids() json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns CreateStyleKitInsert_style_kits_oneStyle_kits.Source_project_id, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetSource_project_id() *string {
+	return v.Source_project_id
+}
+
+// GetIs_builtin returns CreateStyleKitInsert_style_kits_oneStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetPreview_poster_url returns CreateStyleKitInsert_style_kits_oneStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetPreview_poster_url() *string {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns CreateStyleKitInsert_style_kits_oneStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetPreview_video_url() *string {
+	return v.Preview_video_url
+}
+
+// GetBefore_poster_url returns CreateStyleKitInsert_style_kits_oneStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetBefore_poster_url() *string {
+	return v.Before_poster_url
+}
+
+// GetBefore_video_url returns CreateStyleKitInsert_style_kits_oneStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetBefore_video_url() *string {
+	return v.Before_video_url
+}
+
+// GetPrompt_hint returns CreateStyleKitInsert_style_kits_oneStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetPrompt_hint() string { return v.Prompt_hint }
+
+// GetFeatured returns CreateStyleKitInsert_style_kits_oneStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns CreateStyleKitInsert_style_kits_oneStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns CreateStyleKitInsert_style_kits_oneStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns CreateStyleKitInsert_style_kits_oneStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetExample_slug() *string {
+	return v.Example_slug
+}
+
+// GetSort_order returns CreateStyleKitInsert_style_kits_oneStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetCreated_at returns CreateStyleKitInsert_style_kits_oneStyle_kits.Created_at, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns CreateStyleKitInsert_style_kits_oneStyle_kits.Updated_at, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitInsert_style_kits_oneStyle_kits) GetUpdated_at() string { return v.Updated_at }
+
+// CreateStyleKitResponse is returned by CreateStyleKit on success.
+type CreateStyleKitResponse struct {
+	// insert a single row into the table: "style_kits"
+	Insert_style_kits_one *CreateStyleKitInsert_style_kits_oneStyle_kits `json:"insert_style_kits_one"`
+}
+
+// GetInsert_style_kits_one returns CreateStyleKitResponse.Insert_style_kits_one, and is useful for accessing the field via an interface.
+func (v *CreateStyleKitResponse) GetInsert_style_kits_one() *CreateStyleKitInsert_style_kits_oneStyle_kits {
+	return v.Insert_style_kits_one
+}
+
+// Boolean expression to compare columns of type "date". All fields are combined with logical 'AND'.
+type Date_comparison_exp struct {
+	Eq      *string  `json:"_eq"`
+	Gt      *string  `json:"_gt"`
+	Gte     *string  `json:"_gte"`
+	In      []string `json:"_in"`
+	Is_null *bool    `json:"_is_null"`
+	Lt      *string  `json:"_lt"`
+	Lte     *string  `json:"_lte"`
+	Neq     *string  `json:"_neq"`
+	Nin     []string `json:"_nin"`
+}
+
+// GetEq returns Date_comparison_exp.Eq, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetEq() *string { return v.Eq }
+
+// GetGt returns Date_comparison_exp.Gt, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetGt() *string { return v.Gt }
+
+// GetGte returns Date_comparison_exp.Gte, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetGte() *string { return v.Gte }
+
+// GetIn returns Date_comparison_exp.In, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetIn() []string { return v.In }
+
+// GetIs_null returns Date_comparison_exp.Is_null, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetIs_null() *bool { return v.Is_null }
+
+// GetLt returns Date_comparison_exp.Lt, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetLt() *string { return v.Lt }
+
+// GetLte returns Date_comparison_exp.Lte, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetLte() *string { return v.Lte }
+
+// GetNeq returns Date_comparison_exp.Neq, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetNeq() *string { return v.Neq }
+
+// GetNin returns Date_comparison_exp.Nin, and is useful for accessing the field via an interface.
+func (v *Date_comparison_exp) GetNin() []string { return v.Nin }
+
 // DeleteAssetActionDelete_assetDelete_asset_output includes the requested fields of the GraphQL type delete_asset_output.
 type DeleteAssetActionDelete_assetDelete_asset_output struct {
 	Success bool `json:"success"`
@@ -889,6 +2134,72 @@ type DeleteAssetActionResponse struct {
 // GetDelete_asset returns DeleteAssetActionResponse.Delete_asset, and is useful for accessing the field via an interface.
 func (v *DeleteAssetActionResponse) GetDelete_asset() DeleteAssetActionDelete_assetDelete_asset_output {
 	return v.Delete_asset
+}
+
+// DeleteConversationDelete_conversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type DeleteConversationDelete_conversations_by_pkConversations struct {
+	Id string `json:"id"`
+}
+
+// GetId returns DeleteConversationDelete_conversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *DeleteConversationDelete_conversations_by_pkConversations) GetId() string { return v.Id }
+
+// DeleteConversationResponse is returned by DeleteConversation on success.
+type DeleteConversationResponse struct {
+	// delete single row from the table: "conversations"
+	Delete_conversations_by_pk *DeleteConversationDelete_conversations_by_pkConversations `json:"delete_conversations_by_pk"`
+}
+
+// GetDelete_conversations_by_pk returns DeleteConversationResponse.Delete_conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *DeleteConversationResponse) GetDelete_conversations_by_pk() *DeleteConversationDelete_conversations_by_pkConversations {
+	return v.Delete_conversations_by_pk
+}
+
+// DeleteProjectDelete_projects_by_pkProjects includes the requested fields of the GraphQL type projects.
+// The GraphQL type's documentation follows.
+//
+// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+type DeleteProjectDelete_projects_by_pkProjects struct {
+	Id string `json:"id"`
+}
+
+// GetId returns DeleteProjectDelete_projects_by_pkProjects.Id, and is useful for accessing the field via an interface.
+func (v *DeleteProjectDelete_projects_by_pkProjects) GetId() string { return v.Id }
+
+// DeleteProjectResponse is returned by DeleteProject on success.
+type DeleteProjectResponse struct {
+	// delete single row from the table: "projects"
+	Delete_projects_by_pk *DeleteProjectDelete_projects_by_pkProjects `json:"delete_projects_by_pk"`
+}
+
+// GetDelete_projects_by_pk returns DeleteProjectResponse.Delete_projects_by_pk, and is useful for accessing the field via an interface.
+func (v *DeleteProjectResponse) GetDelete_projects_by_pk() *DeleteProjectDelete_projects_by_pkProjects {
+	return v.Delete_projects_by_pk
+}
+
+// DeleteStyleKitDelete_style_kits_by_pkStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type DeleteStyleKitDelete_style_kits_by_pkStyle_kits struct {
+	Id string `json:"id"`
+}
+
+// GetId returns DeleteStyleKitDelete_style_kits_by_pkStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *DeleteStyleKitDelete_style_kits_by_pkStyle_kits) GetId() string { return v.Id }
+
+// DeleteStyleKitResponse is returned by DeleteStyleKit on success.
+type DeleteStyleKitResponse struct {
+	// delete single row from the table: "style_kits"
+	Delete_style_kits_by_pk *DeleteStyleKitDelete_style_kits_by_pkStyle_kits `json:"delete_style_kits_by_pk"`
+}
+
+// GetDelete_style_kits_by_pk returns DeleteStyleKitResponse.Delete_style_kits_by_pk, and is useful for accessing the field via an interface.
+func (v *DeleteStyleKitResponse) GetDelete_style_kits_by_pk() *DeleteStyleKitDelete_style_kits_by_pkStyle_kits {
+	return v.Delete_style_kits_by_pk
 }
 
 // DismissAssetImportResponse is returned by DismissAssetImport on success.
@@ -943,10 +2254,16 @@ func (v *EnsureAffiliateResponse) GetEnsure_affiliate() EnsureAffiliateEnsure_af
 
 // EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output includes the requested fields of the GraphQL type estimate_pipeline_cost_output.
 type EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output struct {
-	Pipeline_slug        string           `json:"pipeline_slug"`
-	Reservation_mc       int              `json:"reservation_mc"`
-	Estimated_mc         int              `json:"estimated_mc"`
-	Is_metered           bool             `json:"is_metered"`
+	Pipeline_slug  string `json:"pipeline_slug"`
+	Reservation_mc int    `json:"reservation_mc"`
+	Estimated_mc   int    `json:"estimated_mc"`
+	Is_metered     bool   `json:"is_metered"`
+	// True when estimated_mc is what a run usually costs and not a full quote: a run that needs more work costs more. reservation_mc is the most the run can cost.
+	Estimate_is_partial bool `json:"estimate_is_partial"`
+	// Set for a run that holds its credits step by step instead of all at once: the most the run can hold in total. reservation_mc is then what it holds to start, and estimated_mc what a whole run usually costs. Such a run stops when the credits run out and keeps what it finished.
+	Ceiling_mc *int `json:"ceiling_mc"`
+	// True when the price goes by the length of the input file and that length is not known: the input names no file, or one that is not in your library. The figures are then those of the longest file the pipeline takes.
+	Length_unknown       bool             `json:"length_unknown"`
 	Routed_model         *string          `json:"routed_model"`
 	Routed_reason_code   *string          `json:"routed_reason_code"`
 	Routed_reason_params *json.RawMessage `json:"routed_reason_params"`
@@ -972,6 +2289,21 @@ func (v *EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output
 // GetIs_metered returns EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output.Is_metered, and is useful for accessing the field via an interface.
 func (v *EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output) GetIs_metered() bool {
 	return v.Is_metered
+}
+
+// GetEstimate_is_partial returns EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output.Estimate_is_partial, and is useful for accessing the field via an interface.
+func (v *EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output) GetEstimate_is_partial() bool {
+	return v.Estimate_is_partial
+}
+
+// GetCeiling_mc returns EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output.Ceiling_mc, and is useful for accessing the field via an interface.
+func (v *EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output) GetCeiling_mc() *int {
+	return v.Ceiling_mc
+}
+
+// GetLength_unknown returns EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output.Length_unknown, and is useful for accessing the field via an interface.
+func (v *EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output) GetLength_unknown() bool {
+	return v.Length_unknown
 }
 
 // GetRouted_model returns EstimatePipelineCostEstimate_pipeline_costEstimate_pipeline_cost_output.Routed_model, and is useful for accessing the field via an interface.
@@ -1035,6 +2367,56 @@ type ExchangeAuthHandoffCodeResponse struct {
 // GetExchange_auth_handoff_code returns ExchangeAuthHandoffCodeResponse.Exchange_auth_handoff_code, and is useful for accessing the field via an interface.
 func (v *ExchangeAuthHandoffCodeResponse) GetExchange_auth_handoff_code() ExchangeAuthHandoffCodeExchange_auth_handoff_codeExchange_auth_handoff_code_output {
 	return v.Exchange_auth_handoff_code
+}
+
+// ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response includes the requested fields of the GraphQL type assistant_memory_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "assistant_memory"
+type ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
+}
+
+// ForgetAllFactsResponse is returned by ForgetAllFacts on success.
+type ForgetAllFactsResponse struct {
+	// delete data from the table: "assistant_memory"
+	Delete_assistant_memory *ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response `json:"delete_assistant_memory"`
+}
+
+// GetDelete_assistant_memory returns ForgetAllFactsResponse.Delete_assistant_memory, and is useful for accessing the field via an interface.
+func (v *ForgetAllFactsResponse) GetDelete_assistant_memory() *ForgetAllFactsDelete_assistant_memoryAssistant_memory_mutation_response {
+	return v.Delete_assistant_memory
+}
+
+// ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response includes the requested fields of the GraphQL type assistant_memory_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "assistant_memory"
+type ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
+}
+
+// ForgetFactResponse is returned by ForgetFact on success.
+type ForgetFactResponse struct {
+	// delete data from the table: "assistant_memory"
+	Delete_assistant_memory *ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response `json:"delete_assistant_memory"`
+}
+
+// GetDelete_assistant_memory returns ForgetFactResponse.Delete_assistant_memory, and is useful for accessing the field via an interface.
+func (v *ForgetFactResponse) GetDelete_assistant_memory() *ForgetFactDelete_assistant_memoryAssistant_memory_mutation_response {
+	return v.Delete_assistant_memory
 }
 
 // GetActivePipelineRunsActive_countPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
@@ -1128,6 +2510,147 @@ func (v *GetActivePipelineRunsResponse) GetActive_count() GetActivePipelineRunsA
 	return v.Active_count
 }
 
+// GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms includes the requested fields of the GraphQL type affiliate_terms.
+// The GraphQL type's documentation follows.
+//
+// The terms of the affiliate program. The row standard holds the rate every affiliate earns unless an admin gives them one of their own.
+type GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms struct {
+	// The share of the price of every pack a referred person buys, in percent.
+	Commission_percent int `json:"commission_percent"`
+}
+
+// GetCommission_percent returns GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms.Commission_percent, and is useful for accessing the field via an interface.
+func (v *GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms) GetCommission_percent() int {
+	return v.Commission_percent
+}
+
+// GetAffiliateTermsResponse is returned by GetAffiliateTerms on success.
+type GetAffiliateTermsResponse struct {
+	// fetch data from the table: "affiliate_terms" using primary key columns
+	Affiliate_terms_by_pk *GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms `json:"affiliate_terms_by_pk"`
+}
+
+// GetAffiliate_terms_by_pk returns GetAffiliateTermsResponse.Affiliate_terms_by_pk, and is useful for accessing the field via an interface.
+func (v *GetAffiliateTermsResponse) GetAffiliate_terms_by_pk() *GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms {
+	return v.Affiliate_terms_by_pk
+}
+
+// GetAssetTagCountsAsset_tag_counts includes the requested fields of the GraphQL type asset_tag_counts.
+// The GraphQL type's documentation follows.
+//
+// The number of assets that carry each tag, per media type.
+type GetAssetTagCountsAsset_tag_counts struct {
+	Tag         *string `json:"tag"`
+	Type        *string `json:"type"`
+	Asset_count *int    `json:"asset_count"`
+}
+
+// GetTag returns GetAssetTagCountsAsset_tag_counts.Tag, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsAsset_tag_counts) GetTag() *string { return v.Tag }
+
+// GetType returns GetAssetTagCountsAsset_tag_counts.Type, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsAsset_tag_counts) GetType() *string { return v.Type }
+
+// GetAsset_count returns GetAssetTagCountsAsset_tag_counts.Asset_count, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsAsset_tag_counts) GetAsset_count() *int { return v.Asset_count }
+
+// GetAssetTagCountsAsset_tag_counts_aggregate includes the requested fields of the GraphQL type asset_tag_counts_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "asset_tag_counts"
+type GetAssetTagCountsAsset_tag_counts_aggregate struct {
+	Aggregate *GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetAssetTagCountsAsset_tag_counts_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsAsset_tag_counts_aggregate) GetAggregate() *GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields includes the requested fields of the GraphQL type asset_tag_counts_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "asset_tag_counts"
+type GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsAsset_tag_counts_aggregateAggregateAsset_tag_counts_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetAssetTagCountsResponse is returned by GetAssetTagCounts on success.
+type GetAssetTagCountsResponse struct {
+	// fetch data from the table: "asset_tag_counts"
+	Asset_tag_counts []GetAssetTagCountsAsset_tag_counts `json:"asset_tag_counts"`
+	// fetch aggregated fields from the table: "asset_tag_counts"
+	Asset_tag_counts_aggregate GetAssetTagCountsAsset_tag_counts_aggregate `json:"asset_tag_counts_aggregate"`
+}
+
+// GetAsset_tag_counts returns GetAssetTagCountsResponse.Asset_tag_counts, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsResponse) GetAsset_tag_counts() []GetAssetTagCountsAsset_tag_counts {
+	return v.Asset_tag_counts
+}
+
+// GetAsset_tag_counts_aggregate returns GetAssetTagCountsResponse.Asset_tag_counts_aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssetTagCountsResponse) GetAsset_tag_counts_aggregate() GetAssetTagCountsAsset_tag_counts_aggregate {
+	return v.Asset_tag_counts_aggregate
+}
+
+// GetAssetTagsAsset_tags includes the requested fields of the GraphQL type asset_tags.
+// The GraphQL type's documentation follows.
+//
+// Tags attached to assets, searchable and filterable by media type.
+type GetAssetTagsAsset_tags struct {
+	Tag *string `json:"tag"`
+}
+
+// GetTag returns GetAssetTagsAsset_tags.Tag, and is useful for accessing the field via an interface.
+func (v *GetAssetTagsAsset_tags) GetTag() *string { return v.Tag }
+
+// GetAssetTagsAsset_tags_aggregate includes the requested fields of the GraphQL type asset_tags_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "asset_tags"
+type GetAssetTagsAsset_tags_aggregate struct {
+	Aggregate *GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetAssetTagsAsset_tags_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssetTagsAsset_tags_aggregate) GetAggregate() *GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields includes the requested fields of the GraphQL type asset_tags_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "asset_tags"
+type GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetAssetTagsAsset_tags_aggregateAggregateAsset_tags_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetAssetTagsResponse is returned by GetAssetTags on success.
+type GetAssetTagsResponse struct {
+	// fetch data from the table: "asset_tags"
+	Asset_tags []GetAssetTagsAsset_tags `json:"asset_tags"`
+	// fetch aggregated fields from the table: "asset_tags"
+	Asset_tags_aggregate GetAssetTagsAsset_tags_aggregate `json:"asset_tags_aggregate"`
+}
+
+// GetAsset_tags returns GetAssetTagsResponse.Asset_tags, and is useful for accessing the field via an interface.
+func (v *GetAssetTagsResponse) GetAsset_tags() []GetAssetTagsAsset_tags { return v.Asset_tags }
+
+// GetAsset_tags_aggregate returns GetAssetTagsResponse.Asset_tags_aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssetTagsResponse) GetAsset_tags_aggregate() GetAssetTagsAsset_tags_aggregate {
+	return v.Asset_tags_aggregate
+}
+
 // GetAssetThumbnailAssets_by_pkAssets includes the requested fields of the GraphQL type assets.
 // The GraphQL type's documentation follows.
 //
@@ -1195,7 +2718,7 @@ func (v *GetAssetThumbnailsByIdsAssets) GetPreview_frames() []string { return v.
 
 // GetAssetThumbnailsByIdsResponse is returned by GetAssetThumbnailsByIds on success.
 type GetAssetThumbnailsByIdsResponse struct {
-	// An array relationship
+	// fetch data from the table: "assets"
 	Assets []GetAssetThumbnailsByIdsAssets `json:"assets"`
 }
 
@@ -1204,19 +2727,1102 @@ func (v *GetAssetThumbnailsByIdsResponse) GetAssets() []GetAssetThumbnailsByIdsA
 	return v.Assets
 }
 
+// GetAssistantScheduleOfChatAssistant_schedules includes the requested fields of the GraphQL type assistant_schedules.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_schedules"
+type GetAssistantScheduleOfChatAssistant_schedules struct {
+	AssistantScheduleRow `json:"-"`
+}
+
+// GetId returns GetAssistantScheduleOfChatAssistant_schedules.Id, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetId() string {
+	return v.AssistantScheduleRow.Id
+}
+
+// GetConversation_id returns GetAssistantScheduleOfChatAssistant_schedules.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetConversation_id() *string {
+	return v.AssistantScheduleRow.Conversation_id
+}
+
+// GetTitle returns GetAssistantScheduleOfChatAssistant_schedules.Title, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetTitle() string {
+	return v.AssistantScheduleRow.Title
+}
+
+// GetTask returns GetAssistantScheduleOfChatAssistant_schedules.Task, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetTask() string {
+	return v.AssistantScheduleRow.Task
+}
+
+// GetAsset_ids returns GetAssistantScheduleOfChatAssistant_schedules.Asset_ids, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetAsset_ids() []string {
+	return v.AssistantScheduleRow.Asset_ids
+}
+
+// GetCadence returns GetAssistantScheduleOfChatAssistant_schedules.Cadence, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetCadence() string {
+	return v.AssistantScheduleRow.Cadence
+}
+
+// GetWeekday returns GetAssistantScheduleOfChatAssistant_schedules.Weekday, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetWeekday() *int16 {
+	return v.AssistantScheduleRow.Weekday
+}
+
+// GetMonth_day returns GetAssistantScheduleOfChatAssistant_schedules.Month_day, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetMonth_day() *int16 {
+	return v.AssistantScheduleRow.Month_day
+}
+
+// GetAt_time returns GetAssistantScheduleOfChatAssistant_schedules.At_time, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetAt_time() string {
+	return v.AssistantScheduleRow.At_time
+}
+
+// GetTimezone returns GetAssistantScheduleOfChatAssistant_schedules.Timezone, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetTimezone() string {
+	return v.AssistantScheduleRow.Timezone
+}
+
+// GetMax_run_mc returns GetAssistantScheduleOfChatAssistant_schedules.Max_run_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetMax_run_mc() int64 {
+	return v.AssistantScheduleRow.Max_run_mc
+}
+
+// GetMax_month_mc returns GetAssistantScheduleOfChatAssistant_schedules.Max_month_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetMax_month_mc() int64 {
+	return v.AssistantScheduleRow.Max_month_mc
+}
+
+// GetStatus returns GetAssistantScheduleOfChatAssistant_schedules.Status, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetStatus() string {
+	return v.AssistantScheduleRow.Status
+}
+
+// GetPaused_reason returns GetAssistantScheduleOfChatAssistant_schedules.Paused_reason, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetPaused_reason() *string {
+	return v.AssistantScheduleRow.Paused_reason
+}
+
+// GetNext_run_at returns GetAssistantScheduleOfChatAssistant_schedules.Next_run_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetNext_run_at() *string {
+	return v.AssistantScheduleRow.Next_run_at
+}
+
+// GetLast_run_at returns GetAssistantScheduleOfChatAssistant_schedules.Last_run_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetLast_run_at() *string {
+	return v.AssistantScheduleRow.Last_run_at
+}
+
+// GetMonth_spent_mc returns GetAssistantScheduleOfChatAssistant_schedules.Month_spent_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetMonth_spent_mc() *int64 {
+	return v.AssistantScheduleRow.Month_spent_mc
+}
+
+// GetLast_status returns GetAssistantScheduleOfChatAssistant_schedules.Last_status, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatAssistant_schedules) GetLast_status() *string {
+	return v.AssistantScheduleRow.Last_status
+}
+
+func (v *GetAssistantScheduleOfChatAssistant_schedules) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetAssistantScheduleOfChatAssistant_schedules
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetAssistantScheduleOfChatAssistant_schedules = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.AssistantScheduleRow)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalGetAssistantScheduleOfChatAssistant_schedules struct {
+	Id string `json:"id"`
+
+	Conversation_id *string `json:"conversation_id"`
+
+	Title string `json:"title"`
+
+	Task string `json:"task"`
+
+	Asset_ids []string `json:"asset_ids"`
+
+	Cadence string `json:"cadence"`
+
+	Weekday *int16 `json:"weekday"`
+
+	Month_day *int16 `json:"month_day"`
+
+	At_time string `json:"at_time"`
+
+	Timezone string `json:"timezone"`
+
+	Max_run_mc int64 `json:"max_run_mc"`
+
+	Max_month_mc int64 `json:"max_month_mc"`
+
+	Status string `json:"status"`
+
+	Paused_reason *string `json:"paused_reason"`
+
+	Next_run_at *string `json:"next_run_at"`
+
+	Last_run_at *string `json:"last_run_at"`
+
+	Month_spent_mc *int64 `json:"month_spent_mc"`
+
+	Last_status *string `json:"last_status"`
+}
+
+func (v *GetAssistantScheduleOfChatAssistant_schedules) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetAssistantScheduleOfChatAssistant_schedules) __premarshalJSON() (*__premarshalGetAssistantScheduleOfChatAssistant_schedules, error) {
+	var retval __premarshalGetAssistantScheduleOfChatAssistant_schedules
+
+	retval.Id = v.AssistantScheduleRow.Id
+	retval.Conversation_id = v.AssistantScheduleRow.Conversation_id
+	retval.Title = v.AssistantScheduleRow.Title
+	retval.Task = v.AssistantScheduleRow.Task
+	retval.Asset_ids = v.AssistantScheduleRow.Asset_ids
+	retval.Cadence = v.AssistantScheduleRow.Cadence
+	retval.Weekday = v.AssistantScheduleRow.Weekday
+	retval.Month_day = v.AssistantScheduleRow.Month_day
+	retval.At_time = v.AssistantScheduleRow.At_time
+	retval.Timezone = v.AssistantScheduleRow.Timezone
+	retval.Max_run_mc = v.AssistantScheduleRow.Max_run_mc
+	retval.Max_month_mc = v.AssistantScheduleRow.Max_month_mc
+	retval.Status = v.AssistantScheduleRow.Status
+	retval.Paused_reason = v.AssistantScheduleRow.Paused_reason
+	retval.Next_run_at = v.AssistantScheduleRow.Next_run_at
+	retval.Last_run_at = v.AssistantScheduleRow.Last_run_at
+	retval.Month_spent_mc = v.AssistantScheduleRow.Month_spent_mc
+	retval.Last_status = v.AssistantScheduleRow.Last_status
+	return &retval, nil
+}
+
+// GetAssistantScheduleOfChatResponse is returned by GetAssistantScheduleOfChat on success.
+type GetAssistantScheduleOfChatResponse struct {
+	// fetch data from the table: "assistant_schedules"
+	Assistant_schedules []GetAssistantScheduleOfChatAssistant_schedules `json:"assistant_schedules"`
+}
+
+// GetAssistant_schedules returns GetAssistantScheduleOfChatResponse.Assistant_schedules, and is useful for accessing the field via an interface.
+func (v *GetAssistantScheduleOfChatResponse) GetAssistant_schedules() []GetAssistantScheduleOfChatAssistant_schedules {
+	return v.Assistant_schedules
+}
+
+// GetAssistantSchedulesAssistant_schedules includes the requested fields of the GraphQL type assistant_schedules.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_schedules"
+type GetAssistantSchedulesAssistant_schedules struct {
+	AssistantScheduleRow `json:"-"`
+}
+
+// GetId returns GetAssistantSchedulesAssistant_schedules.Id, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetId() string { return v.AssistantScheduleRow.Id }
+
+// GetConversation_id returns GetAssistantSchedulesAssistant_schedules.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetConversation_id() *string {
+	return v.AssistantScheduleRow.Conversation_id
+}
+
+// GetTitle returns GetAssistantSchedulesAssistant_schedules.Title, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetTitle() string {
+	return v.AssistantScheduleRow.Title
+}
+
+// GetTask returns GetAssistantSchedulesAssistant_schedules.Task, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetTask() string {
+	return v.AssistantScheduleRow.Task
+}
+
+// GetAsset_ids returns GetAssistantSchedulesAssistant_schedules.Asset_ids, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetAsset_ids() []string {
+	return v.AssistantScheduleRow.Asset_ids
+}
+
+// GetCadence returns GetAssistantSchedulesAssistant_schedules.Cadence, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetCadence() string {
+	return v.AssistantScheduleRow.Cadence
+}
+
+// GetWeekday returns GetAssistantSchedulesAssistant_schedules.Weekday, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetWeekday() *int16 {
+	return v.AssistantScheduleRow.Weekday
+}
+
+// GetMonth_day returns GetAssistantSchedulesAssistant_schedules.Month_day, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetMonth_day() *int16 {
+	return v.AssistantScheduleRow.Month_day
+}
+
+// GetAt_time returns GetAssistantSchedulesAssistant_schedules.At_time, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetAt_time() string {
+	return v.AssistantScheduleRow.At_time
+}
+
+// GetTimezone returns GetAssistantSchedulesAssistant_schedules.Timezone, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetTimezone() string {
+	return v.AssistantScheduleRow.Timezone
+}
+
+// GetMax_run_mc returns GetAssistantSchedulesAssistant_schedules.Max_run_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetMax_run_mc() int64 {
+	return v.AssistantScheduleRow.Max_run_mc
+}
+
+// GetMax_month_mc returns GetAssistantSchedulesAssistant_schedules.Max_month_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetMax_month_mc() int64 {
+	return v.AssistantScheduleRow.Max_month_mc
+}
+
+// GetStatus returns GetAssistantSchedulesAssistant_schedules.Status, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetStatus() string {
+	return v.AssistantScheduleRow.Status
+}
+
+// GetPaused_reason returns GetAssistantSchedulesAssistant_schedules.Paused_reason, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetPaused_reason() *string {
+	return v.AssistantScheduleRow.Paused_reason
+}
+
+// GetNext_run_at returns GetAssistantSchedulesAssistant_schedules.Next_run_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetNext_run_at() *string {
+	return v.AssistantScheduleRow.Next_run_at
+}
+
+// GetLast_run_at returns GetAssistantSchedulesAssistant_schedules.Last_run_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetLast_run_at() *string {
+	return v.AssistantScheduleRow.Last_run_at
+}
+
+// GetMonth_spent_mc returns GetAssistantSchedulesAssistant_schedules.Month_spent_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetMonth_spent_mc() *int64 {
+	return v.AssistantScheduleRow.Month_spent_mc
+}
+
+// GetLast_status returns GetAssistantSchedulesAssistant_schedules.Last_status, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesAssistant_schedules) GetLast_status() *string {
+	return v.AssistantScheduleRow.Last_status
+}
+
+func (v *GetAssistantSchedulesAssistant_schedules) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetAssistantSchedulesAssistant_schedules
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetAssistantSchedulesAssistant_schedules = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.AssistantScheduleRow)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalGetAssistantSchedulesAssistant_schedules struct {
+	Id string `json:"id"`
+
+	Conversation_id *string `json:"conversation_id"`
+
+	Title string `json:"title"`
+
+	Task string `json:"task"`
+
+	Asset_ids []string `json:"asset_ids"`
+
+	Cadence string `json:"cadence"`
+
+	Weekday *int16 `json:"weekday"`
+
+	Month_day *int16 `json:"month_day"`
+
+	At_time string `json:"at_time"`
+
+	Timezone string `json:"timezone"`
+
+	Max_run_mc int64 `json:"max_run_mc"`
+
+	Max_month_mc int64 `json:"max_month_mc"`
+
+	Status string `json:"status"`
+
+	Paused_reason *string `json:"paused_reason"`
+
+	Next_run_at *string `json:"next_run_at"`
+
+	Last_run_at *string `json:"last_run_at"`
+
+	Month_spent_mc *int64 `json:"month_spent_mc"`
+
+	Last_status *string `json:"last_status"`
+}
+
+func (v *GetAssistantSchedulesAssistant_schedules) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetAssistantSchedulesAssistant_schedules) __premarshalJSON() (*__premarshalGetAssistantSchedulesAssistant_schedules, error) {
+	var retval __premarshalGetAssistantSchedulesAssistant_schedules
+
+	retval.Id = v.AssistantScheduleRow.Id
+	retval.Conversation_id = v.AssistantScheduleRow.Conversation_id
+	retval.Title = v.AssistantScheduleRow.Title
+	retval.Task = v.AssistantScheduleRow.Task
+	retval.Asset_ids = v.AssistantScheduleRow.Asset_ids
+	retval.Cadence = v.AssistantScheduleRow.Cadence
+	retval.Weekday = v.AssistantScheduleRow.Weekday
+	retval.Month_day = v.AssistantScheduleRow.Month_day
+	retval.At_time = v.AssistantScheduleRow.At_time
+	retval.Timezone = v.AssistantScheduleRow.Timezone
+	retval.Max_run_mc = v.AssistantScheduleRow.Max_run_mc
+	retval.Max_month_mc = v.AssistantScheduleRow.Max_month_mc
+	retval.Status = v.AssistantScheduleRow.Status
+	retval.Paused_reason = v.AssistantScheduleRow.Paused_reason
+	retval.Next_run_at = v.AssistantScheduleRow.Next_run_at
+	retval.Last_run_at = v.AssistantScheduleRow.Last_run_at
+	retval.Month_spent_mc = v.AssistantScheduleRow.Month_spent_mc
+	retval.Last_status = v.AssistantScheduleRow.Last_status
+	return &retval, nil
+}
+
+// GetAssistantSchedulesResponse is returned by GetAssistantSchedules on success.
+type GetAssistantSchedulesResponse struct {
+	// fetch data from the table: "assistant_schedules"
+	Assistant_schedules []GetAssistantSchedulesAssistant_schedules `json:"assistant_schedules"`
+}
+
+// GetAssistant_schedules returns GetAssistantSchedulesResponse.Assistant_schedules, and is useful for accessing the field via an interface.
+func (v *GetAssistantSchedulesResponse) GetAssistant_schedules() []GetAssistantSchedulesAssistant_schedules {
+	return v.Assistant_schedules
+}
+
+// GetAssistantSettingsAssistant_memory includes the requested fields of the GraphQL type assistant_memory.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_memory"
+type GetAssistantSettingsAssistant_memory struct {
+	Id         string `json:"id"`
+	Text       string `json:"text"`
+	Created_at string `json:"created_at"`
+}
+
+// GetId returns GetAssistantSettingsAssistant_memory.Id, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_memory) GetId() string { return v.Id }
+
+// GetText returns GetAssistantSettingsAssistant_memory.Text, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_memory) GetText() string { return v.Text }
+
+// GetCreated_at returns GetAssistantSettingsAssistant_memory.Created_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_memory) GetCreated_at() string { return v.Created_at }
+
+// GetAssistantSettingsAssistant_settings includes the requested fields of the GraphQL type assistant_settings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_settings"
+type GetAssistantSettingsAssistant_settings struct {
+	Memory_enabled bool  `json:"memory_enabled"`
+	No_ask_mc      int64 `json:"no_ask_mc"`
+	Plan_cap_mc    int64 `json:"plan_cap_mc"`
+}
+
+// GetMemory_enabled returns GetAssistantSettingsAssistant_settings.Memory_enabled, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_settings) GetMemory_enabled() bool { return v.Memory_enabled }
+
+// GetNo_ask_mc returns GetAssistantSettingsAssistant_settings.No_ask_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_settings) GetNo_ask_mc() int64 { return v.No_ask_mc }
+
+// GetPlan_cap_mc returns GetAssistantSettingsAssistant_settings.Plan_cap_mc, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsAssistant_settings) GetPlan_cap_mc() int64 { return v.Plan_cap_mc }
+
+// GetAssistantSettingsNext_scheduleAssistant_schedules includes the requested fields of the GraphQL type assistant_schedules.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_schedules"
+type GetAssistantSettingsNext_scheduleAssistant_schedules struct {
+	Next_run_at *string `json:"next_run_at"`
+	Timezone    string  `json:"timezone"`
+}
+
+// GetNext_run_at returns GetAssistantSettingsNext_scheduleAssistant_schedules.Next_run_at, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsNext_scheduleAssistant_schedules) GetNext_run_at() *string {
+	return v.Next_run_at
+}
+
+// GetTimezone returns GetAssistantSettingsNext_scheduleAssistant_schedules.Timezone, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsNext_scheduleAssistant_schedules) GetTimezone() string {
+	return v.Timezone
+}
+
+// GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate includes the requested fields of the GraphQL type assistant_schedules_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "assistant_schedules"
+type GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate struct {
+	Aggregate *GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate) GetAggregate() *GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields includes the requested fields of the GraphQL type assistant_schedules_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "assistant_schedules"
+type GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetAssistantSettingsResponse is returned by GetAssistantSettings on success.
+type GetAssistantSettingsResponse struct {
+	// fetch data from the table: "assistant_settings"
+	Assistant_settings []GetAssistantSettingsAssistant_settings `json:"assistant_settings"`
+	// fetch data from the table: "assistant_memory"
+	Assistant_memory []GetAssistantSettingsAssistant_memory `json:"assistant_memory"`
+	// fetch aggregated fields from the table: "assistant_schedules"
+	Schedules GetAssistantSettingsSchedulesAssistant_schedules_aggregate `json:"schedules"`
+	// fetch aggregated fields from the table: "assistant_schedules"
+	Paused_schedules GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate `json:"paused_schedules"`
+	// fetch data from the table: "assistant_schedules"
+	Next_schedule []GetAssistantSettingsNext_scheduleAssistant_schedules `json:"next_schedule"`
+}
+
+// GetAssistant_settings returns GetAssistantSettingsResponse.Assistant_settings, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsResponse) GetAssistant_settings() []GetAssistantSettingsAssistant_settings {
+	return v.Assistant_settings
+}
+
+// GetAssistant_memory returns GetAssistantSettingsResponse.Assistant_memory, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsResponse) GetAssistant_memory() []GetAssistantSettingsAssistant_memory {
+	return v.Assistant_memory
+}
+
+// GetSchedules returns GetAssistantSettingsResponse.Schedules, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsResponse) GetSchedules() GetAssistantSettingsSchedulesAssistant_schedules_aggregate {
+	return v.Schedules
+}
+
+// GetPaused_schedules returns GetAssistantSettingsResponse.Paused_schedules, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsResponse) GetPaused_schedules() GetAssistantSettingsPaused_schedulesAssistant_schedules_aggregate {
+	return v.Paused_schedules
+}
+
+// GetNext_schedule returns GetAssistantSettingsResponse.Next_schedule, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsResponse) GetNext_schedule() []GetAssistantSettingsNext_scheduleAssistant_schedules {
+	return v.Next_schedule
+}
+
+// GetAssistantSettingsSchedulesAssistant_schedules_aggregate includes the requested fields of the GraphQL type assistant_schedules_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "assistant_schedules"
+type GetAssistantSettingsSchedulesAssistant_schedules_aggregate struct {
+	Aggregate *GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetAssistantSettingsSchedulesAssistant_schedules_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsSchedulesAssistant_schedules_aggregate) GetAggregate() *GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields includes the requested fields of the GraphQL type assistant_schedules_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "assistant_schedules"
+type GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetAssistantSettingsSchedulesAssistant_schedules_aggregateAggregateAssistant_schedules_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetAvailableStyleKitsResponse is returned by GetAvailableStyleKits on success.
+type GetAvailableStyleKitsResponse struct {
+	// fetch data from the table: "style_kits"
+	Style_kits []GetAvailableStyleKitsStyle_kits `json:"style_kits"`
+}
+
+// GetStyle_kits returns GetAvailableStyleKitsResponse.Style_kits, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsResponse) GetStyle_kits() []GetAvailableStyleKitsStyle_kits {
+	return v.Style_kits
+}
+
+// GetAvailableStyleKitsStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type GetAvailableStyleKitsStyle_kits struct {
+	Id                  string          `json:"id"`
+	Slug                *string         `json:"slug"`
+	Name                string          `json:"name"`
+	Summary             string          `json:"summary"`
+	Category            string          `json:"category"`
+	Input_mode          string          `json:"input_mode"`
+	Style_markdown      string          `json:"style_markdown"`
+	Reference_asset_ids json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string         `json:"source_project_id"`
+	Is_builtin          bool            `json:"is_builtin"`
+	Preview_poster_url  *string         `json:"preview_poster_url"`
+	Preview_video_url   *string         `json:"preview_video_url"`
+	Before_poster_url   *string         `json:"before_poster_url"`
+	Before_video_url    *string         `json:"before_video_url"`
+	Prompt_hint         string          `json:"prompt_hint"`
+	Featured            bool            `json:"featured"`
+	Tags                json.RawMessage `json:"tags"`
+	I18n                json.RawMessage `json:"i18n"`
+	Example_slug        *string         `json:"example_slug"`
+	Sort_order          int             `json:"sort_order"`
+	Created_at          string          `json:"created_at"`
+	Updated_at          string          `json:"updated_at"`
+}
+
+// GetId returns GetAvailableStyleKitsStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns GetAvailableStyleKitsStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns GetAvailableStyleKitsStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns GetAvailableStyleKitsStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns GetAvailableStyleKitsStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns GetAvailableStyleKitsStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetStyle_markdown returns GetAvailableStyleKitsStyle_kits.Style_markdown, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetStyle_markdown() string { return v.Style_markdown }
+
+// GetReference_asset_ids returns GetAvailableStyleKitsStyle_kits.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetReference_asset_ids() json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns GetAvailableStyleKitsStyle_kits.Source_project_id, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetSource_project_id() *string { return v.Source_project_id }
+
+// GetIs_builtin returns GetAvailableStyleKitsStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetPreview_poster_url returns GetAvailableStyleKitsStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetPreview_poster_url() *string {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns GetAvailableStyleKitsStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetPreview_video_url() *string { return v.Preview_video_url }
+
+// GetBefore_poster_url returns GetAvailableStyleKitsStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetBefore_poster_url() *string { return v.Before_poster_url }
+
+// GetBefore_video_url returns GetAvailableStyleKitsStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetBefore_video_url() *string { return v.Before_video_url }
+
+// GetPrompt_hint returns GetAvailableStyleKitsStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetPrompt_hint() string { return v.Prompt_hint }
+
+// GetFeatured returns GetAvailableStyleKitsStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns GetAvailableStyleKitsStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns GetAvailableStyleKitsStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns GetAvailableStyleKitsStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetExample_slug() *string { return v.Example_slug }
+
+// GetSort_order returns GetAvailableStyleKitsStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetCreated_at returns GetAvailableStyleKitsStyle_kits.Created_at, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns GetAvailableStyleKitsStyle_kits.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetAvailableStyleKitsStyle_kits) GetUpdated_at() string { return v.Updated_at }
+
+// GetBuiltinStylePresetsResponse is returned by GetBuiltinStylePresets on success.
+type GetBuiltinStylePresetsResponse struct {
+	// fetch data from the table: "style_kits"
+	Style_kits []GetBuiltinStylePresetsStyle_kits `json:"style_kits"`
+}
+
+// GetStyle_kits returns GetBuiltinStylePresetsResponse.Style_kits, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsResponse) GetStyle_kits() []GetBuiltinStylePresetsStyle_kits {
+	return v.Style_kits
+}
+
+// GetBuiltinStylePresetsStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type GetBuiltinStylePresetsStyle_kits struct {
+	Id                 string          `json:"id"`
+	Slug               *string         `json:"slug"`
+	Name               string          `json:"name"`
+	Summary            string          `json:"summary"`
+	Category           string          `json:"category"`
+	Input_mode         string          `json:"input_mode"`
+	Preview_poster_url *string         `json:"preview_poster_url"`
+	Preview_video_url  *string         `json:"preview_video_url"`
+	Before_poster_url  *string         `json:"before_poster_url"`
+	Before_video_url   *string         `json:"before_video_url"`
+	Prompt_hint        string          `json:"prompt_hint"`
+	Featured           bool            `json:"featured"`
+	Tags               json.RawMessage `json:"tags"`
+	I18n               json.RawMessage `json:"i18n"`
+	Example_slug       *string         `json:"example_slug"`
+	Is_builtin         bool            `json:"is_builtin"`
+	Sort_order         int             `json:"sort_order"`
+}
+
+// GetId returns GetBuiltinStylePresetsStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns GetBuiltinStylePresetsStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns GetBuiltinStylePresetsStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns GetBuiltinStylePresetsStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns GetBuiltinStylePresetsStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns GetBuiltinStylePresetsStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetPreview_poster_url returns GetBuiltinStylePresetsStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetPreview_poster_url() *string {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns GetBuiltinStylePresetsStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetPreview_video_url() *string { return v.Preview_video_url }
+
+// GetBefore_poster_url returns GetBuiltinStylePresetsStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetBefore_poster_url() *string { return v.Before_poster_url }
+
+// GetBefore_video_url returns GetBuiltinStylePresetsStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetBefore_video_url() *string { return v.Before_video_url }
+
+// GetPrompt_hint returns GetBuiltinStylePresetsStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetPrompt_hint() string { return v.Prompt_hint }
+
+// GetFeatured returns GetBuiltinStylePresetsStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns GetBuiltinStylePresetsStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns GetBuiltinStylePresetsStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns GetBuiltinStylePresetsStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetExample_slug() *string { return v.Example_slug }
+
+// GetIs_builtin returns GetBuiltinStylePresetsStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetSort_order returns GetBuiltinStylePresetsStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *GetBuiltinStylePresetsStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetChatFileMessagesMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type GetChatFileMessagesMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns GetChatFileMessagesMessages.Id, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns GetChatFileMessagesMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetConversation_id() string {
+	return v.ChatMessage.Conversation_id
+}
+
+// GetTurn_id returns GetChatFileMessagesMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns GetChatFileMessagesMessages.Seq, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns GetChatFileMessagesMessages.Role, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns GetChatFileMessagesMessages.Kind, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns GetChatFileMessagesMessages.Status, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns GetChatFileMessagesMessages.Parts, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns GetChatFileMessagesMessages.Text, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns GetChatFileMessagesMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesMessages) GetCreated_at() string { return v.ChatMessage.Created_at }
+
+func (v *GetChatFileMessagesMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetChatFileMessagesMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetChatFileMessagesMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalGetChatFileMessagesMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *GetChatFileMessagesMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetChatFileMessagesMessages) __premarshalJSON() (*__premarshalGetChatFileMessagesMessages, error) {
+	var retval __premarshalGetChatFileMessagesMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// GetChatFileMessagesResponse is returned by GetChatFileMessages on success.
+type GetChatFileMessagesResponse struct {
+	// An array relationship
+	Messages []GetChatFileMessagesMessages `json:"messages"`
+}
+
+// GetMessages returns GetChatFileMessagesResponse.Messages, and is useful for accessing the field via an interface.
+func (v *GetChatFileMessagesResponse) GetMessages() []GetChatFileMessagesMessages { return v.Messages }
+
+// GetChatProjectsProjects includes the requested fields of the GraphQL type projects.
+// The GraphQL type's documentation follows.
+//
+// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+type GetChatProjectsProjects struct {
+	Id      string  `json:"id"`
+	Chat_id *string `json:"chat_id"`
+	// What the project's folder holds; it counts toward the owner's storage.
+	Size_bytes int64  `json:"size_bytes"`
+	Created_at string `json:"created_at"`
+	Updated_at string `json:"updated_at"`
+	// What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size.
+	View *json.RawMessage `json:"view"`
+}
+
+// GetId returns GetChatProjectsProjects.Id, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetId() string { return v.Id }
+
+// GetChat_id returns GetChatProjectsProjects.Chat_id, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetChat_id() *string { return v.Chat_id }
+
+// GetSize_bytes returns GetChatProjectsProjects.Size_bytes, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetSize_bytes() int64 { return v.Size_bytes }
+
+// GetCreated_at returns GetChatProjectsProjects.Created_at, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns GetChatProjectsProjects.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetUpdated_at() string { return v.Updated_at }
+
+// GetView returns GetChatProjectsProjects.View, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsProjects) GetView() *json.RawMessage { return v.View }
+
+// GetChatProjectsResponse is returned by GetChatProjects on success.
+type GetChatProjectsResponse struct {
+	// fetch data from the table: "projects"
+	Projects []GetChatProjectsProjects `json:"projects"`
+}
+
+// GetProjects returns GetChatProjectsResponse.Projects, and is useful for accessing the field via an interface.
+func (v *GetChatProjectsResponse) GetProjects() []GetChatProjectsProjects { return v.Projects }
+
+// GetChatRunsPipeline_runs includes the requested fields of the GraphQL type pipeline_runs.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_runs"
+type GetChatRunsPipeline_runs struct {
+	Id                      string           `json:"id"`
+	Status                  string           `json:"status"`
+	Parent_run_id           *string          `json:"parent_run_id"`
+	Plan_message_id         *string          `json:"plan_message_id"`
+	Plan_step               *string          `json:"plan_step"`
+	Error_message           *string          `json:"error_message"`
+	Credits_charged         *int             `json:"credits_charged"`
+	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Envelope_breakdown      *json.RawMessage `json:"envelope_breakdown"`
+	Output_video_url        *json.RawMessage `json:"output_video_url"`
+	Output_image_url        *json.RawMessage `json:"output_image_url"`
+	Created_at              string           `json:"created_at"`
+	Started_at              *string          `json:"started_at"`
+	Completed_at            *string          `json:"completed_at"`
+	Progress                *json.RawMessage `json:"progress"`
+	Review_pass             *json.RawMessage `json:"review_pass"`
+	Review_summary          *json.RawMessage `json:"review_summary"`
+	Review_unmet            *json.RawMessage `json:"review_unmet"`
+	Review_findings         *json.RawMessage `json:"review_findings"`
+	Review_kept             *json.RawMessage `json:"review_kept"`
+	Review_why              *json.RawMessage `json:"review_why"`
+	Notice                  *json.RawMessage `json:"notice"`
+	// An object relationship
+	Pipeline GetChatRunsPipeline_runsPipelinePipelines `json:"pipeline"`
+	// A computed field, executes function "pipeline_run_assets_resolved"
+	Assets []GetChatRunsPipeline_runsAssets `json:"assets"`
+}
+
+// GetId returns GetChatRunsPipeline_runs.Id, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetId() string { return v.Id }
+
+// GetStatus returns GetChatRunsPipeline_runs.Status, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetStatus() string { return v.Status }
+
+// GetParent_run_id returns GetChatRunsPipeline_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetParent_run_id() *string { return v.Parent_run_id }
+
+// GetPlan_message_id returns GetChatRunsPipeline_runs.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetPlan_message_id() *string { return v.Plan_message_id }
+
+// GetPlan_step returns GetChatRunsPipeline_runs.Plan_step, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetPlan_step() *string { return v.Plan_step }
+
+// GetError_message returns GetChatRunsPipeline_runs.Error_message, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetError_message() *string { return v.Error_message }
+
+// GetCredits_charged returns GetChatRunsPipeline_runs.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetCredits_charged() *int { return v.Credits_charged }
+
+// GetAgent_actual_credits_mc returns GetChatRunsPipeline_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetEnvelope_breakdown returns GetChatRunsPipeline_runs.Envelope_breakdown, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetEnvelope_breakdown() *json.RawMessage {
+	return v.Envelope_breakdown
+}
+
+// GetOutput_video_url returns GetChatRunsPipeline_runs.Output_video_url, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetOutput_video_url() *json.RawMessage { return v.Output_video_url }
+
+// GetOutput_image_url returns GetChatRunsPipeline_runs.Output_image_url, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetOutput_image_url() *json.RawMessage { return v.Output_image_url }
+
+// GetCreated_at returns GetChatRunsPipeline_runs.Created_at, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetCreated_at() string { return v.Created_at }
+
+// GetStarted_at returns GetChatRunsPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
+// GetCompleted_at returns GetChatRunsPipeline_runs.Completed_at, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetCompleted_at() *string { return v.Completed_at }
+
+// GetProgress returns GetChatRunsPipeline_runs.Progress, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetProgress() *json.RawMessage { return v.Progress }
+
+// GetReview_pass returns GetChatRunsPipeline_runs.Review_pass, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_pass() *json.RawMessage { return v.Review_pass }
+
+// GetReview_summary returns GetChatRunsPipeline_runs.Review_summary, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_summary() *json.RawMessage { return v.Review_summary }
+
+// GetReview_unmet returns GetChatRunsPipeline_runs.Review_unmet, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_unmet() *json.RawMessage { return v.Review_unmet }
+
+// GetReview_findings returns GetChatRunsPipeline_runs.Review_findings, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_findings() *json.RawMessage { return v.Review_findings }
+
+// GetReview_kept returns GetChatRunsPipeline_runs.Review_kept, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_kept() *json.RawMessage { return v.Review_kept }
+
+// GetReview_why returns GetChatRunsPipeline_runs.Review_why, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetReview_why() *json.RawMessage { return v.Review_why }
+
+// GetNotice returns GetChatRunsPipeline_runs.Notice, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetNotice() *json.RawMessage { return v.Notice }
+
+// GetPipeline returns GetChatRunsPipeline_runs.Pipeline, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetPipeline() GetChatRunsPipeline_runsPipelinePipelines {
+	return v.Pipeline
+}
+
+// GetAssets returns GetChatRunsPipeline_runs.Assets, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runs) GetAssets() []GetChatRunsPipeline_runsAssets { return v.Assets }
+
+// GetChatRunsPipeline_runsAssets includes the requested fields of the GraphQL type assets.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assets"
+type GetChatRunsPipeline_runsAssets struct {
+	Id            string           `json:"id"`
+	Type          string           `json:"type"`
+	Url           string           `json:"url"`
+	Thumbnail_url *string          `json:"thumbnail_url"`
+	Duration_sec  *float64         `json:"duration_sec"`
+	Meta          *json.RawMessage `json:"meta"`
+}
+
+// GetId returns GetChatRunsPipeline_runsAssets.Id, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetId() string { return v.Id }
+
+// GetType returns GetChatRunsPipeline_runsAssets.Type, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetType() string { return v.Type }
+
+// GetUrl returns GetChatRunsPipeline_runsAssets.Url, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetUrl() string { return v.Url }
+
+// GetThumbnail_url returns GetChatRunsPipeline_runsAssets.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetThumbnail_url() *string { return v.Thumbnail_url }
+
+// GetDuration_sec returns GetChatRunsPipeline_runsAssets.Duration_sec, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetDuration_sec() *float64 { return v.Duration_sec }
+
+// GetMeta returns GetChatRunsPipeline_runsAssets.Meta, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsAssets) GetMeta() *json.RawMessage { return v.Meta }
+
+// GetChatRunsPipeline_runsPipelinePipelines includes the requested fields of the GraphQL type pipelines.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipelines"
+type GetChatRunsPipeline_runsPipelinePipelines struct {
+	Slug        string `json:"slug"`
+	Name        string `json:"name"`
+	Cancellable bool   `json:"cancellable"`
+}
+
+// GetSlug returns GetChatRunsPipeline_runsPipelinePipelines.Slug, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsPipelinePipelines) GetSlug() string { return v.Slug }
+
+// GetName returns GetChatRunsPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsPipelinePipelines) GetName() string { return v.Name }
+
+// GetCancellable returns GetChatRunsPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
+func (v *GetChatRunsPipeline_runsPipelinePipelines) GetCancellable() bool { return v.Cancellable }
+
+// GetChatRunsResponse is returned by GetChatRuns on success.
+type GetChatRunsResponse struct {
+	// fetch data from the table: "pipeline_runs"
+	Pipeline_runs []GetChatRunsPipeline_runs `json:"pipeline_runs"`
+}
+
+// GetPipeline_runs returns GetChatRunsResponse.Pipeline_runs, and is useful for accessing the field via an interface.
+func (v *GetChatRunsResponse) GetPipeline_runs() []GetChatRunsPipeline_runs { return v.Pipeline_runs }
+
 // GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row includes the requested fields of the GraphQL type payment_provider_resolved_row.
 // The GraphQL type's documentation follows.
 //
 // columns and relationships of "payment_provider_resolved_row"
 type GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row struct {
-	Slug               *string `json:"slug"`
-	Kind               *string `json:"kind"`
-	Label              *string `json:"label"`
-	Description        *string `json:"description"`
-	Fee_bps            *int    `json:"fee_bps"`
-	Price_source       *string `json:"price_source"`
-	Sort_order         *int    `json:"sort_order"`
-	Supports_recurring *bool   `json:"supports_recurring"`
+	Slug         *string `json:"slug"`
+	Kind         *string `json:"kind"`
+	Label        *string `json:"label"`
+	Description  *string `json:"description"`
+	Fee_bps      *int    `json:"fee_bps"`
+	Price_source *string `json:"price_source"`
+	Sort_order   *int    `json:"sort_order"`
 }
 
 // GetSlug returns GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row.Slug, and is useful for accessing the field via an interface.
@@ -1254,11 +3860,6 @@ func (v *GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_
 	return v.Sort_order
 }
 
-// GetSupports_recurring returns GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row.Supports_recurring, and is useful for accessing the field via an interface.
-func (v *GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row) GetSupports_recurring() *bool {
-	return v.Supports_recurring
-}
-
 // GetCheckoutProvidersResponse is returned by GetCheckoutProviders on success.
 type GetCheckoutProvidersResponse struct {
 	// execute function "resolve_payment_providers" which returns "payment_provider_resolved_row"
@@ -1268,6 +3869,142 @@ type GetCheckoutProvidersResponse struct {
 // GetResolve_payment_providers returns GetCheckoutProvidersResponse.Resolve_payment_providers, and is useful for accessing the field via an interface.
 func (v *GetCheckoutProvidersResponse) GetResolve_payment_providers() []GetCheckoutProvidersResolve_payment_providersPayment_provider_resolved_row {
 	return v.Resolve_payment_providers
+}
+
+// GetConversationConversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type GetConversationConversations_by_pkConversations struct {
+	Id           string  `json:"id"`
+	Title        string  `json:"title"`
+	Archived_at  *string `json:"archived_at"`
+	Last_seen_at *string `json:"last_seen_at"`
+	Created_at   string  `json:"created_at"`
+}
+
+// GetId returns GetConversationConversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *GetConversationConversations_by_pkConversations) GetId() string { return v.Id }
+
+// GetTitle returns GetConversationConversations_by_pkConversations.Title, and is useful for accessing the field via an interface.
+func (v *GetConversationConversations_by_pkConversations) GetTitle() string { return v.Title }
+
+// GetArchived_at returns GetConversationConversations_by_pkConversations.Archived_at, and is useful for accessing the field via an interface.
+func (v *GetConversationConversations_by_pkConversations) GetArchived_at() *string {
+	return v.Archived_at
+}
+
+// GetLast_seen_at returns GetConversationConversations_by_pkConversations.Last_seen_at, and is useful for accessing the field via an interface.
+func (v *GetConversationConversations_by_pkConversations) GetLast_seen_at() *string {
+	return v.Last_seen_at
+}
+
+// GetCreated_at returns GetConversationConversations_by_pkConversations.Created_at, and is useful for accessing the field via an interface.
+func (v *GetConversationConversations_by_pkConversations) GetCreated_at() string { return v.Created_at }
+
+// GetConversationResponse is returned by GetConversation on success.
+type GetConversationResponse struct {
+	// fetch data from the table: "conversations" using primary key columns
+	Conversations_by_pk *GetConversationConversations_by_pkConversations `json:"conversations_by_pk"`
+}
+
+// GetConversations_by_pk returns GetConversationResponse.Conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *GetConversationResponse) GetConversations_by_pk() *GetConversationConversations_by_pkConversations {
+	return v.Conversations_by_pk
+}
+
+// GetConversationsConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type GetConversationsConversations struct {
+	Id              string  `json:"id"`
+	Title           string  `json:"title"`
+	Last_line       string  `json:"last_line"`
+	Last_message_at string  `json:"last_message_at"`
+	Created_at      string  `json:"created_at"`
+	Archived_at     *string `json:"archived_at"`
+	Last_seen_at    *string `json:"last_seen_at"`
+	// A computed field, executes function "conversation_waiting"
+	Status *string `json:"status"`
+	// A computed field, executes function "conversation_files_count"
+	Files *int64 `json:"files"`
+	// A computed field, executes function "conversation_credits_mc"
+	Credits_mc *int64 `json:"credits_mc"`
+}
+
+// GetId returns GetConversationsConversations.Id, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetId() string { return v.Id }
+
+// GetTitle returns GetConversationsConversations.Title, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetTitle() string { return v.Title }
+
+// GetLast_line returns GetConversationsConversations.Last_line, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetLast_line() string { return v.Last_line }
+
+// GetLast_message_at returns GetConversationsConversations.Last_message_at, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetLast_message_at() string { return v.Last_message_at }
+
+// GetCreated_at returns GetConversationsConversations.Created_at, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetCreated_at() string { return v.Created_at }
+
+// GetArchived_at returns GetConversationsConversations.Archived_at, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetArchived_at() *string { return v.Archived_at }
+
+// GetLast_seen_at returns GetConversationsConversations.Last_seen_at, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetLast_seen_at() *string { return v.Last_seen_at }
+
+// GetStatus returns GetConversationsConversations.Status, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetStatus() *string { return v.Status }
+
+// GetFiles returns GetConversationsConversations.Files, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetFiles() *int64 { return v.Files }
+
+// GetCredits_mc returns GetConversationsConversations.Credits_mc, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations) GetCredits_mc() *int64 { return v.Credits_mc }
+
+// GetConversationsConversations_aggregate includes the requested fields of the GraphQL type conversations_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "conversations"
+type GetConversationsConversations_aggregate struct {
+	Aggregate *GetConversationsConversations_aggregateAggregateConversations_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetConversationsConversations_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations_aggregate) GetAggregate() *GetConversationsConversations_aggregateAggregateConversations_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetConversationsConversations_aggregateAggregateConversations_aggregate_fields includes the requested fields of the GraphQL type conversations_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "conversations"
+type GetConversationsConversations_aggregateAggregateConversations_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetConversationsConversations_aggregateAggregateConversations_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetConversationsConversations_aggregateAggregateConversations_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetConversationsResponse is returned by GetConversations on success.
+type GetConversationsResponse struct {
+	// fetch data from the table: "conversations"
+	Conversations []GetConversationsConversations `json:"conversations"`
+	// fetch aggregated fields from the table: "conversations"
+	Conversations_aggregate GetConversationsConversations_aggregate `json:"conversations_aggregate"`
+}
+
+// GetConversations returns GetConversationsResponse.Conversations, and is useful for accessing the field via an interface.
+func (v *GetConversationsResponse) GetConversations() []GetConversationsConversations {
+	return v.Conversations
+}
+
+// GetConversations_aggregate returns GetConversationsResponse.Conversations_aggregate, and is useful for accessing the field via an interface.
+func (v *GetConversationsResponse) GetConversations_aggregate() GetConversationsConversations_aggregate {
+	return v.Conversations_aggregate
 }
 
 // GetCreditBalanceGet_credit_balanceCredit_balance_output includes the requested fields of the GraphQL type credit_balance_output.
@@ -1312,6 +4049,7 @@ type GetCreditHistoryGet_credit_historyCredit_history_entry struct {
 	Pipeline_name   *string `json:"pipeline_name"`
 	Status          *string `json:"status"`
 	Reservation_mc  *int    `json:"reservation_mc"`
+	Conversation_id *string `json:"conversation_id"`
 }
 
 // GetType returns GetCreditHistoryGet_credit_historyCredit_history_entry.Type, and is useful for accessing the field via an interface.
@@ -1351,6 +4089,11 @@ func (v *GetCreditHistoryGet_credit_historyCredit_history_entry) GetStatus() *st
 // GetReservation_mc returns GetCreditHistoryGet_credit_historyCredit_history_entry.Reservation_mc, and is useful for accessing the field via an interface.
 func (v *GetCreditHistoryGet_credit_historyCredit_history_entry) GetReservation_mc() *int {
 	return v.Reservation_mc
+}
+
+// GetConversation_id returns GetCreditHistoryGet_credit_historyCredit_history_entry.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetCreditHistoryGet_credit_historyCredit_history_entry) GetConversation_id() *string {
+	return v.Conversation_id
 }
 
 // GetCreditHistoryResponse is returned by GetCreditHistory on success.
@@ -1425,19 +4168,13 @@ func (v *GetCreditPacksCredit_packsTranslationsCredit_pack_translations) GetName
 //
 // columns and relationships of "credit_pack_versions"
 type GetCreditPacksCredit_packsVersionsCredit_pack_versions struct {
-	Id           string  `json:"id"`
-	Whop_plan_id *string `json:"whop_plan_id"`
-	Price_cents  int     `json:"price_cents"`
-	Credits      int     `json:"credits"`
+	Id          string `json:"id"`
+	Price_cents int    `json:"price_cents"`
+	Credits     int    `json:"credits"`
 }
 
 // GetId returns GetCreditPacksCredit_packsVersionsCredit_pack_versions.Id, and is useful for accessing the field via an interface.
 func (v *GetCreditPacksCredit_packsVersionsCredit_pack_versions) GetId() string { return v.Id }
-
-// GetWhop_plan_id returns GetCreditPacksCredit_packsVersionsCredit_pack_versions.Whop_plan_id, and is useful for accessing the field via an interface.
-func (v *GetCreditPacksCredit_packsVersionsCredit_pack_versions) GetWhop_plan_id() *string {
-	return v.Whop_plan_id
-}
 
 // GetPrice_cents returns GetCreditPacksCredit_packsVersionsCredit_pack_versions.Price_cents, and is useful for accessing the field via an interface.
 func (v *GetCreditPacksCredit_packsVersionsCredit_pack_versions) GetPrice_cents() int {
@@ -1553,6 +4290,707 @@ func (v *GetCurrentUserResponse) GetCurrent_user() GetCurrentUserCurrent_userCur
 	return v.Current_user
 }
 
+// GetDashboardRunPipeline_runs_by_pkPipeline_runs includes the requested fields of the GraphQL type pipeline_runs.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_runs"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runs struct {
+	Id                      string           `json:"id"`
+	Status                  string           `json:"status"`
+	Input                   json.RawMessage  `json:"input"`
+	Output                  *json.RawMessage `json:"output"`
+	Error_message           *string          `json:"error_message"`
+	Credits_charged         *int             `json:"credits_charged"`
+	Parent_run_id           *string          `json:"parent_run_id"`
+	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Started_at              *string          `json:"started_at"`
+	Created_at              string           `json:"created_at"`
+	Completed_at            *string          `json:"completed_at"`
+	Share_token             *string          `json:"share_token"`
+	Share_watermark         bool             `json:"share_watermark"`
+	Conversation_id         *string          `json:"conversation_id"`
+	// An object relationship
+	Conversation *GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations `json:"conversation"`
+	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	Pipeline_name *string `json:"pipeline_name"`
+	// An object relationship
+	Pipeline GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines `json:"pipeline"`
+	// A computed field, executes function "pipeline_run_assets_resolved"
+	Assets             []GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets                                 `json:"assets"`
+	Workflow_execution *GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility `json:"workflow_execution"`
+}
+
+// GetId returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetId() string { return v.Id }
+
+// GetStatus returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Status, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetStatus() string { return v.Status }
+
+// GetInput returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Input, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetInput() json.RawMessage { return v.Input }
+
+// GetOutput returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Output, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetOutput() *json.RawMessage {
+	return v.Output
+}
+
+// GetError_message returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Error_message, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetError_message() *string {
+	return v.Error_message
+}
+
+// GetCredits_charged returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetCredits_charged() *int {
+	return v.Credits_charged
+}
+
+// GetParent_run_id returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetParent_run_id() *string {
+	return v.Parent_run_id
+}
+
+// GetAgent_actual_credits_mc returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetStarted_at returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetStarted_at() *string {
+	return v.Started_at
+}
+
+// GetCreated_at returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Created_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetCreated_at() string { return v.Created_at }
+
+// GetCompleted_at returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Completed_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetCompleted_at() *string {
+	return v.Completed_at
+}
+
+// GetShare_token returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Share_token, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetShare_token() *string {
+	return v.Share_token
+}
+
+// GetShare_watermark returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Share_watermark, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetShare_watermark() bool {
+	return v.Share_watermark
+}
+
+// GetConversation_id returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetConversation_id() *string {
+	return v.Conversation_id
+}
+
+// GetConversation returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Conversation, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetConversation() *GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations {
+	return v.Conversation
+}
+
+// GetPipeline_name returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetPipeline_name() *string {
+	return v.Pipeline_name
+}
+
+// GetPipeline returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Pipeline, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetPipeline() GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines {
+	return v.Pipeline
+}
+
+// GetAssets returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Assets, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetAssets() []GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets {
+	return v.Assets
+}
+
+// GetWorkflow_execution returns GetDashboardRunPipeline_runs_by_pkPipeline_runs.Workflow_execution, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runs) GetWorkflow_execution() *GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility {
+	return v.Workflow_execution
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets includes the requested fields of the GraphQL type assets.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assets"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets struct {
+	Id            string  `json:"id"`
+	Type          string  `json:"type"`
+	Url           string  `json:"url"`
+	Thumbnail_url *string `json:"thumbnail_url"`
+	Created_at    string  `json:"created_at"`
+}
+
+// GetId returns GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets.Id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets) GetId() string { return v.Id }
+
+// GetType returns GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets.Type, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets) GetType() string { return v.Type }
+
+// GetUrl returns GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets.Url, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets) GetUrl() string { return v.Url }
+
+// GetThumbnail_url returns GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets) GetThumbnail_url() *string {
+	return v.Thumbnail_url
+}
+
+// GetCreated_at returns GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets.Created_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsAssets) GetCreated_at() string {
+	return v.Created_at
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetId returns GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations.Id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations) GetId() string {
+	return v.Id
+}
+
+// GetTitle returns GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations.Title, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations) GetTitle() string {
+	return v.Title
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines includes the requested fields of the GraphQL type pipelines.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipelines"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines struct {
+	Name          string          `json:"name"`
+	Slug          string          `json:"slug"`
+	Output_schema json.RawMessage `json:"output_schema"`
+	Input_schema  json.RawMessage `json:"input_schema"`
+	// An array relationship
+	Parameter_aliases []GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                                               `json:"ui_schema"`
+	Cancellable       bool                                                                                                          `json:"cancellable"`
+	// An array relationship
+	Translations []GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations `json:"translations"`
+}
+
+// GetName returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetName() string {
+	return v.Name
+}
+
+// GetSlug returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Slug, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetSlug() string {
+	return v.Slug
+}
+
+// GetOutput_schema returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Output_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetOutput_schema() json.RawMessage {
+	return v.Output_schema
+}
+
+// GetInput_schema returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Input_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetInput_schema() json.RawMessage {
+	return v.Input_schema
+}
+
+// GetParameter_aliases returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetParameter_aliases() []GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
+// GetUi_schema returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
+	return v.Ui_schema
+}
+
+// GetCancellable returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetCancellable() bool {
+	return v.Cancellable
+}
+
+// GetTranslations returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Translations, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetTranslations() []GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations {
+	return v.Translations
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_translations"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations struct {
+	Locale string  `json:"locale"`
+	Name   *string `json:"name"`
+}
+
+// GetLocale returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations.Locale, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations) GetLocale() string {
+	return v.Locale
+}
+
+// GetName returns GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations) GetName() *string {
+	return v.Name
+}
+
+// GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility includes the requested fields of the GraphQL type executions_visibility.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "executions_visibility"
+type GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility struct {
+	Status     int     `json:"status"`
+	Start_time string  `json:"start_time"`
+	Close_time *string `json:"close_time"`
+}
+
+// GetStatus returns GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility.Status, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility) GetStatus() int {
+	return v.Status
+}
+
+// GetStart_time returns GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility.Start_time, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility) GetStart_time() string {
+	return v.Start_time
+}
+
+// GetClose_time returns GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility.Close_time, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility) GetClose_time() *string {
+	return v.Close_time
+}
+
+// GetDashboardRunResponse is returned by GetDashboardRun on success.
+type GetDashboardRunResponse struct {
+	// fetch data from the table: "pipeline_runs" using primary key columns
+	Pipeline_runs_by_pk *GetDashboardRunPipeline_runs_by_pkPipeline_runs `json:"pipeline_runs_by_pk"`
+}
+
+// GetPipeline_runs_by_pk returns GetDashboardRunResponse.Pipeline_runs_by_pk, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunResponse) GetPipeline_runs_by_pk() *GetDashboardRunPipeline_runs_by_pkPipeline_runs {
+	return v.Pipeline_runs_by_pk
+}
+
+// GetDashboardRunsChargedPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "pipeline_runs"
+type GetDashboardRunsChargedPipeline_runs_aggregate struct {
+	Aggregate *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetDashboardRunsChargedPipeline_runs_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsChargedPipeline_runs_aggregate) GetAggregate() *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields includes the requested fields of the GraphQL type pipeline_runs_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "pipeline_runs"
+type GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields struct {
+	Sum *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields `json:"sum"`
+}
+
+// GetSum returns GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields) GetSum() *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields {
+	return v.Sum
+}
+
+// GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields includes the requested fields of the GraphQL type pipeline_runs_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields struct {
+	Credits_charged         *int `json:"credits_charged"`
+	Agent_actual_credits_mc *int `json:"agent_actual_credits_mc"`
+}
+
+// GetCredits_charged returns GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields) GetCredits_charged() *int {
+	return v.Credits_charged
+}
+
+// GetAgent_actual_credits_mc returns GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetDashboardRunsCompletedPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "pipeline_runs"
+type GetDashboardRunsCompletedPipeline_runs_aggregate struct {
+	Aggregate *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetDashboardRunsCompletedPipeline_runs_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsCompletedPipeline_runs_aggregate) GetAggregate() *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields includes the requested fields of the GraphQL type pipeline_runs_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "pipeline_runs"
+type GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields struct {
+	Count int                                                                                                                 `json:"count"`
+	Sum   *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields `json:"sum"`
+}
+
+// GetCount returns GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields) GetSum() *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields {
+	return v.Sum
+}
+
+// GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields includes the requested fields of the GraphQL type pipeline_runs_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields struct {
+	Credits_charged *int `json:"credits_charged"`
+}
+
+// GetCredits_charged returns GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields) GetCredits_charged() *int {
+	return v.Credits_charged
+}
+
+// GetDashboardRunsPipeline_runs includes the requested fields of the GraphQL type pipeline_runs.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_runs"
+type GetDashboardRunsPipeline_runs struct {
+	Id string `json:"id"`
+	// An object relationship
+	Pipeline GetDashboardRunsPipeline_runsPipelinePipelines `json:"pipeline"`
+	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	Pipeline_name           *string          `json:"pipeline_name"`
+	Status                  string           `json:"status"`
+	Input                   json.RawMessage  `json:"input"`
+	Output                  *json.RawMessage `json:"output"`
+	Error_message           *string          `json:"error_message"`
+	Credits_charged         *int             `json:"credits_charged"`
+	Parent_run_id           *string          `json:"parent_run_id"`
+	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Started_at              *string          `json:"started_at"`
+	Created_at              string           `json:"created_at"`
+	Completed_at            *string          `json:"completed_at"`
+	Share_token             *string          `json:"share_token"`
+	Share_watermark         bool             `json:"share_watermark"`
+	Conversation_id         *string          `json:"conversation_id"`
+	// An object relationship
+	Conversation       *GetDashboardRunsPipeline_runsConversationConversations               `json:"conversation"`
+	Workflow_execution *GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility `json:"workflow_execution"`
+}
+
+// GetId returns GetDashboardRunsPipeline_runs.Id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetId() string { return v.Id }
+
+// GetPipeline returns GetDashboardRunsPipeline_runs.Pipeline, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetPipeline() GetDashboardRunsPipeline_runsPipelinePipelines {
+	return v.Pipeline
+}
+
+// GetPipeline_name returns GetDashboardRunsPipeline_runs.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetPipeline_name() *string { return v.Pipeline_name }
+
+// GetStatus returns GetDashboardRunsPipeline_runs.Status, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetStatus() string { return v.Status }
+
+// GetInput returns GetDashboardRunsPipeline_runs.Input, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetInput() json.RawMessage { return v.Input }
+
+// GetOutput returns GetDashboardRunsPipeline_runs.Output, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetOutput() *json.RawMessage { return v.Output }
+
+// GetError_message returns GetDashboardRunsPipeline_runs.Error_message, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetError_message() *string { return v.Error_message }
+
+// GetCredits_charged returns GetDashboardRunsPipeline_runs.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetCredits_charged() *int { return v.Credits_charged }
+
+// GetParent_run_id returns GetDashboardRunsPipeline_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetParent_run_id() *string { return v.Parent_run_id }
+
+// GetAgent_actual_credits_mc returns GetDashboardRunsPipeline_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetStarted_at returns GetDashboardRunsPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
+// GetCreated_at returns GetDashboardRunsPipeline_runs.Created_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetCreated_at() string { return v.Created_at }
+
+// GetCompleted_at returns GetDashboardRunsPipeline_runs.Completed_at, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetCompleted_at() *string { return v.Completed_at }
+
+// GetShare_token returns GetDashboardRunsPipeline_runs.Share_token, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetShare_token() *string { return v.Share_token }
+
+// GetShare_watermark returns GetDashboardRunsPipeline_runs.Share_watermark, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetShare_watermark() bool { return v.Share_watermark }
+
+// GetConversation_id returns GetDashboardRunsPipeline_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetConversation_id() *string { return v.Conversation_id }
+
+// GetConversation returns GetDashboardRunsPipeline_runs.Conversation, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetConversation() *GetDashboardRunsPipeline_runsConversationConversations {
+	return v.Conversation
+}
+
+// GetWorkflow_execution returns GetDashboardRunsPipeline_runs.Workflow_execution, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs) GetWorkflow_execution() *GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility {
+	return v.Workflow_execution
+}
+
+// GetDashboardRunsPipeline_runsConversationConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type GetDashboardRunsPipeline_runsConversationConversations struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetId returns GetDashboardRunsPipeline_runsConversationConversations.Id, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsConversationConversations) GetId() string { return v.Id }
+
+// GetTitle returns GetDashboardRunsPipeline_runsConversationConversations.Title, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsConversationConversations) GetTitle() string { return v.Title }
+
+// GetDashboardRunsPipeline_runsPipelinePipelines includes the requested fields of the GraphQL type pipelines.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipelines"
+type GetDashboardRunsPipeline_runsPipelinePipelines struct {
+	Name          string          `json:"name"`
+	Slug          string          `json:"slug"`
+	Output_schema json.RawMessage `json:"output_schema"`
+	Input_schema  json.RawMessage `json:"input_schema"`
+	// An array relationship
+	Parameter_aliases []GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                             `json:"ui_schema"`
+	Cancellable       bool                                                                                        `json:"cancellable"`
+	// An array relationship
+	Translations []GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations `json:"translations"`
+}
+
+// GetName returns GetDashboardRunsPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetName() string { return v.Name }
+
+// GetSlug returns GetDashboardRunsPipeline_runsPipelinePipelines.Slug, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetSlug() string { return v.Slug }
+
+// GetOutput_schema returns GetDashboardRunsPipeline_runsPipelinePipelines.Output_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetOutput_schema() json.RawMessage {
+	return v.Output_schema
+}
+
+// GetInput_schema returns GetDashboardRunsPipeline_runsPipelinePipelines.Input_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetInput_schema() json.RawMessage {
+	return v.Input_schema
+}
+
+// GetParameter_aliases returns GetDashboardRunsPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetParameter_aliases() []GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
+// GetUi_schema returns GetDashboardRunsPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
+	return v.Ui_schema
+}
+
+// GetCancellable returns GetDashboardRunsPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetCancellable() bool { return v.Cancellable }
+
+// GetTranslations returns GetDashboardRunsPipeline_runsPipelinePipelines.Translations, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelines) GetTranslations() []GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations {
+	return v.Translations
+}
+
+// GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
+}
+
+// GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_translations"
+type GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations struct {
+	Locale string  `json:"locale"`
+	Name   *string `json:"name"`
+}
+
+// GetLocale returns GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations.Locale, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations) GetLocale() string {
+	return v.Locale
+}
+
+// GetName returns GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations.Name, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations) GetName() *string {
+	return v.Name
+}
+
+// GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility includes the requested fields of the GraphQL type executions_visibility.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "executions_visibility"
+type GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility struct {
+	Status     int     `json:"status"`
+	Start_time string  `json:"start_time"`
+	Close_time *string `json:"close_time"`
+}
+
+// GetStatus returns GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility.Status, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility) GetStatus() int {
+	return v.Status
+}
+
+// GetStart_time returns GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility.Start_time, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility) GetStart_time() string {
+	return v.Start_time
+}
+
+// GetClose_time returns GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility.Close_time, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runsWorkflow_executionExecutions_visibility) GetClose_time() *string {
+	return v.Close_time
+}
+
+// GetDashboardRunsPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "pipeline_runs"
+type GetDashboardRunsPipeline_runs_aggregate struct {
+	Aggregate *GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetDashboardRunsPipeline_runs_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs_aggregate) GetAggregate() *GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields includes the requested fields of the GraphQL type pipeline_runs_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "pipeline_runs"
+type GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetDashboardRunsResponse is returned by GetDashboardRuns on success.
+type GetDashboardRunsResponse struct {
+	// fetch data from the table: "pipeline_runs"
+	Pipeline_runs []GetDashboardRunsPipeline_runs `json:"pipeline_runs"`
+	// fetch aggregated fields from the table: "pipeline_runs"
+	Pipeline_runs_aggregate GetDashboardRunsPipeline_runs_aggregate `json:"pipeline_runs_aggregate"`
+	// fetch aggregated fields from the table: "pipeline_runs"
+	Completed GetDashboardRunsCompletedPipeline_runs_aggregate `json:"completed"`
+	// fetch aggregated fields from the table: "pipeline_runs"
+	Charged GetDashboardRunsChargedPipeline_runs_aggregate `json:"charged"`
+}
+
+// GetPipeline_runs returns GetDashboardRunsResponse.Pipeline_runs, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsResponse) GetPipeline_runs() []GetDashboardRunsPipeline_runs {
+	return v.Pipeline_runs
+}
+
+// GetPipeline_runs_aggregate returns GetDashboardRunsResponse.Pipeline_runs_aggregate, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsResponse) GetPipeline_runs_aggregate() GetDashboardRunsPipeline_runs_aggregate {
+	return v.Pipeline_runs_aggregate
+}
+
+// GetCompleted returns GetDashboardRunsResponse.Completed, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsResponse) GetCompleted() GetDashboardRunsCompletedPipeline_runs_aggregate {
+	return v.Completed
+}
+
+// GetCharged returns GetDashboardRunsResponse.Charged, and is useful for accessing the field via an interface.
+func (v *GetDashboardRunsResponse) GetCharged() GetDashboardRunsChargedPipeline_runs_aggregate {
+	return v.Charged
+}
+
 // GetDispatchBlocksDispatch_blocks includes the requested fields of the GraphQL type dispatch_blocks.
 // The GraphQL type's documentation follows.
 //
@@ -1591,6 +5029,185 @@ func (v *GetDispatchBlocksResponse) GetDispatch_blocks() []GetDispatchBlocksDisp
 	return v.Dispatch_blocks
 }
 
+// GetExpiringCreditsResponse is returned by GetExpiringCredits on success.
+type GetExpiringCreditsResponse struct {
+	// fetch data from the table: "user_credit_balance_breakdown"
+	User_credit_balance_breakdown []GetExpiringCreditsUser_credit_balance_breakdown `json:"user_credit_balance_breakdown"`
+}
+
+// GetUser_credit_balance_breakdown returns GetExpiringCreditsResponse.User_credit_balance_breakdown, and is useful for accessing the field via an interface.
+func (v *GetExpiringCreditsResponse) GetUser_credit_balance_breakdown() []GetExpiringCreditsUser_credit_balance_breakdown {
+	return v.User_credit_balance_breakdown
+}
+
+// GetExpiringCreditsUser_credit_balance_breakdown includes the requested fields of the GraphQL type user_credit_balance_breakdown.
+// The GraphQL type's documentation follows.
+//
+// The part of the caller's balance that expires: credits given back to retry a failed run, and any other grant with an expiry.
+type GetExpiringCreditsUser_credit_balance_breakdown struct {
+	// Credits given back to retry a failed run, not yet spent, in millicredits.
+	Retry_mc *int64 `json:"retry_mc"`
+	// Credits on the balance that expire, in millicredits.
+	Expiring_mc *int64 `json:"expiring_mc"`
+	// When the first of the expiring credits expires. Null when nothing expires.
+	Next_expiry_at *string `json:"next_expiry_at"`
+}
+
+// GetRetry_mc returns GetExpiringCreditsUser_credit_balance_breakdown.Retry_mc, and is useful for accessing the field via an interface.
+func (v *GetExpiringCreditsUser_credit_balance_breakdown) GetRetry_mc() *int64 { return v.Retry_mc }
+
+// GetExpiring_mc returns GetExpiringCreditsUser_credit_balance_breakdown.Expiring_mc, and is useful for accessing the field via an interface.
+func (v *GetExpiringCreditsUser_credit_balance_breakdown) GetExpiring_mc() *int64 {
+	return v.Expiring_mc
+}
+
+// GetNext_expiry_at returns GetExpiringCreditsUser_credit_balance_breakdown.Next_expiry_at, and is useful for accessing the field via an interface.
+func (v *GetExpiringCreditsUser_credit_balance_breakdown) GetNext_expiry_at() *string {
+	return v.Next_expiry_at
+}
+
+// GetHouseStyleAssistant_memory includes the requested fields of the GraphQL type assistant_memory.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_memory"
+type GetHouseStyleAssistant_memory struct {
+	Id         string `json:"id"`
+	Text       string `json:"text"`
+	Created_at string `json:"created_at"`
+}
+
+// GetId returns GetHouseStyleAssistant_memory.Id, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleAssistant_memory) GetId() string { return v.Id }
+
+// GetText returns GetHouseStyleAssistant_memory.Text, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleAssistant_memory) GetText() string { return v.Text }
+
+// GetCreated_at returns GetHouseStyleAssistant_memory.Created_at, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleAssistant_memory) GetCreated_at() string { return v.Created_at }
+
+// GetHouseStyleAssistant_settings includes the requested fields of the GraphQL type assistant_settings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_settings"
+type GetHouseStyleAssistant_settings struct {
+	Memory_enabled bool `json:"memory_enabled"`
+}
+
+// GetMemory_enabled returns GetHouseStyleAssistant_settings.Memory_enabled, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleAssistant_settings) GetMemory_enabled() bool { return v.Memory_enabled }
+
+// GetHouseStyleResponse is returned by GetHouseStyle on success.
+type GetHouseStyleResponse struct {
+	// fetch data from the table: "assistant_settings"
+	Assistant_settings []GetHouseStyleAssistant_settings `json:"assistant_settings"`
+	// fetch data from the table: "assistant_memory"
+	Assistant_memory []GetHouseStyleAssistant_memory `json:"assistant_memory"`
+}
+
+// GetAssistant_settings returns GetHouseStyleResponse.Assistant_settings, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleResponse) GetAssistant_settings() []GetHouseStyleAssistant_settings {
+	return v.Assistant_settings
+}
+
+// GetAssistant_memory returns GetHouseStyleResponse.Assistant_memory, and is useful for accessing the field via an interface.
+func (v *GetHouseStyleResponse) GetAssistant_memory() []GetHouseStyleAssistant_memory {
+	return v.Assistant_memory
+}
+
+// GetLatestTurnResponse is returned by GetLatestTurn on success.
+type GetLatestTurnResponse struct {
+	// An array relationship
+	Turns []GetLatestTurnTurns `json:"turns"`
+}
+
+// GetTurns returns GetLatestTurnResponse.Turns, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnResponse) GetTurns() []GetLatestTurnTurns { return v.Turns }
+
+// GetLatestTurnTurns includes the requested fields of the GraphQL type turns.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "turns"
+type GetLatestTurnTurns struct {
+	ChatTurnState `json:"-"`
+}
+
+// GetId returns GetLatestTurnTurns.Id, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetId() string { return v.ChatTurnState.Id }
+
+// GetStatus returns GetLatestTurnTurns.Status, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetStatus() string { return v.ChatTurnState.Status }
+
+// GetStop_reason returns GetLatestTurnTurns.Stop_reason, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetStop_reason() *string { return v.ChatTurnState.Stop_reason }
+
+// GetError returns GetLatestTurnTurns.Error, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetError() *string { return v.ChatTurnState.Error }
+
+// GetCharged_mc returns GetLatestTurnTurns.Charged_mc, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetCharged_mc() int64 { return v.ChatTurnState.Charged_mc }
+
+// GetCreated_at returns GetLatestTurnTurns.Created_at, and is useful for accessing the field via an interface.
+func (v *GetLatestTurnTurns) GetCreated_at() string { return v.ChatTurnState.Created_at }
+
+func (v *GetLatestTurnTurns) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetLatestTurnTurns
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetLatestTurnTurns = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatTurnState)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalGetLatestTurnTurns struct {
+	Id string `json:"id"`
+
+	Status string `json:"status"`
+
+	Stop_reason *string `json:"stop_reason"`
+
+	Error *string `json:"error"`
+
+	Charged_mc int64 `json:"charged_mc"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *GetLatestTurnTurns) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetLatestTurnTurns) __premarshalJSON() (*__premarshalGetLatestTurnTurns, error) {
+	var retval __premarshalGetLatestTurnTurns
+
+	retval.Id = v.ChatTurnState.Id
+	retval.Status = v.ChatTurnState.Status
+	retval.Stop_reason = v.ChatTurnState.Stop_reason
+	retval.Error = v.ChatTurnState.Error
+	retval.Charged_mc = v.ChatTurnState.Charged_mc
+	retval.Created_at = v.ChatTurnState.Created_at
+	return &retval, nil
+}
+
 // GetLocalizedPricesCountries includes the requested fields of the GraphQL type countries.
 // The GraphQL type's documentation follows.
 //
@@ -1614,7 +5231,7 @@ func (v *GetLocalizedPricesCountries) GetCurrency() *string { return v.Currency 
 // GetLocalizedPricesLocalized_product_prices includes the requested fields of the GraphQL type localized_product_prices.
 // The GraphQL type's documentation follows.
 //
-// Indicative local display prices for current public plans and credit packs. Provider quotes remain authoritative for settlement.
+// Indicative local display prices for the current public credit packs. Provider quotes remain authoritative for settlement.
 type GetLocalizedPricesLocalized_product_prices struct {
 	Product_kind    *string  `json:"product_kind"`
 	Product_slug    *string  `json:"product_slug"`
@@ -1662,24 +5279,165 @@ func (v *GetLocalizedPricesResponse) GetLocalized_product_prices() []GetLocalize
 // GetCountries returns GetLocalizedPricesResponse.Countries, and is useful for accessing the field via an interface.
 func (v *GetLocalizedPricesResponse) GetCountries() []GetLocalizedPricesCountries { return v.Countries }
 
+// GetMessageRatingsMessage_ratings includes the requested fields of the GraphQL type message_ratings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "message_ratings"
+type GetMessageRatingsMessage_ratings struct {
+	Message_id string `json:"message_id"`
+	Rating     string `json:"rating"`
+}
+
+// GetMessage_id returns GetMessageRatingsMessage_ratings.Message_id, and is useful for accessing the field via an interface.
+func (v *GetMessageRatingsMessage_ratings) GetMessage_id() string { return v.Message_id }
+
+// GetRating returns GetMessageRatingsMessage_ratings.Rating, and is useful for accessing the field via an interface.
+func (v *GetMessageRatingsMessage_ratings) GetRating() string { return v.Rating }
+
+// GetMessageRatingsResponse is returned by GetMessageRatings on success.
+type GetMessageRatingsResponse struct {
+	// fetch data from the table: "message_ratings"
+	Message_ratings []GetMessageRatingsMessage_ratings `json:"message_ratings"`
+}
+
+// GetMessage_ratings returns GetMessageRatingsResponse.Message_ratings, and is useful for accessing the field via an interface.
+func (v *GetMessageRatingsResponse) GetMessage_ratings() []GetMessageRatingsMessage_ratings {
+	return v.Message_ratings
+}
+
+// GetMessagesMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type GetMessagesMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns GetMessagesMessages.Id, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns GetMessagesMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetConversation_id() string { return v.ChatMessage.Conversation_id }
+
+// GetTurn_id returns GetMessagesMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns GetMessagesMessages.Seq, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns GetMessagesMessages.Role, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns GetMessagesMessages.Kind, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns GetMessagesMessages.Status, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns GetMessagesMessages.Parts, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns GetMessagesMessages.Text, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns GetMessagesMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *GetMessagesMessages) GetCreated_at() string { return v.ChatMessage.Created_at }
+
+func (v *GetMessagesMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*GetMessagesMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.GetMessagesMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalGetMessagesMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *GetMessagesMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *GetMessagesMessages) __premarshalJSON() (*__premarshalGetMessagesMessages, error) {
+	var retval __premarshalGetMessagesMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// GetMessagesResponse is returned by GetMessages on success.
+type GetMessagesResponse struct {
+	// An array relationship
+	Messages []GetMessagesMessages `json:"messages"`
+}
+
+// GetMessages returns GetMessagesResponse.Messages, and is useful for accessing the field via an interface.
+func (v *GetMessagesResponse) GetMessages() []GetMessagesMessages { return v.Messages }
+
 // GetMyAffiliateAffiliates includes the requested fields of the GraphQL type affiliates.
 // The GraphQL type's documentation follows.
 //
 // columns and relationships of "affiliates"
 type GetMyAffiliateAffiliates struct {
-	Id                 string  `json:"id"`
-	Whop_affiliate_id  *string `json:"whop_affiliate_id"`
-	Commission_percent *int    `json:"commission_percent"`
-	Is_active          *bool   `json:"is_active"`
+	Id string `json:"id"`
+	// The rate the affiliate earns, in percent of the price of every pack the people they brought buy - their own, or the standard one.
+	Commission_percent *int  `json:"commission_percent"`
+	Is_active          *bool `json:"is_active"`
 	// An array relationship
 	Codes []GetMyAffiliateAffiliatesCodesAffiliate_codes `json:"codes"`
 }
 
 // GetId returns GetMyAffiliateAffiliates.Id, and is useful for accessing the field via an interface.
 func (v *GetMyAffiliateAffiliates) GetId() string { return v.Id }
-
-// GetWhop_affiliate_id returns GetMyAffiliateAffiliates.Whop_affiliate_id, and is useful for accessing the field via an interface.
-func (v *GetMyAffiliateAffiliates) GetWhop_affiliate_id() *string { return v.Whop_affiliate_id }
 
 // GetCommission_percent returns GetMyAffiliateAffiliates.Commission_percent, and is useful for accessing the field via an interface.
 func (v *GetMyAffiliateAffiliates) GetCommission_percent() *int { return v.Commission_percent }
@@ -1875,7 +5633,8 @@ func (v *GetMyApiKeysResponse) GetPersonal_access_tokens_aggregate() GetMyApiKey
 
 // GetMyReferralsGet_my_referralsGet_my_referrals_output includes the requested fields of the GraphQL type get_my_referrals_output.
 type GetMyReferralsGet_my_referralsGet_my_referrals_output struct {
-	Total_referrals        int                                                                            `json:"total_referrals"`
+	Total_referrals int `json:"total_referrals"`
+	// Referred people who have bought credits.
 	Active_referrals       int                                                                            `json:"active_referrals"`
 	Total_commission_cents int                                                                            `json:"total_commission_cents"`
 	Referrals              []GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry `json:"referrals"`
@@ -1903,13 +5662,15 @@ func (v *GetMyReferralsGet_my_referralsGet_my_referrals_output) GetReferrals() [
 
 // GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry includes the requested fields of the GraphQL type referral_entry.
 type GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry struct {
-	User_id             string `json:"user_id"`
-	Email               string `json:"email"`
-	Name                string `json:"name"`
-	Signed_up_at        string `json:"signed_up_at"`
-	Subscription_status string `json:"subscription_status"`
-	Plan_name           string `json:"plan_name"`
-	Commission_cents    int    `json:"commission_cents"`
+	User_id      string `json:"user_id"`
+	Email        string `json:"email"`
+	Name         string `json:"name"`
+	Signed_up_at string `json:"signed_up_at"`
+	// How many credit packs the person bought.
+	Purchases int `json:"purchases"`
+	// Credits in the packs the person bought, refunds left out.
+	Credits_bought   float64 `json:"credits_bought"`
+	Commission_cents int     `json:"commission_cents"`
 }
 
 // GetUser_id returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.User_id, and is useful for accessing the field via an interface.
@@ -1932,14 +5693,14 @@ func (v *GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_
 	return v.Signed_up_at
 }
 
-// GetSubscription_status returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.Subscription_status, and is useful for accessing the field via an interface.
-func (v *GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry) GetSubscription_status() string {
-	return v.Subscription_status
+// GetPurchases returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.Purchases, and is useful for accessing the field via an interface.
+func (v *GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry) GetPurchases() int {
+	return v.Purchases
 }
 
-// GetPlan_name returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.Plan_name, and is useful for accessing the field via an interface.
-func (v *GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry) GetPlan_name() string {
-	return v.Plan_name
+// GetCredits_bought returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.Credits_bought, and is useful for accessing the field via an interface.
+func (v *GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry) GetCredits_bought() float64 {
+	return v.Credits_bought
 }
 
 // GetCommission_cents returns GetMyReferralsGet_my_referralsGet_my_referrals_outputReferralsReferral_entry.Commission_cents, and is useful for accessing the field via an interface.
@@ -2003,15 +5764,272 @@ func (v *GetMyStorageUsageAssets_aggregateAggregateAssets_aggregate_fieldsSumAss
 	return v.Size_bytes
 }
 
+// GetMyStorageUsageProjects_aggregate includes the requested fields of the GraphQL type projects_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "projects"
+type GetMyStorageUsageProjects_aggregate struct {
+	Aggregate *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetMyStorageUsageProjects_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageProjects_aggregate) GetAggregate() *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields includes the requested fields of the GraphQL type projects_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "projects"
+type GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields struct {
+	Sum *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields `json:"sum"`
+}
+
+// GetSum returns GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields) GetSum() *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields {
+	return v.Sum
+}
+
+// GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields includes the requested fields of the GraphQL type projects_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields struct {
+	// What the project's folder holds; it counts toward the owner's storage.
+	Size_bytes *int64 `json:"size_bytes"`
+}
+
+// GetSize_bytes returns GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields.Size_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields) GetSize_bytes() *int64 {
+	return v.Size_bytes
+}
+
 // GetMyStorageUsageResponse is returned by GetMyStorageUsage on success.
 type GetMyStorageUsageResponse struct {
-	// An aggregate relationship
+	// fetch aggregated fields from the table: "assets"
 	Assets_aggregate GetMyStorageUsageAssets_aggregate `json:"assets_aggregate"`
+	// fetch aggregated fields from the table: "projects"
+	Projects_aggregate GetMyStorageUsageProjects_aggregate `json:"projects_aggregate"`
+	// fetch data from the table: "user_storage_quotas"
+	User_storage_quotas []GetMyStorageUsageUser_storage_quotas `json:"user_storage_quotas"`
 }
 
 // GetAssets_aggregate returns GetMyStorageUsageResponse.Assets_aggregate, and is useful for accessing the field via an interface.
 func (v *GetMyStorageUsageResponse) GetAssets_aggregate() GetMyStorageUsageAssets_aggregate {
 	return v.Assets_aggregate
+}
+
+// GetProjects_aggregate returns GetMyStorageUsageResponse.Projects_aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageResponse) GetProjects_aggregate() GetMyStorageUsageProjects_aggregate {
+	return v.Projects_aggregate
+}
+
+// GetUser_storage_quotas returns GetMyStorageUsageResponse.User_storage_quotas, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageResponse) GetUser_storage_quotas() []GetMyStorageUsageUser_storage_quotas {
+	return v.User_storage_quotas
+}
+
+// GetMyStorageUsageUser_storage_quotas includes the requested fields of the GraphQL type user_storage_quotas.
+// The GraphQL type's documentation follows.
+//
+// The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account.
+type GetMyStorageUsageUser_storage_quotas struct {
+	// Step of library storage the limits come from.
+	Tier_slug *string `json:"tier_slug"`
+	// Credits bought in the last 12 months, in millicredits. Free credits do not count.
+	Purchased_mc *int64 `json:"purchased_mc"`
+	// When the step ends if nothing more is bought. Null on the step everyone has.
+	Tier_until *string `json:"tier_until"`
+	// Library storage of the step, in bytes.
+	Tier_storage_bytes *int64 `json:"tier_storage_bytes"`
+	// Extra library storage added to this account, in bytes. It stays whatever the step.
+	Extra_storage_bytes *int64 `json:"extra_storage_bytes"`
+	// Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes.
+	Max_storage_bytes *int64 `json:"max_storage_bytes"`
+	// Largest single file allowed for each asset type, in bytes, keyed by type.
+	Max_upload_bytes *json.RawMessage `json:"max_upload_bytes"`
+	// Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step.
+	Next_tier_purchased_mc *int64 `json:"next_tier_purchased_mc"`
+	// Library storage of the next step, in bytes. Null on the largest step.
+	Next_tier_storage_bytes *int64 `json:"next_tier_storage_bytes"`
+}
+
+// GetTier_slug returns GetMyStorageUsageUser_storage_quotas.Tier_slug, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetTier_slug() *string { return v.Tier_slug }
+
+// GetPurchased_mc returns GetMyStorageUsageUser_storage_quotas.Purchased_mc, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetPurchased_mc() *int64 { return v.Purchased_mc }
+
+// GetTier_until returns GetMyStorageUsageUser_storage_quotas.Tier_until, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetTier_until() *string { return v.Tier_until }
+
+// GetTier_storage_bytes returns GetMyStorageUsageUser_storage_quotas.Tier_storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetTier_storage_bytes() *int64 {
+	return v.Tier_storage_bytes
+}
+
+// GetExtra_storage_bytes returns GetMyStorageUsageUser_storage_quotas.Extra_storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetExtra_storage_bytes() *int64 {
+	return v.Extra_storage_bytes
+}
+
+// GetMax_storage_bytes returns GetMyStorageUsageUser_storage_quotas.Max_storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetMax_storage_bytes() *int64 {
+	return v.Max_storage_bytes
+}
+
+// GetMax_upload_bytes returns GetMyStorageUsageUser_storage_quotas.Max_upload_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetMax_upload_bytes() *json.RawMessage {
+	return v.Max_upload_bytes
+}
+
+// GetNext_tier_purchased_mc returns GetMyStorageUsageUser_storage_quotas.Next_tier_purchased_mc, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetNext_tier_purchased_mc() *int64 {
+	return v.Next_tier_purchased_mc
+}
+
+// GetNext_tier_storage_bytes returns GetMyStorageUsageUser_storage_quotas.Next_tier_storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetMyStorageUsageUser_storage_quotas) GetNext_tier_storage_bytes() *int64 {
+	return v.Next_tier_storage_bytes
+}
+
+// GetMyStyleKitsResponse is returned by GetMyStyleKits on success.
+type GetMyStyleKitsResponse struct {
+	// fetch data from the table: "style_kits"
+	Style_kits []GetMyStyleKitsStyle_kits `json:"style_kits"`
+	// fetch aggregated fields from the table: "style_kits"
+	Style_kits_aggregate GetMyStyleKitsStyle_kits_aggregate `json:"style_kits_aggregate"`
+}
+
+// GetStyle_kits returns GetMyStyleKitsResponse.Style_kits, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsResponse) GetStyle_kits() []GetMyStyleKitsStyle_kits { return v.Style_kits }
+
+// GetStyle_kits_aggregate returns GetMyStyleKitsResponse.Style_kits_aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsResponse) GetStyle_kits_aggregate() GetMyStyleKitsStyle_kits_aggregate {
+	return v.Style_kits_aggregate
+}
+
+// GetMyStyleKitsStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type GetMyStyleKitsStyle_kits struct {
+	Id                  string          `json:"id"`
+	Slug                *string         `json:"slug"`
+	Name                string          `json:"name"`
+	Summary             string          `json:"summary"`
+	Category            string          `json:"category"`
+	Input_mode          string          `json:"input_mode"`
+	Style_markdown      string          `json:"style_markdown"`
+	Reference_asset_ids json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string         `json:"source_project_id"`
+	Is_builtin          bool            `json:"is_builtin"`
+	Preview_poster_url  *string         `json:"preview_poster_url"`
+	Preview_video_url   *string         `json:"preview_video_url"`
+	Before_poster_url   *string         `json:"before_poster_url"`
+	Before_video_url    *string         `json:"before_video_url"`
+	Prompt_hint         string          `json:"prompt_hint"`
+	Featured            bool            `json:"featured"`
+	Tags                json.RawMessage `json:"tags"`
+	I18n                json.RawMessage `json:"i18n"`
+	Example_slug        *string         `json:"example_slug"`
+	Sort_order          int             `json:"sort_order"`
+	Created_at          string          `json:"created_at"`
+	Updated_at          string          `json:"updated_at"`
+}
+
+// GetId returns GetMyStyleKitsStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns GetMyStyleKitsStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns GetMyStyleKitsStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns GetMyStyleKitsStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns GetMyStyleKitsStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns GetMyStyleKitsStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetStyle_markdown returns GetMyStyleKitsStyle_kits.Style_markdown, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetStyle_markdown() string { return v.Style_markdown }
+
+// GetReference_asset_ids returns GetMyStyleKitsStyle_kits.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetReference_asset_ids() json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns GetMyStyleKitsStyle_kits.Source_project_id, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetSource_project_id() *string { return v.Source_project_id }
+
+// GetIs_builtin returns GetMyStyleKitsStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetPreview_poster_url returns GetMyStyleKitsStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetPreview_poster_url() *string { return v.Preview_poster_url }
+
+// GetPreview_video_url returns GetMyStyleKitsStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetPreview_video_url() *string { return v.Preview_video_url }
+
+// GetBefore_poster_url returns GetMyStyleKitsStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetBefore_poster_url() *string { return v.Before_poster_url }
+
+// GetBefore_video_url returns GetMyStyleKitsStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetBefore_video_url() *string { return v.Before_video_url }
+
+// GetPrompt_hint returns GetMyStyleKitsStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetPrompt_hint() string { return v.Prompt_hint }
+
+// GetFeatured returns GetMyStyleKitsStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns GetMyStyleKitsStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns GetMyStyleKitsStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns GetMyStyleKitsStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetExample_slug() *string { return v.Example_slug }
+
+// GetSort_order returns GetMyStyleKitsStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetCreated_at returns GetMyStyleKitsStyle_kits.Created_at, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns GetMyStyleKitsStyle_kits.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits) GetUpdated_at() string { return v.Updated_at }
+
+// GetMyStyleKitsStyle_kits_aggregate includes the requested fields of the GraphQL type style_kits_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "style_kits"
+type GetMyStyleKitsStyle_kits_aggregate struct {
+	Aggregate *GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetMyStyleKitsStyle_kits_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits_aggregate) GetAggregate() *GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields includes the requested fields of the GraphQL type style_kits_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "style_kits"
+type GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetMyStyleKitsStyle_kits_aggregateAggregateStyle_kits_aggregate_fields) GetCount() int {
+	return v.Count
 }
 
 // GetNotificationsNotifications includes the requested fields of the GraphQL type notifications.
@@ -2273,114 +6291,26 @@ type GetPaymentsResponse struct {
 // GetPayments returns GetPaymentsResponse.Payments, and is useful for accessing the field via an interface.
 func (v *GetPaymentsResponse) GetPayments() []GetPaymentsPaymentsPayment_output { return v.Payments }
 
-// GetPendingSubscriptionPlanChangeResponse is returned by GetPendingSubscriptionPlanChange on success.
-type GetPendingSubscriptionPlanChangeResponse struct {
-	// fetch data from the table: "subscription_plan_changes"
-	Subscription_plan_changes []GetPendingSubscriptionPlanChangeSubscription_plan_changes `json:"subscription_plan_changes"`
-}
-
-// GetSubscription_plan_changes returns GetPendingSubscriptionPlanChangeResponse.Subscription_plan_changes, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeResponse) GetSubscription_plan_changes() []GetPendingSubscriptionPlanChangeSubscription_plan_changes {
-	return v.Subscription_plan_changes
-}
-
-// GetPendingSubscriptionPlanChangeSubscription_plan_changes includes the requested fields of the GraphQL type subscription_plan_changes.
-// The GraphQL type's documentation follows.
-//
-// columns and relationships of "subscription_plan_changes"
-type GetPendingSubscriptionPlanChangeSubscription_plan_changes struct {
-	Id           string `json:"id"`
-	Kind         string `json:"kind"`
-	Status       string `json:"status"`
-	Effective_at string `json:"effective_at"`
-	// An object relationship
-	To_plan_version GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions `json:"to_plan_version"`
-}
-
-// GetId returns GetPendingSubscriptionPlanChangeSubscription_plan_changes.Id, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changes) GetId() string { return v.Id }
-
-// GetKind returns GetPendingSubscriptionPlanChangeSubscription_plan_changes.Kind, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changes) GetKind() string { return v.Kind }
-
-// GetStatus returns GetPendingSubscriptionPlanChangeSubscription_plan_changes.Status, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changes) GetStatus() string {
-	return v.Status
-}
-
-// GetEffective_at returns GetPendingSubscriptionPlanChangeSubscription_plan_changes.Effective_at, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changes) GetEffective_at() string {
-	return v.Effective_at
-}
-
-// GetTo_plan_version returns GetPendingSubscriptionPlanChangeSubscription_plan_changes.To_plan_version, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changes) GetTo_plan_version() GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions {
-	return v.To_plan_version
-}
-
-// GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions includes the requested fields of the GraphQL type plan_versions.
-// The GraphQL type's documentation follows.
-//
-// columns and relationships of "plan_versions"
-type GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions struct {
-	Id string `json:"id"`
-	// An object relationship
-	Plan GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans `json:"plan"`
-}
-
-// GetId returns GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions.Id, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions) GetId() string {
-	return v.Id
-}
-
-// GetPlan returns GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions.Plan, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versions) GetPlan() GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans {
-	return v.Plan
-}
-
-// GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans includes the requested fields of the GraphQL type plans.
-// The GraphQL type's documentation follows.
-//
-// columns and relationships of "plans"
-type GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans struct {
-	Slug       string `json:"slug"`
-	Name       string `json:"name"`
-	Sort_order int    `json:"sort_order"`
-}
-
-// GetSlug returns GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans.Slug, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans) GetSlug() string {
-	return v.Slug
-}
-
-// GetName returns GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans.Name, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans) GetName() string {
-	return v.Name
-}
-
-// GetSort_order returns GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans.Sort_order, and is useful for accessing the field via an interface.
-func (v *GetPendingSubscriptionPlanChangeSubscription_plan_changesTo_plan_versionPlan_versionsPlanPlans) GetSort_order() int {
-	return v.Sort_order
-}
-
 // GetPipelineBySlugPipelines includes the requested fields of the GraphQL type pipelines.
 // The GraphQL type's documentation follows.
 //
 // columns and relationships of "pipelines"
 type GetPipelineBySlugPipelines struct {
-	Id            string          `json:"id"`
-	Slug          string          `json:"slug"`
-	Name          string          `json:"name"`
-	Description   *string         `json:"description"`
-	Category      string          `json:"category"`
-	Icon_url      *string         `json:"icon_url"`
-	Preview_url   *string         `json:"preview_url"`
-	Providers     []string        `json:"providers"`
-	Models        []string        `json:"models"`
-	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Output_schema json.RawMessage `json:"output_schema"`
-	Tags          []string        `json:"tags"`
+	Id           string          `json:"id"`
+	Slug         string          `json:"slug"`
+	Name         string          `json:"name"`
+	Description  *string         `json:"description"`
+	Category     string          `json:"category"`
+	Icon_url     *string         `json:"icon_url"`
+	Preview_url  *string         `json:"preview_url"`
+	Providers    []string        `json:"providers"`
+	Models       []string        `json:"models"`
+	Input_schema json.RawMessage `json:"input_schema"`
+	// An array relationship
+	Parameter_aliases []GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                         `json:"ui_schema"`
+	Output_schema     json.RawMessage                                                         `json:"output_schema"`
+	Tags              []string                                                                `json:"tags"`
 	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
 	Hints       json.RawMessage `json:"hints"`
 	Cancellable bool            `json:"cancellable"`
@@ -2418,6 +6348,11 @@ func (v *GetPipelineBySlugPipelines) GetModels() []string { return v.Models }
 // GetInput_schema returns GetPipelineBySlugPipelines.Input_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelineBySlugPipelines) GetInput_schema() json.RawMessage { return v.Input_schema }
 
+// GetParameter_aliases returns GetPipelineBySlugPipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelines) GetParameter_aliases() []GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns GetPipelineBySlugPipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelineBySlugPipelines) GetUi_schema() json.RawMessage { return v.Ui_schema }
 
@@ -2436,6 +6371,43 @@ func (v *GetPipelineBySlugPipelines) GetCancellable() bool { return v.Cancellabl
 // GetTranslations returns GetPipelineBySlugPipelines.Translations, and is useful for accessing the field via an interface.
 func (v *GetPipelineBySlugPipelines) GetTranslations() []GetPipelineBySlugPipelinesTranslationsPipeline_translations {
 	return v.Translations
+}
+
+// GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetPipelineBySlugPipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // GetPipelineBySlugPipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
@@ -2491,13 +6463,17 @@ type GetPipelineRunPipeline_runs_by_pkPipeline_runs struct {
 	Credits_charged         *int             `json:"credits_charged"`
 	Parent_run_id           *string          `json:"parent_run_id"`
 	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Started_at              *string          `json:"started_at"`
 	Created_at              string           `json:"created_at"`
 	Completed_at            *string          `json:"completed_at"`
 	Share_token             *string          `json:"share_token"`
 	Share_watermark         bool             `json:"share_watermark"`
+	Conversation_id         *string          `json:"conversation_id"`
+	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	Pipeline_name *string `json:"pipeline_name"`
 	// An object relationship
 	Pipeline GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines `json:"pipeline"`
-	// An array relationship
+	// A computed field, executes function "pipeline_run_assets_resolved"
 	Assets             []GetPipelineRunPipeline_runs_by_pkPipeline_runsAssets                                 `json:"assets"`
 	Workflow_execution *GetPipelineRunPipeline_runs_by_pkPipeline_runsWorkflow_executionExecutions_visibility `json:"workflow_execution"`
 }
@@ -2536,6 +6512,9 @@ func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetAgent_actual_credits
 	return v.Agent_actual_credits_mc
 }
 
+// GetStarted_at returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
 // GetCreated_at returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Created_at, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetCreated_at() string { return v.Created_at }
 
@@ -2552,6 +6531,16 @@ func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetShare_token() *strin
 // GetShare_watermark returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Share_watermark, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetShare_watermark() bool {
 	return v.Share_watermark
+}
+
+// GetConversation_id returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetConversation_id() *string {
+	return v.Conversation_id
+}
+
+// GetPipeline_name returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runs) GetPipeline_name() *string {
+	return v.Pipeline_name
 }
 
 // GetPipeline returns GetPipelineRunPipeline_runs_by_pkPipeline_runs.Pipeline, and is useful for accessing the field via an interface.
@@ -2609,8 +6598,10 @@ type GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines struct {
 	Slug          string          `json:"slug"`
 	Output_schema json.RawMessage `json:"output_schema"`
 	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Cancellable   bool            `json:"cancellable"`
+	// An array relationship
+	Parameter_aliases []GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                                              `json:"ui_schema"`
+	Cancellable       bool                                                                                                         `json:"cancellable"`
 	// An array relationship
 	Translations []GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations `json:"translations"`
 }
@@ -2635,6 +6626,11 @@ func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetInp
 	return v.Input_schema
 }
 
+// GetParameter_aliases returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetParameter_aliases() []GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
 	return v.Ui_schema
@@ -2648,6 +6644,43 @@ func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetCan
 // GetTranslations returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Translations, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetTranslations() []GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations {
 	return v.Translations
+}
+
+// GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
@@ -2720,11 +6753,15 @@ type GetPipelineRunsBySlugPipeline_runs struct {
 	Credits_charged         *int                                                `json:"credits_charged"`
 	Parent_run_id           *string                                             `json:"parent_run_id"`
 	Agent_actual_credits_mc *int                                                `json:"agent_actual_credits_mc"`
+	Started_at              *string                                             `json:"started_at"`
 	Created_at              string                                              `json:"created_at"`
 	Completed_at            *string                                             `json:"completed_at"`
 	Share_token             *string                                             `json:"share_token"`
 	Share_watermark         bool                                                `json:"share_watermark"`
-	// An array relationship
+	Conversation_id         *string                                             `json:"conversation_id"`
+	// An object relationship
+	Conversation *GetPipelineRunsBySlugPipeline_runsConversationConversations `json:"conversation"`
+	// A computed field, executes function "pipeline_run_assets_resolved"
 	Assets             []GetPipelineRunsBySlugPipeline_runsAssets                                 `json:"assets"`
 	Workflow_execution *GetPipelineRunsBySlugPipeline_runsWorkflow_executionExecutions_visibility `json:"workflow_execution"`
 }
@@ -2760,6 +6797,9 @@ func (v *GetPipelineRunsBySlugPipeline_runs) GetAgent_actual_credits_mc() *int {
 	return v.Agent_actual_credits_mc
 }
 
+// GetStarted_at returns GetPipelineRunsBySlugPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
 // GetCreated_at returns GetPipelineRunsBySlugPipeline_runs.Created_at, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runs) GetCreated_at() string { return v.Created_at }
 
@@ -2771,6 +6811,14 @@ func (v *GetPipelineRunsBySlugPipeline_runs) GetShare_token() *string { return v
 
 // GetShare_watermark returns GetPipelineRunsBySlugPipeline_runs.Share_watermark, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runs) GetShare_watermark() bool { return v.Share_watermark }
+
+// GetConversation_id returns GetPipelineRunsBySlugPipeline_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runs) GetConversation_id() *string { return v.Conversation_id }
+
+// GetConversation returns GetPipelineRunsBySlugPipeline_runs.Conversation, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runs) GetConversation() *GetPipelineRunsBySlugPipeline_runsConversationConversations {
+	return v.Conversation
+}
 
 // GetAssets returns GetPipelineRunsBySlugPipeline_runs.Assets, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runs) GetAssets() []GetPipelineRunsBySlugPipeline_runsAssets {
@@ -2805,6 +6853,23 @@ func (v *GetPipelineRunsBySlugPipeline_runsAssets) GetUrl() string { return v.Ur
 // GetThumbnail_url returns GetPipelineRunsBySlugPipeline_runsAssets.Thumbnail_url, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runsAssets) GetThumbnail_url() *string { return v.Thumbnail_url }
 
+// GetPipelineRunsBySlugPipeline_runsConversationConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type GetPipelineRunsBySlugPipeline_runsConversationConversations struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetId returns GetPipelineRunsBySlugPipeline_runsConversationConversations.Id, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsConversationConversations) GetId() string { return v.Id }
+
+// GetTitle returns GetPipelineRunsBySlugPipeline_runsConversationConversations.Title, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsConversationConversations) GetTitle() string {
+	return v.Title
+}
+
 // GetPipelineRunsBySlugPipeline_runsPipelinePipelines includes the requested fields of the GraphQL type pipelines.
 // The GraphQL type's documentation follows.
 //
@@ -2814,8 +6879,10 @@ type GetPipelineRunsBySlugPipeline_runsPipelinePipelines struct {
 	Slug          string          `json:"slug"`
 	Output_schema json.RawMessage `json:"output_schema"`
 	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Cancellable   bool            `json:"cancellable"`
+	// An array relationship
+	Parameter_aliases []GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                                  `json:"ui_schema"`
+	Cancellable       bool                                                                                             `json:"cancellable"`
 }
 
 // GetName returns GetPipelineRunsBySlugPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
@@ -2834,6 +6901,11 @@ func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelines) GetInput_schema() 
 	return v.Input_schema
 }
 
+// GetParameter_aliases returns GetPipelineRunsBySlugPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelines) GetParameter_aliases() []GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns GetPipelineRunsBySlugPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
 	return v.Ui_schema
@@ -2842,6 +6914,43 @@ func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelines) GetUi_schema() jso
 // GetCancellable returns GetPipelineRunsBySlugPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelines) GetCancellable() bool {
 	return v.Cancellable
+}
+
+// GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // GetPipelineRunsBySlugPipeline_runsWorkflow_executionExecutions_visibility includes the requested fields of the GraphQL type executions_visibility.
@@ -2913,6 +7022,51 @@ func (v *GetPipelineRunsBySlugResponse) GetPipeline_runs_aggregate() GetPipeline
 	return v.Pipeline_runs_aggregate
 }
 
+// GetPipelineRunsChargedPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "pipeline_runs"
+type GetPipelineRunsChargedPipeline_runs_aggregate struct {
+	Aggregate *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetPipelineRunsChargedPipeline_runs_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsChargedPipeline_runs_aggregate) GetAggregate() *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields includes the requested fields of the GraphQL type pipeline_runs_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "pipeline_runs"
+type GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields struct {
+	Sum *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields `json:"sum"`
+}
+
+// GetSum returns GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fields) GetSum() *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields {
+	return v.Sum
+}
+
+// GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields includes the requested fields of the GraphQL type pipeline_runs_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields struct {
+	Credits_charged         *int `json:"credits_charged"`
+	Agent_actual_credits_mc *int `json:"agent_actual_credits_mc"`
+}
+
+// GetCredits_charged returns GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields) GetCredits_charged() *int {
+	return v.Credits_charged
+}
+
+// GetAgent_actual_credits_mc returns GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsChargedPipeline_runs_aggregateAggregatePipeline_runs_aggregate_fieldsSumPipeline_runs_sum_fields) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
 // GetPipelineRunsCompletedPipeline_runs_aggregate includes the requested fields of the GraphQL type pipeline_runs_aggregate.
 // The GraphQL type's documentation follows.
 //
@@ -2965,7 +7119,9 @@ func (v *GetPipelineRunsCompletedPipeline_runs_aggregateAggregatePipeline_runs_a
 type GetPipelineRunsPipeline_runs struct {
 	Id string `json:"id"`
 	// An object relationship
-	Pipeline                GetPipelineRunsPipeline_runsPipelinePipelines                        `json:"pipeline"`
+	Pipeline GetPipelineRunsPipeline_runsPipelinePipelines `json:"pipeline"`
+	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	Pipeline_name           *string                                                              `json:"pipeline_name"`
 	Status                  string                                                               `json:"status"`
 	Input                   json.RawMessage                                                      `json:"input"`
 	Output                  *json.RawMessage                                                     `json:"output"`
@@ -2973,10 +7129,12 @@ type GetPipelineRunsPipeline_runs struct {
 	Credits_charged         *int                                                                 `json:"credits_charged"`
 	Parent_run_id           *string                                                              `json:"parent_run_id"`
 	Agent_actual_credits_mc *int                                                                 `json:"agent_actual_credits_mc"`
+	Started_at              *string                                                              `json:"started_at"`
 	Created_at              string                                                               `json:"created_at"`
 	Completed_at            *string                                                              `json:"completed_at"`
 	Share_token             *string                                                              `json:"share_token"`
 	Share_watermark         bool                                                                 `json:"share_watermark"`
+	Conversation_id         *string                                                              `json:"conversation_id"`
 	Workflow_execution      *GetPipelineRunsPipeline_runsWorkflow_executionExecutions_visibility `json:"workflow_execution"`
 }
 
@@ -2987,6 +7145,9 @@ func (v *GetPipelineRunsPipeline_runs) GetId() string { return v.Id }
 func (v *GetPipelineRunsPipeline_runs) GetPipeline() GetPipelineRunsPipeline_runsPipelinePipelines {
 	return v.Pipeline
 }
+
+// GetPipeline_name returns GetPipelineRunsPipeline_runs.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runs) GetPipeline_name() *string { return v.Pipeline_name }
 
 // GetStatus returns GetPipelineRunsPipeline_runs.Status, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runs) GetStatus() string { return v.Status }
@@ -3011,6 +7172,9 @@ func (v *GetPipelineRunsPipeline_runs) GetAgent_actual_credits_mc() *int {
 	return v.Agent_actual_credits_mc
 }
 
+// GetStarted_at returns GetPipelineRunsPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
 // GetCreated_at returns GetPipelineRunsPipeline_runs.Created_at, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runs) GetCreated_at() string { return v.Created_at }
 
@@ -3022,6 +7186,9 @@ func (v *GetPipelineRunsPipeline_runs) GetShare_token() *string { return v.Share
 
 // GetShare_watermark returns GetPipelineRunsPipeline_runs.Share_watermark, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runs) GetShare_watermark() bool { return v.Share_watermark }
+
+// GetConversation_id returns GetPipelineRunsPipeline_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runs) GetConversation_id() *string { return v.Conversation_id }
 
 // GetWorkflow_execution returns GetPipelineRunsPipeline_runs.Workflow_execution, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runs) GetWorkflow_execution() *GetPipelineRunsPipeline_runsWorkflow_executionExecutions_visibility {
@@ -3037,8 +7204,10 @@ type GetPipelineRunsPipeline_runsPipelinePipelines struct {
 	Slug          string          `json:"slug"`
 	Output_schema json.RawMessage `json:"output_schema"`
 	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Cancellable   bool            `json:"cancellable"`
+	// An array relationship
+	Parameter_aliases []GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                            `json:"ui_schema"`
+	Cancellable       bool                                                                                       `json:"cancellable"`
 	// An array relationship
 	Translations []GetPipelineRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations `json:"translations"`
 }
@@ -3059,6 +7228,11 @@ func (v *GetPipelineRunsPipeline_runsPipelinePipelines) GetInput_schema() json.R
 	return v.Input_schema
 }
 
+// GetParameter_aliases returns GetPipelineRunsPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelines) GetParameter_aliases() []GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns GetPipelineRunsPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
 	return v.Ui_schema
@@ -3070,6 +7244,43 @@ func (v *GetPipelineRunsPipeline_runsPipelinePipelines) GetCancellable() bool { 
 // GetTranslations returns GetPipelineRunsPipeline_runsPipelinePipelines.Translations, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsPipeline_runsPipelinePipelines) GetTranslations() []GetPipelineRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations {
 	return v.Translations
+}
+
+// GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // GetPipelineRunsPipeline_runsPipelinePipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
@@ -3150,6 +7361,8 @@ type GetPipelineRunsResponse struct {
 	Pipeline_runs_aggregate GetPipelineRunsPipeline_runs_aggregate `json:"pipeline_runs_aggregate"`
 	// fetch aggregated fields from the table: "pipeline_runs"
 	Completed GetPipelineRunsCompletedPipeline_runs_aggregate `json:"completed"`
+	// fetch aggregated fields from the table: "pipeline_runs"
+	Charged GetPipelineRunsChargedPipeline_runs_aggregate `json:"charged"`
 }
 
 // GetPipeline_runs returns GetPipelineRunsResponse.Pipeline_runs, and is useful for accessing the field via an interface.
@@ -3165,6 +7378,39 @@ func (v *GetPipelineRunsResponse) GetPipeline_runs_aggregate() GetPipelineRunsPi
 // GetCompleted returns GetPipelineRunsResponse.Completed, and is useful for accessing the field via an interface.
 func (v *GetPipelineRunsResponse) GetCompleted() GetPipelineRunsCompletedPipeline_runs_aggregate {
 	return v.Completed
+}
+
+// GetCharged returns GetPipelineRunsResponse.Charged, and is useful for accessing the field via an interface.
+func (v *GetPipelineRunsResponse) GetCharged() GetPipelineRunsChargedPipeline_runs_aggregate {
+	return v.Charged
+}
+
+// GetPipelineSlugAliasesPipeline_slug_aliases includes the requested fields of the GraphQL type pipeline_slug_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_slug_aliases"
+type GetPipelineSlugAliasesPipeline_slug_aliases struct {
+	Slug          string `json:"slug"`
+	Pipeline_slug string `json:"pipeline_slug"`
+}
+
+// GetSlug returns GetPipelineSlugAliasesPipeline_slug_aliases.Slug, and is useful for accessing the field via an interface.
+func (v *GetPipelineSlugAliasesPipeline_slug_aliases) GetSlug() string { return v.Slug }
+
+// GetPipeline_slug returns GetPipelineSlugAliasesPipeline_slug_aliases.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *GetPipelineSlugAliasesPipeline_slug_aliases) GetPipeline_slug() string {
+	return v.Pipeline_slug
+}
+
+// GetPipelineSlugAliasesResponse is returned by GetPipelineSlugAliases on success.
+type GetPipelineSlugAliasesResponse struct {
+	// fetch data from the table: "pipeline_slug_aliases"
+	Pipeline_slug_aliases []GetPipelineSlugAliasesPipeline_slug_aliases `json:"pipeline_slug_aliases"`
+}
+
+// GetPipeline_slug_aliases returns GetPipelineSlugAliasesResponse.Pipeline_slug_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelineSlugAliasesResponse) GetPipeline_slug_aliases() []GetPipelineSlugAliasesPipeline_slug_aliases {
+	return v.Pipeline_slug_aliases
 }
 
 // GetPipelinesListPipelines includes the requested fields of the GraphQL type pipelines.
@@ -3185,6 +7431,7 @@ type GetPipelinesListPipelines struct {
 	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
 	Hints       json.RawMessage `json:"hints"`
 	Cancellable bool            `json:"cancellable"`
+	Api_only    bool            `json:"api_only"`
 }
 
 // GetId returns GetPipelinesListPipelines.Id, and is useful for accessing the field via an interface.
@@ -3223,6 +7470,9 @@ func (v *GetPipelinesListPipelines) GetHints() json.RawMessage { return v.Hints 
 // GetCancellable returns GetPipelinesListPipelines.Cancellable, and is useful for accessing the field via an interface.
 func (v *GetPipelinesListPipelines) GetCancellable() bool { return v.Cancellable }
 
+// GetApi_only returns GetPipelinesListPipelines.Api_only, and is useful for accessing the field via an interface.
+func (v *GetPipelinesListPipelines) GetApi_only() bool { return v.Api_only }
+
 // GetPipelinesListResponse is returned by GetPipelinesList on success.
 type GetPipelinesListResponse struct {
 	// fetch data from the table: "pipelines"
@@ -3237,28 +7487,31 @@ func (v *GetPipelinesListResponse) GetPipelines() []GetPipelinesListPipelines { 
 //
 // columns and relationships of "pipelines"
 type GetPipelinesPipelines struct {
-	Id            string           `json:"id"`
-	Slug          string           `json:"slug"`
-	Name          string           `json:"name"`
-	Description   *string          `json:"description"`
-	Category      string           `json:"category"`
-	Icon_url      *string          `json:"icon_url"`
-	Preview_url   *string          `json:"preview_url"`
-	Providers     []string         `json:"providers"`
-	Models        []string         `json:"models"`
-	Input_schema  json.RawMessage  `json:"input_schema"`
-	Ui_schema     json.RawMessage  `json:"ui_schema"`
-	Output_schema json.RawMessage  `json:"output_schema"`
-	Seo_content   *string          `json:"seo_content"`
-	Seo_faq       *json.RawMessage `json:"seo_faq"`
-	Tags          []string         `json:"tags"`
+	Id           string          `json:"id"`
+	Slug         string          `json:"slug"`
+	Name         string          `json:"name"`
+	Description  *string         `json:"description"`
+	Category     string          `json:"category"`
+	Icon_url     *string         `json:"icon_url"`
+	Preview_url  *string         `json:"preview_url"`
+	Providers    []string        `json:"providers"`
+	Models       []string        `json:"models"`
+	Input_schema json.RawMessage `json:"input_schema"`
+	// An array relationship
+	Parameter_aliases []GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                    `json:"ui_schema"`
+	Output_schema     json.RawMessage                                                    `json:"output_schema"`
+	Seo_content       *string                                                            `json:"seo_content"`
+	Seo_faq           *json.RawMessage                                                   `json:"seo_faq"`
+	Tags              []string                                                           `json:"tags"`
 	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
 	Hints       json.RawMessage `json:"hints"`
 	Cancellable bool            `json:"cancellable"`
+	Api_only    bool            `json:"api_only"`
 	// An array relationship
 	Translations []GetPipelinesPipelinesTranslationsPipeline_translations `json:"translations"`
 	// An array relationship
-	Examples []GetPipelinesPipelinesExamplesPipeline_examples `json:"examples"`
+	Shares []GetPipelinesPipelinesShares `json:"shares"`
 }
 
 // GetId returns GetPipelinesPipelines.Id, and is useful for accessing the field via an interface.
@@ -3291,6 +7544,11 @@ func (v *GetPipelinesPipelines) GetModels() []string { return v.Models }
 // GetInput_schema returns GetPipelinesPipelines.Input_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelinesPipelines) GetInput_schema() json.RawMessage { return v.Input_schema }
 
+// GetParameter_aliases returns GetPipelinesPipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelines) GetParameter_aliases() []GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns GetPipelinesPipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *GetPipelinesPipelines) GetUi_schema() json.RawMessage { return v.Ui_schema }
 
@@ -3312,130 +7570,178 @@ func (v *GetPipelinesPipelines) GetHints() json.RawMessage { return v.Hints }
 // GetCancellable returns GetPipelinesPipelines.Cancellable, and is useful for accessing the field via an interface.
 func (v *GetPipelinesPipelines) GetCancellable() bool { return v.Cancellable }
 
+// GetApi_only returns GetPipelinesPipelines.Api_only, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelines) GetApi_only() bool { return v.Api_only }
+
 // GetTranslations returns GetPipelinesPipelines.Translations, and is useful for accessing the field via an interface.
 func (v *GetPipelinesPipelines) GetTranslations() []GetPipelinesPipelinesTranslationsPipeline_translations {
 	return v.Translations
 }
 
-// GetExamples returns GetPipelinesPipelines.Examples, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelines) GetExamples() []GetPipelinesPipelinesExamplesPipeline_examples {
-	return v.Examples
-}
+// GetShares returns GetPipelinesPipelines.Shares, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelines) GetShares() []GetPipelinesPipelinesShares { return v.Shares }
 
-// GetPipelinesPipelinesExamplesPipeline_examples includes the requested fields of the GraphQL type pipeline_examples.
+// GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "pipeline_examples"
-type GetPipelinesPipelinesExamplesPipeline_examples struct {
-	Id            string           `json:"id"`
-	Title         string           `json:"title"`
-	Caption       *string          `json:"caption"`
-	Output_url    *string          `json:"output_url"`
-	Output_kind   string           `json:"output_kind"`
-	Input_url     *string          `json:"input_url"`
-	Input_kind    *string          `json:"input_kind"`
-	Content       *string          `json:"content"`
-	Inputs        *json.RawMessage `json:"inputs"`
-	Thumbnail_url *string          `json:"thumbnail_url"`
-	Model_slug    *string          `json:"model_slug"`
+// columns and relationships of "pipeline_parameter_aliases"
+type GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
+}
+
+// GetPipelinesPipelinesShares includes the requested fields of the GraphQL type shares.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "shares"
+type GetPipelinesPipelinesShares struct {
+	Id           string           `json:"id"`
+	Slug         string           `json:"slug"`
+	Title        string           `json:"title"`
+	Caption      *string          `json:"caption"`
+	Content      *string          `json:"content"`
+	Content_kind *string          `json:"content_kind"`
+	Inputs       *json.RawMessage `json:"inputs"`
+	Model_slug   *string          `json:"model_slug"`
 	// An object relationship
-	Model *GetPipelinesPipelinesExamplesPipeline_examplesModelModels `json:"model"`
+	Model *GetPipelinesPipelinesSharesModelModels `json:"model"`
 	// An array relationship
-	Translations []GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations `json:"translations"`
+	Media []GetPipelinesPipelinesSharesMediaShare_media `json:"media"`
+	// An array relationship
+	Translations []GetPipelinesPipelinesSharesTranslationsShare_translations `json:"translations"`
 }
 
-// GetId returns GetPipelinesPipelinesExamplesPipeline_examples.Id, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetId() string { return v.Id }
+// GetId returns GetPipelinesPipelinesShares.Id, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetId() string { return v.Id }
 
-// GetTitle returns GetPipelinesPipelinesExamplesPipeline_examples.Title, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetTitle() string { return v.Title }
+// GetSlug returns GetPipelinesPipelinesShares.Slug, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetSlug() string { return v.Slug }
 
-// GetCaption returns GetPipelinesPipelinesExamplesPipeline_examples.Caption, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetCaption() *string { return v.Caption }
+// GetTitle returns GetPipelinesPipelinesShares.Title, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetTitle() string { return v.Title }
 
-// GetOutput_url returns GetPipelinesPipelinesExamplesPipeline_examples.Output_url, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetOutput_url() *string { return v.Output_url }
+// GetCaption returns GetPipelinesPipelinesShares.Caption, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetCaption() *string { return v.Caption }
 
-// GetOutput_kind returns GetPipelinesPipelinesExamplesPipeline_examples.Output_kind, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetOutput_kind() string {
-	return v.Output_kind
-}
+// GetContent returns GetPipelinesPipelinesShares.Content, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetContent() *string { return v.Content }
 
-// GetInput_url returns GetPipelinesPipelinesExamplesPipeline_examples.Input_url, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetInput_url() *string { return v.Input_url }
+// GetContent_kind returns GetPipelinesPipelinesShares.Content_kind, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetContent_kind() *string { return v.Content_kind }
 
-// GetInput_kind returns GetPipelinesPipelinesExamplesPipeline_examples.Input_kind, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetInput_kind() *string { return v.Input_kind }
+// GetInputs returns GetPipelinesPipelinesShares.Inputs, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetInputs() *json.RawMessage { return v.Inputs }
 
-// GetContent returns GetPipelinesPipelinesExamplesPipeline_examples.Content, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetContent() *string { return v.Content }
+// GetModel_slug returns GetPipelinesPipelinesShares.Model_slug, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetModel_slug() *string { return v.Model_slug }
 
-// GetInputs returns GetPipelinesPipelinesExamplesPipeline_examples.Inputs, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetInputs() *json.RawMessage {
-	return v.Inputs
-}
-
-// GetThumbnail_url returns GetPipelinesPipelinesExamplesPipeline_examples.Thumbnail_url, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetThumbnail_url() *string {
-	return v.Thumbnail_url
-}
-
-// GetModel_slug returns GetPipelinesPipelinesExamplesPipeline_examples.Model_slug, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetModel_slug() *string { return v.Model_slug }
-
-// GetModel returns GetPipelinesPipelinesExamplesPipeline_examples.Model, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetModel() *GetPipelinesPipelinesExamplesPipeline_examplesModelModels {
+// GetModel returns GetPipelinesPipelinesShares.Model, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetModel() *GetPipelinesPipelinesSharesModelModels {
 	return v.Model
 }
 
-// GetTranslations returns GetPipelinesPipelinesExamplesPipeline_examples.Translations, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examples) GetTranslations() []GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations {
+// GetMedia returns GetPipelinesPipelinesShares.Media, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetMedia() []GetPipelinesPipelinesSharesMediaShare_media {
+	return v.Media
+}
+
+// GetTranslations returns GetPipelinesPipelinesShares.Translations, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesShares) GetTranslations() []GetPipelinesPipelinesSharesTranslationsShare_translations {
 	return v.Translations
 }
 
-// GetPipelinesPipelinesExamplesPipeline_examplesModelModels includes the requested fields of the GraphQL type models.
+// GetPipelinesPipelinesSharesMediaShare_media includes the requested fields of the GraphQL type share_media.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "share_media"
+type GetPipelinesPipelinesSharesMediaShare_media struct {
+	Role       string  `json:"role"`
+	Kind       string  `json:"kind"`
+	Url        string  `json:"url"`
+	Poster_url *string `json:"poster_url"`
+}
+
+// GetRole returns GetPipelinesPipelinesSharesMediaShare_media.Role, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesMediaShare_media) GetRole() string { return v.Role }
+
+// GetKind returns GetPipelinesPipelinesSharesMediaShare_media.Kind, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesMediaShare_media) GetKind() string { return v.Kind }
+
+// GetUrl returns GetPipelinesPipelinesSharesMediaShare_media.Url, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesMediaShare_media) GetUrl() string { return v.Url }
+
+// GetPoster_url returns GetPipelinesPipelinesSharesMediaShare_media.Poster_url, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesMediaShare_media) GetPoster_url() *string { return v.Poster_url }
+
+// GetPipelinesPipelinesSharesModelModels includes the requested fields of the GraphQL type models.
 // The GraphQL type's documentation follows.
 //
 // columns and relationships of "models"
-type GetPipelinesPipelinesExamplesPipeline_examplesModelModels struct {
+type GetPipelinesPipelinesSharesModelModels struct {
 	Slug        string  `json:"slug"`
 	Label       string  `json:"label"`
 	Public_name *string `json:"public_name"`
 }
 
-// GetSlug returns GetPipelinesPipelinesExamplesPipeline_examplesModelModels.Slug, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesModelModels) GetSlug() string { return v.Slug }
+// GetSlug returns GetPipelinesPipelinesSharesModelModels.Slug, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesModelModels) GetSlug() string { return v.Slug }
 
-// GetLabel returns GetPipelinesPipelinesExamplesPipeline_examplesModelModels.Label, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesModelModels) GetLabel() string { return v.Label }
+// GetLabel returns GetPipelinesPipelinesSharesModelModels.Label, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesModelModels) GetLabel() string { return v.Label }
 
-// GetPublic_name returns GetPipelinesPipelinesExamplesPipeline_examplesModelModels.Public_name, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesModelModels) GetPublic_name() *string {
-	return v.Public_name
-}
+// GetPublic_name returns GetPipelinesPipelinesSharesModelModels.Public_name, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesModelModels) GetPublic_name() *string { return v.Public_name }
 
-// GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations includes the requested fields of the GraphQL type pipeline_examples_translations.
+// GetPipelinesPipelinesSharesTranslationsShare_translations includes the requested fields of the GraphQL type share_translations.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "pipeline_examples_translations"
-type GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations struct {
+// columns and relationships of "share_translations"
+type GetPipelinesPipelinesSharesTranslationsShare_translations struct {
 	Locale  string  `json:"locale"`
 	Title   *string `json:"title"`
 	Caption *string `json:"caption"`
 }
 
-// GetLocale returns GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations.Locale, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations) GetLocale() string {
+// GetLocale returns GetPipelinesPipelinesSharesTranslationsShare_translations.Locale, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesTranslationsShare_translations) GetLocale() string {
 	return v.Locale
 }
 
-// GetTitle returns GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations.Title, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations) GetTitle() *string {
+// GetTitle returns GetPipelinesPipelinesSharesTranslationsShare_translations.Title, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesTranslationsShare_translations) GetTitle() *string {
 	return v.Title
 }
 
-// GetCaption returns GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations.Caption, and is useful for accessing the field via an interface.
-func (v *GetPipelinesPipelinesExamplesPipeline_examplesTranslationsPipeline_examples_translations) GetCaption() *string {
+// GetCaption returns GetPipelinesPipelinesSharesTranslationsShare_translations.Caption, and is useful for accessing the field via an interface.
+func (v *GetPipelinesPipelinesSharesTranslationsShare_translations) GetCaption() *string {
 	return v.Caption
 }
 
@@ -3493,238 +7799,467 @@ type GetPipelinesResponse struct {
 // GetPipelines returns GetPipelinesResponse.Pipelines, and is useful for accessing the field via an interface.
 func (v *GetPipelinesResponse) GetPipelines() []GetPipelinesPipelines { return v.Pipelines }
 
-// GetPlansPlans includes the requested fields of the GraphQL type plans.
+// GetProjectProjects_by_pkProjects includes the requested fields of the GraphQL type projects.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "plans"
-type GetPlansPlans struct {
-	Id          string          `json:"id"`
-	Slug        string          `json:"slug"`
-	Name        string          `json:"name"`
-	Description *string         `json:"description"`
-	Features    json.RawMessage `json:"features"`
-	Sort_order  int             `json:"sort_order"`
-	// An array relationship
-	Translations []GetPlansPlansTranslationsPlan_translations `json:"translations"`
-	// An array relationship
-	Versions []GetPlansPlansVersionsPlan_versions `json:"versions"`
+// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+type GetProjectProjects_by_pkProjects struct {
+	Id      string  `json:"id"`
+	Chat_id *string `json:"chat_id"`
+	// What the project's folder holds; it counts toward the owner's storage.
+	Size_bytes int64  `json:"size_bytes"`
+	Created_at string `json:"created_at"`
+	Updated_at string `json:"updated_at"`
+	// What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size.
+	View *json.RawMessage `json:"view"`
 }
 
-// GetId returns GetPlansPlans.Id, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetId() string { return v.Id }
+// GetId returns GetProjectProjects_by_pkProjects.Id, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetId() string { return v.Id }
 
-// GetSlug returns GetPlansPlans.Slug, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetSlug() string { return v.Slug }
+// GetChat_id returns GetProjectProjects_by_pkProjects.Chat_id, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetChat_id() *string { return v.Chat_id }
 
-// GetName returns GetPlansPlans.Name, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetName() string { return v.Name }
+// GetSize_bytes returns GetProjectProjects_by_pkProjects.Size_bytes, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetSize_bytes() int64 { return v.Size_bytes }
 
-// GetDescription returns GetPlansPlans.Description, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetDescription() *string { return v.Description }
+// GetCreated_at returns GetProjectProjects_by_pkProjects.Created_at, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetCreated_at() string { return v.Created_at }
 
-// GetFeatures returns GetPlansPlans.Features, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetFeatures() json.RawMessage { return v.Features }
+// GetUpdated_at returns GetProjectProjects_by_pkProjects.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetUpdated_at() string { return v.Updated_at }
 
-// GetSort_order returns GetPlansPlans.Sort_order, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetSort_order() int { return v.Sort_order }
+// GetView returns GetProjectProjects_by_pkProjects.View, and is useful for accessing the field via an interface.
+func (v *GetProjectProjects_by_pkProjects) GetView() *json.RawMessage { return v.View }
 
-// GetTranslations returns GetPlansPlans.Translations, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetTranslations() []GetPlansPlansTranslationsPlan_translations {
+// GetProjectResponse is returned by GetProject on success.
+type GetProjectResponse struct {
+	// fetch data from the table: "projects" using primary key columns
+	Projects_by_pk *GetProjectProjects_by_pkProjects `json:"projects_by_pk"`
+}
+
+// GetProjects_by_pk returns GetProjectResponse.Projects_by_pk, and is useful for accessing the field via an interface.
+func (v *GetProjectResponse) GetProjects_by_pk() *GetProjectProjects_by_pkProjects {
+	return v.Projects_by_pk
+}
+
+// GetSavedFactsAssistant_memory includes the requested fields of the GraphQL type assistant_memory.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_memory"
+type GetSavedFactsAssistant_memory struct {
+	Id   string `json:"id"`
+	Text string `json:"text"`
+}
+
+// GetId returns GetSavedFactsAssistant_memory.Id, and is useful for accessing the field via an interface.
+func (v *GetSavedFactsAssistant_memory) GetId() string { return v.Id }
+
+// GetText returns GetSavedFactsAssistant_memory.Text, and is useful for accessing the field via an interface.
+func (v *GetSavedFactsAssistant_memory) GetText() string { return v.Text }
+
+// GetSavedFactsResponse is returned by GetSavedFacts on success.
+type GetSavedFactsResponse struct {
+	// fetch data from the table: "assistant_memory"
+	Assistant_memory []GetSavedFactsAssistant_memory `json:"assistant_memory"`
+}
+
+// GetAssistant_memory returns GetSavedFactsResponse.Assistant_memory, and is useful for accessing the field via an interface.
+func (v *GetSavedFactsResponse) GetAssistant_memory() []GetSavedFactsAssistant_memory {
+	return v.Assistant_memory
+}
+
+// GetShareResponse is returned by GetShare on success.
+type GetShareResponse struct {
+	// An array relationship
+	Shares []GetShareShares `json:"shares"`
+}
+
+// GetShares returns GetShareResponse.Shares, and is useful for accessing the field via an interface.
+func (v *GetShareResponse) GetShares() []GetShareShares { return v.Shares }
+
+// GetShareShares includes the requested fields of the GraphQL type shares.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "shares"
+type GetShareShares struct {
+	Id           string           `json:"id"`
+	Slug         string           `json:"slug"`
+	Title        string           `json:"title"`
+	Caption      *string          `json:"caption"`
+	Content      *string          `json:"content"`
+	Content_kind *string          `json:"content_kind"`
+	Inputs       *json.RawMessage `json:"inputs"`
+	Model_slug   *string          `json:"model_slug"`
+	// An object relationship
+	Model      *GetShareSharesModelModels `json:"model"`
+	Credits_mc *int                       `json:"credits_mc"`
+	Ceiling_mc *int                       `json:"ceiling_mc"`
+	// An array relationship
+	Media []GetShareSharesMediaShare_media `json:"media"`
+	// An array relationship
+	Translations []GetShareSharesTranslationsShare_translations `json:"translations"`
+	Is_official  *bool                                          `json:"is_official"`
+	Visibility   string                                         `json:"visibility"`
+	Watermark    bool                                           `json:"watermark"`
+	Published_at string                                         `json:"published_at"`
+	// An object relationship
+	Pipeline GetShareSharesPipelinePipelines `json:"pipeline"`
+}
+
+// GetId returns GetShareShares.Id, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetId() string { return v.Id }
+
+// GetSlug returns GetShareShares.Slug, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetSlug() string { return v.Slug }
+
+// GetTitle returns GetShareShares.Title, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetTitle() string { return v.Title }
+
+// GetCaption returns GetShareShares.Caption, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetCaption() *string { return v.Caption }
+
+// GetContent returns GetShareShares.Content, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetContent() *string { return v.Content }
+
+// GetContent_kind returns GetShareShares.Content_kind, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetContent_kind() *string { return v.Content_kind }
+
+// GetInputs returns GetShareShares.Inputs, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetInputs() *json.RawMessage { return v.Inputs }
+
+// GetModel_slug returns GetShareShares.Model_slug, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetModel_slug() *string { return v.Model_slug }
+
+// GetModel returns GetShareShares.Model, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetModel() *GetShareSharesModelModels { return v.Model }
+
+// GetCredits_mc returns GetShareShares.Credits_mc, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetCredits_mc() *int { return v.Credits_mc }
+
+// GetCeiling_mc returns GetShareShares.Ceiling_mc, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetCeiling_mc() *int { return v.Ceiling_mc }
+
+// GetMedia returns GetShareShares.Media, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetMedia() []GetShareSharesMediaShare_media { return v.Media }
+
+// GetTranslations returns GetShareShares.Translations, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetTranslations() []GetShareSharesTranslationsShare_translations {
 	return v.Translations
 }
 
-// GetVersions returns GetPlansPlans.Versions, and is useful for accessing the field via an interface.
-func (v *GetPlansPlans) GetVersions() []GetPlansPlansVersionsPlan_versions { return v.Versions }
+// GetIs_official returns GetShareShares.Is_official, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetIs_official() *bool { return v.Is_official }
 
-// GetPlansPlansTranslationsPlan_translations includes the requested fields of the GraphQL type plan_translations.
+// GetVisibility returns GetShareShares.Visibility, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetVisibility() string { return v.Visibility }
+
+// GetWatermark returns GetShareShares.Watermark, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetWatermark() bool { return v.Watermark }
+
+// GetPublished_at returns GetShareShares.Published_at, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetPublished_at() string { return v.Published_at }
+
+// GetPipeline returns GetShareShares.Pipeline, and is useful for accessing the field via an interface.
+func (v *GetShareShares) GetPipeline() GetShareSharesPipelinePipelines { return v.Pipeline }
+
+// GetShareSharesMediaShare_media includes the requested fields of the GraphQL type share_media.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "plan_translations"
-type GetPlansPlansTranslationsPlan_translations struct {
-	Locale      string           `json:"locale"`
-	Name        *string          `json:"name"`
-	Description *string          `json:"description"`
-	Features    *json.RawMessage `json:"features"`
+// columns and relationships of "share_media"
+type GetShareSharesMediaShare_media struct {
+	Role         string   `json:"role"`
+	Kind         string   `json:"kind"`
+	Url          string   `json:"url"`
+	Poster_url   *string  `json:"poster_url"`
+	Width        *int     `json:"width"`
+	Height       *int     `json:"height"`
+	Duration_sec *float64 `json:"duration_sec"`
 }
 
-// GetLocale returns GetPlansPlansTranslationsPlan_translations.Locale, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansTranslationsPlan_translations) GetLocale() string { return v.Locale }
+// GetRole returns GetShareSharesMediaShare_media.Role, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetRole() string { return v.Role }
 
-// GetName returns GetPlansPlansTranslationsPlan_translations.Name, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansTranslationsPlan_translations) GetName() *string { return v.Name }
+// GetKind returns GetShareSharesMediaShare_media.Kind, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetKind() string { return v.Kind }
 
-// GetDescription returns GetPlansPlansTranslationsPlan_translations.Description, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansTranslationsPlan_translations) GetDescription() *string { return v.Description }
+// GetUrl returns GetShareSharesMediaShare_media.Url, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetUrl() string { return v.Url }
 
-// GetFeatures returns GetPlansPlansTranslationsPlan_translations.Features, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansTranslationsPlan_translations) GetFeatures() *json.RawMessage {
-	return v.Features
-}
+// GetPoster_url returns GetShareSharesMediaShare_media.Poster_url, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetPoster_url() *string { return v.Poster_url }
 
-// GetPlansPlansVersionsPlan_versions includes the requested fields of the GraphQL type plan_versions.
+// GetWidth returns GetShareSharesMediaShare_media.Width, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetWidth() *int { return v.Width }
+
+// GetHeight returns GetShareSharesMediaShare_media.Height, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetHeight() *int { return v.Height }
+
+// GetDuration_sec returns GetShareSharesMediaShare_media.Duration_sec, and is useful for accessing the field via an interface.
+func (v *GetShareSharesMediaShare_media) GetDuration_sec() *float64 { return v.Duration_sec }
+
+// GetShareSharesModelModels includes the requested fields of the GraphQL type models.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "plan_versions"
-type GetPlansPlansVersionsPlan_versions struct {
-	Id              string  `json:"id"`
-	Whop_plan_id    *string `json:"whop_plan_id"`
-	Price_cents     int     `json:"price_cents"`
-	Monthly_credits int     `json:"monthly_credits"`
-	// Total library size cap in bytes. 0 means no quota seeded yet (treat as denied).
-	Max_storage_bytes int64 `json:"max_storage_bytes"`
-	// Per-asset-type upload caps as JSON: {"image": <bytes>, "video": <bytes>, "audio": <bytes>}.
-	Max_upload_bytes json.RawMessage `json:"max_upload_bytes"`
+// columns and relationships of "models"
+type GetShareSharesModelModels struct {
+	Slug        string  `json:"slug"`
+	Label       string  `json:"label"`
+	Public_name *string `json:"public_name"`
 }
 
-// GetId returns GetPlansPlansVersionsPlan_versions.Id, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetId() string { return v.Id }
+// GetSlug returns GetShareSharesModelModels.Slug, and is useful for accessing the field via an interface.
+func (v *GetShareSharesModelModels) GetSlug() string { return v.Slug }
 
-// GetWhop_plan_id returns GetPlansPlansVersionsPlan_versions.Whop_plan_id, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetWhop_plan_id() *string { return v.Whop_plan_id }
+// GetLabel returns GetShareSharesModelModels.Label, and is useful for accessing the field via an interface.
+func (v *GetShareSharesModelModels) GetLabel() string { return v.Label }
 
-// GetPrice_cents returns GetPlansPlansVersionsPlan_versions.Price_cents, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetPrice_cents() int { return v.Price_cents }
+// GetPublic_name returns GetShareSharesModelModels.Public_name, and is useful for accessing the field via an interface.
+func (v *GetShareSharesModelModels) GetPublic_name() *string { return v.Public_name }
 
-// GetMonthly_credits returns GetPlansPlansVersionsPlan_versions.Monthly_credits, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetMonthly_credits() int { return v.Monthly_credits }
-
-// GetMax_storage_bytes returns GetPlansPlansVersionsPlan_versions.Max_storage_bytes, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetMax_storage_bytes() int64 { return v.Max_storage_bytes }
-
-// GetMax_upload_bytes returns GetPlansPlansVersionsPlan_versions.Max_upload_bytes, and is useful for accessing the field via an interface.
-func (v *GetPlansPlansVersionsPlan_versions) GetMax_upload_bytes() json.RawMessage {
-	return v.Max_upload_bytes
-}
-
-// GetPlansResponse is returned by GetPlans on success.
-type GetPlansResponse struct {
-	// fetch data from the table: "plans"
-	Plans []GetPlansPlans `json:"plans"`
-}
-
-// GetPlans returns GetPlansResponse.Plans, and is useful for accessing the field via an interface.
-func (v *GetPlansResponse) GetPlans() []GetPlansPlans { return v.Plans }
-
-// GetSubscriptionResponse is returned by GetSubscription on success.
-type GetSubscriptionResponse struct {
+// GetShareSharesPipelinePipelines includes the requested fields of the GraphQL type pipelines.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipelines"
+type GetShareSharesPipelinePipelines struct {
+	Slug string `json:"slug"`
+	Name string `json:"name"`
 	// An array relationship
-	Subscriptions []GetSubscriptionSubscriptions `json:"subscriptions"`
+	Translations []GetShareSharesPipelinePipelinesTranslationsPipeline_translations `json:"translations"`
 }
 
-// GetSubscriptions returns GetSubscriptionResponse.Subscriptions, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionResponse) GetSubscriptions() []GetSubscriptionSubscriptions {
-	return v.Subscriptions
+// GetSlug returns GetShareSharesPipelinePipelines.Slug, and is useful for accessing the field via an interface.
+func (v *GetShareSharesPipelinePipelines) GetSlug() string { return v.Slug }
+
+// GetName returns GetShareSharesPipelinePipelines.Name, and is useful for accessing the field via an interface.
+func (v *GetShareSharesPipelinePipelines) GetName() string { return v.Name }
+
+// GetTranslations returns GetShareSharesPipelinePipelines.Translations, and is useful for accessing the field via an interface.
+func (v *GetShareSharesPipelinePipelines) GetTranslations() []GetShareSharesPipelinePipelinesTranslationsPipeline_translations {
+	return v.Translations
 }
 
-// GetSubscriptionSubscriptions includes the requested fields of the GraphQL type subscriptions.
+// GetShareSharesPipelinePipelinesTranslationsPipeline_translations includes the requested fields of the GraphQL type pipeline_translations.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "subscriptions"
-type GetSubscriptionSubscriptions struct {
-	Id                   string           `json:"id"`
-	Plan_id              string           `json:"plan_id"`
-	Plan_version_id      string           `json:"plan_version_id"`
-	Status               string           `json:"status"`
-	Period_start         string           `json:"period_start"`
-	Period_end           string           `json:"period_end"`
-	Cancel_at_period_end bool             `json:"cancel_at_period_end"`
-	Metadata             *json.RawMessage `json:"metadata"`
-	// An object relationship
-	Plan GetSubscriptionSubscriptionsPlanPlans `json:"plan"`
-	// An object relationship
-	Plan_version GetSubscriptionSubscriptionsPlan_versionPlan_versions `json:"plan_version"`
+// columns and relationships of "pipeline_translations"
+type GetShareSharesPipelinePipelinesTranslationsPipeline_translations struct {
+	Locale string  `json:"locale"`
+	Name   *string `json:"name"`
 }
 
-// GetId returns GetSubscriptionSubscriptions.Id, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetId() string { return v.Id }
-
-// GetPlan_id returns GetSubscriptionSubscriptions.Plan_id, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPlan_id() string { return v.Plan_id }
-
-// GetPlan_version_id returns GetSubscriptionSubscriptions.Plan_version_id, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPlan_version_id() string { return v.Plan_version_id }
-
-// GetStatus returns GetSubscriptionSubscriptions.Status, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetStatus() string { return v.Status }
-
-// GetPeriod_start returns GetSubscriptionSubscriptions.Period_start, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPeriod_start() string { return v.Period_start }
-
-// GetPeriod_end returns GetSubscriptionSubscriptions.Period_end, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPeriod_end() string { return v.Period_end }
-
-// GetCancel_at_period_end returns GetSubscriptionSubscriptions.Cancel_at_period_end, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetCancel_at_period_end() bool { return v.Cancel_at_period_end }
-
-// GetMetadata returns GetSubscriptionSubscriptions.Metadata, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetMetadata() *json.RawMessage { return v.Metadata }
-
-// GetPlan returns GetSubscriptionSubscriptions.Plan, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPlan() GetSubscriptionSubscriptionsPlanPlans { return v.Plan }
-
-// GetPlan_version returns GetSubscriptionSubscriptions.Plan_version, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptions) GetPlan_version() GetSubscriptionSubscriptionsPlan_versionPlan_versions {
-	return v.Plan_version
+// GetLocale returns GetShareSharesPipelinePipelinesTranslationsPipeline_translations.Locale, and is useful for accessing the field via an interface.
+func (v *GetShareSharesPipelinePipelinesTranslationsPipeline_translations) GetLocale() string {
+	return v.Locale
 }
 
-// GetSubscriptionSubscriptionsPlanPlans includes the requested fields of the GraphQL type plans.
+// GetName returns GetShareSharesPipelinePipelinesTranslationsPipeline_translations.Name, and is useful for accessing the field via an interface.
+func (v *GetShareSharesPipelinePipelinesTranslationsPipeline_translations) GetName() *string {
+	return v.Name
+}
+
+// GetShareSharesTranslationsShare_translations includes the requested fields of the GraphQL type share_translations.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "plans"
-type GetSubscriptionSubscriptionsPlanPlans struct {
-	Slug       string `json:"slug"`
-	Name       string `json:"name"`
-	Sort_order int    `json:"sort_order"`
+// columns and relationships of "share_translations"
+type GetShareSharesTranslationsShare_translations struct {
+	Locale  string  `json:"locale"`
+	Title   *string `json:"title"`
+	Caption *string `json:"caption"`
 }
 
-// GetSlug returns GetSubscriptionSubscriptionsPlanPlans.Slug, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlanPlans) GetSlug() string { return v.Slug }
+// GetLocale returns GetShareSharesTranslationsShare_translations.Locale, and is useful for accessing the field via an interface.
+func (v *GetShareSharesTranslationsShare_translations) GetLocale() string { return v.Locale }
 
-// GetName returns GetSubscriptionSubscriptionsPlanPlans.Name, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlanPlans) GetName() string { return v.Name }
+// GetTitle returns GetShareSharesTranslationsShare_translations.Title, and is useful for accessing the field via an interface.
+func (v *GetShareSharesTranslationsShare_translations) GetTitle() *string { return v.Title }
 
-// GetSort_order returns GetSubscriptionSubscriptionsPlanPlans.Sort_order, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlanPlans) GetSort_order() int { return v.Sort_order }
+// GetCaption returns GetShareSharesTranslationsShare_translations.Caption, and is useful for accessing the field via an interface.
+func (v *GetShareSharesTranslationsShare_translations) GetCaption() *string { return v.Caption }
 
-// GetSubscriptionSubscriptionsPlan_versionPlan_versions includes the requested fields of the GraphQL type plan_versions.
+// GetStorageTiersResponse is returned by GetStorageTiers on success.
+type GetStorageTiersResponse struct {
+	// fetch data from the table: "storage_tiers"
+	Storage_tiers []GetStorageTiersStorage_tiers `json:"storage_tiers"`
+}
+
+// GetStorage_tiers returns GetStorageTiersResponse.Storage_tiers, and is useful for accessing the field via an interface.
+func (v *GetStorageTiersResponse) GetStorage_tiers() []GetStorageTiersStorage_tiers {
+	return v.Storage_tiers
+}
+
+// GetStorageTiersStorage_tiers includes the requested fields of the GraphQL type storage_tiers.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "plan_versions"
-type GetSubscriptionSubscriptionsPlan_versionPlan_versions struct {
-	Id              string `json:"id"`
-	Version         int    `json:"version"`
-	Monthly_credits int    `json:"monthly_credits"`
-	Price_cents     int    `json:"price_cents"`
-	// Total library size cap in bytes. 0 means no quota seeded yet (treat as denied).
+// The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's.
+type GetStorageTiersStorage_tiers struct {
+	Slug string `json:"slug"`
+	// Credits bought in the last 12 months, in millicredits, from which the step holds.
+	Min_purchased_mc int64 `json:"min_purchased_mc"`
+	// Library storage the step allows, in bytes.
 	Max_storage_bytes int64 `json:"max_storage_bytes"`
-	// Per-asset-type upload caps as JSON: {"image": <bytes>, "video": <bytes>, "audio": <bytes>}.
+	// Largest single file allowed for each asset type, in bytes, keyed by type.
 	Max_upload_bytes json.RawMessage `json:"max_upload_bytes"`
 }
 
-// GetId returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Id, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetId() string { return v.Id }
+// GetSlug returns GetStorageTiersStorage_tiers.Slug, and is useful for accessing the field via an interface.
+func (v *GetStorageTiersStorage_tiers) GetSlug() string { return v.Slug }
 
-// GetVersion returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Version, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetVersion() int { return v.Version }
+// GetMin_purchased_mc returns GetStorageTiersStorage_tiers.Min_purchased_mc, and is useful for accessing the field via an interface.
+func (v *GetStorageTiersStorage_tiers) GetMin_purchased_mc() int64 { return v.Min_purchased_mc }
 
-// GetMonthly_credits returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Monthly_credits, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetMonthly_credits() int {
-	return v.Monthly_credits
-}
+// GetMax_storage_bytes returns GetStorageTiersStorage_tiers.Max_storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetStorageTiersStorage_tiers) GetMax_storage_bytes() int64 { return v.Max_storage_bytes }
 
-// GetPrice_cents returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Price_cents, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetPrice_cents() int {
-	return v.Price_cents
-}
-
-// GetMax_storage_bytes returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Max_storage_bytes, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetMax_storage_bytes() int64 {
-	return v.Max_storage_bytes
-}
-
-// GetMax_upload_bytes returns GetSubscriptionSubscriptionsPlan_versionPlan_versions.Max_upload_bytes, and is useful for accessing the field via an interface.
-func (v *GetSubscriptionSubscriptionsPlan_versionPlan_versions) GetMax_upload_bytes() json.RawMessage {
+// GetMax_upload_bytes returns GetStorageTiersStorage_tiers.Max_upload_bytes, and is useful for accessing the field via an interface.
+func (v *GetStorageTiersStorage_tiers) GetMax_upload_bytes() json.RawMessage {
 	return v.Max_upload_bytes
+}
+
+// GetStyleKitByIdResponse is returned by GetStyleKitById on success.
+type GetStyleKitByIdResponse struct {
+	// fetch data from the table: "style_kits" using primary key columns
+	Style_kits_by_pk *GetStyleKitByIdStyle_kits_by_pkStyle_kits `json:"style_kits_by_pk"`
+}
+
+// GetStyle_kits_by_pk returns GetStyleKitByIdResponse.Style_kits_by_pk, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdResponse) GetStyle_kits_by_pk() *GetStyleKitByIdStyle_kits_by_pkStyle_kits {
+	return v.Style_kits_by_pk
+}
+
+// GetStyleKitByIdStyle_kits_by_pkStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type GetStyleKitByIdStyle_kits_by_pkStyle_kits struct {
+	Id                  string          `json:"id"`
+	Slug                *string         `json:"slug"`
+	Name                string          `json:"name"`
+	Summary             string          `json:"summary"`
+	Category            string          `json:"category"`
+	Input_mode          string          `json:"input_mode"`
+	Style_markdown      string          `json:"style_markdown"`
+	Reference_asset_ids json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string         `json:"source_project_id"`
+	Is_builtin          bool            `json:"is_builtin"`
+	Preview_poster_url  *string         `json:"preview_poster_url"`
+	Preview_video_url   *string         `json:"preview_video_url"`
+	Before_poster_url   *string         `json:"before_poster_url"`
+	Before_video_url    *string         `json:"before_video_url"`
+	Prompt_hint         string          `json:"prompt_hint"`
+	Featured            bool            `json:"featured"`
+	Tags                json.RawMessage `json:"tags"`
+	I18n                json.RawMessage `json:"i18n"`
+	Example_slug        *string         `json:"example_slug"`
+	Sort_order          int             `json:"sort_order"`
+	Created_at          string          `json:"created_at"`
+	Updated_at          string          `json:"updated_at"`
+}
+
+// GetId returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetStyle_markdown returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Style_markdown, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetStyle_markdown() string {
+	return v.Style_markdown
+}
+
+// GetReference_asset_ids returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetReference_asset_ids() json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Source_project_id, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetSource_project_id() *string {
+	return v.Source_project_id
+}
+
+// GetIs_builtin returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetPreview_poster_url returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetPreview_poster_url() *string {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetPreview_video_url() *string {
+	return v.Preview_video_url
+}
+
+// GetBefore_poster_url returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetBefore_poster_url() *string {
+	return v.Before_poster_url
+}
+
+// GetBefore_video_url returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetBefore_video_url() *string {
+	return v.Before_video_url
+}
+
+// GetPrompt_hint returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetPrompt_hint() string { return v.Prompt_hint }
+
+// GetFeatured returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetExample_slug() *string { return v.Example_slug }
+
+// GetSort_order returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetCreated_at returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Created_at, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetUpdated_at() string { return v.Updated_at }
+
+// GetTurnChunksMessage_chunks includes the requested fields of the GraphQL type message_chunks.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "message_chunks"
+type GetTurnChunksMessage_chunks struct {
+	Seq  int    `json:"seq"`
+	Text string `json:"text"`
+}
+
+// GetSeq returns GetTurnChunksMessage_chunks.Seq, and is useful for accessing the field via an interface.
+func (v *GetTurnChunksMessage_chunks) GetSeq() int { return v.Seq }
+
+// GetText returns GetTurnChunksMessage_chunks.Text, and is useful for accessing the field via an interface.
+func (v *GetTurnChunksMessage_chunks) GetText() string { return v.Text }
+
+// GetTurnChunksResponse is returned by GetTurnChunks on success.
+type GetTurnChunksResponse struct {
+	// fetch data from the table: "message_chunks"
+	Message_chunks []GetTurnChunksMessage_chunks `json:"message_chunks"`
+}
+
+// GetMessage_chunks returns GetTurnChunksResponse.Message_chunks, and is useful for accessing the field via an interface.
+func (v *GetTurnChunksResponse) GetMessage_chunks() []GetTurnChunksMessage_chunks {
+	return v.Message_chunks
 }
 
 // GetUserAssetsAssets includes the requested fields of the GraphQL type assets.
@@ -3737,9 +8272,11 @@ type GetUserAssetsAssets struct {
 	Url             string           `json:"url"`
 	Thumbnail_url   *string          `json:"thumbnail_url"`
 	Preview_frames  []string         `json:"preview_frames"`
+	Duration_sec    *float64         `json:"duration_sec"`
 	Metadata        *json.RawMessage `json:"metadata"`
 	Tags            []string         `json:"tags"`
 	Created_at      string           `json:"created_at"`
+	Last_used_at    string           `json:"last_used_at"`
 	Pipeline_run_id *string          `json:"pipeline_run_id"`
 }
 
@@ -3758,6 +8295,9 @@ func (v *GetUserAssetsAssets) GetThumbnail_url() *string { return v.Thumbnail_ur
 // GetPreview_frames returns GetUserAssetsAssets.Preview_frames, and is useful for accessing the field via an interface.
 func (v *GetUserAssetsAssets) GetPreview_frames() []string { return v.Preview_frames }
 
+// GetDuration_sec returns GetUserAssetsAssets.Duration_sec, and is useful for accessing the field via an interface.
+func (v *GetUserAssetsAssets) GetDuration_sec() *float64 { return v.Duration_sec }
+
 // GetMetadata returns GetUserAssetsAssets.Metadata, and is useful for accessing the field via an interface.
 func (v *GetUserAssetsAssets) GetMetadata() *json.RawMessage { return v.Metadata }
 
@@ -3766,6 +8306,9 @@ func (v *GetUserAssetsAssets) GetTags() []string { return v.Tags }
 
 // GetCreated_at returns GetUserAssetsAssets.Created_at, and is useful for accessing the field via an interface.
 func (v *GetUserAssetsAssets) GetCreated_at() string { return v.Created_at }
+
+// GetLast_used_at returns GetUserAssetsAssets.Last_used_at, and is useful for accessing the field via an interface.
+func (v *GetUserAssetsAssets) GetLast_used_at() string { return v.Last_used_at }
 
 // GetPipeline_run_id returns GetUserAssetsAssets.Pipeline_run_id, and is useful for accessing the field via an interface.
 func (v *GetUserAssetsAssets) GetPipeline_run_id() *string { return v.Pipeline_run_id }
@@ -3798,9 +8341,9 @@ func (v *GetUserAssetsAssets_aggregateAggregateAssets_aggregate_fields) GetCount
 
 // GetUserAssetsResponse is returned by GetUserAssets on success.
 type GetUserAssetsResponse struct {
-	// An array relationship
+	// fetch data from the table: "assets"
 	Assets []GetUserAssetsAssets `json:"assets"`
-	// An aggregate relationship
+	// fetch aggregated fields from the table: "assets"
 	Assets_aggregate GetUserAssetsAssets_aggregate `json:"assets_aggregate"`
 }
 
@@ -3812,46 +8355,29 @@ func (v *GetUserAssetsResponse) GetAssets_aggregate() GetUserAssetsAssets_aggreg
 	return v.Assets_aggregate
 }
 
-// GetUserSubscriptionCreditsResponse is returned by GetUserSubscriptionCredits on success.
-type GetUserSubscriptionCreditsResponse struct {
-	// fetch data from the table: "user_credit_balance_breakdown"
-	User_credit_balance_breakdown []GetUserSubscriptionCreditsUser_credit_balance_breakdown `json:"user_credit_balance_breakdown"`
+// GetWelcomeGrantResponse is returned by GetWelcomeGrant on success.
+type GetWelcomeGrantResponse struct {
+	// fetch data from the table: "welcome_grants" using primary key columns
+	Welcome_grants_by_pk *GetWelcomeGrantWelcome_grants_by_pkWelcome_grants `json:"welcome_grants_by_pk"`
 }
 
-// GetUser_credit_balance_breakdown returns GetUserSubscriptionCreditsResponse.User_credit_balance_breakdown, and is useful for accessing the field via an interface.
-func (v *GetUserSubscriptionCreditsResponse) GetUser_credit_balance_breakdown() []GetUserSubscriptionCreditsUser_credit_balance_breakdown {
-	return v.User_credit_balance_breakdown
+// GetWelcome_grants_by_pk returns GetWelcomeGrantResponse.Welcome_grants_by_pk, and is useful for accessing the field via an interface.
+func (v *GetWelcomeGrantResponse) GetWelcome_grants_by_pk() *GetWelcomeGrantWelcome_grants_by_pkWelcome_grants {
+	return v.Welcome_grants_by_pk
 }
 
-// GetUserSubscriptionCreditsUser_credit_balance_breakdown includes the requested fields of the GraphQL type user_credit_balance_breakdown.
+// GetWelcomeGrantWelcome_grants_by_pkWelcome_grants includes the requested fields of the GraphQL type welcome_grants.
 // The GraphQL type's documentation follows.
 //
-// columns and relationships of "user_credit_balance_breakdown"
-type GetUserSubscriptionCreditsUser_credit_balance_breakdown struct {
-	Subscription_mc *int64  `json:"subscription_mc"`
-	Retry_mc        *int64  `json:"retry_mc"`
-	Expiring_mc     *int64  `json:"expiring_mc"`
-	Next_expiry_at  *string `json:"next_expiry_at"`
+// Credits given once to a new account. The row signup is the welcome grant every new account gets after it confirms its email.
+type GetWelcomeGrantWelcome_grants_by_pkWelcome_grants struct {
+	// The grant, in millicredits.
+	Credits_mc int64 `json:"credits_mc"`
 }
 
-// GetSubscription_mc returns GetUserSubscriptionCreditsUser_credit_balance_breakdown.Subscription_mc, and is useful for accessing the field via an interface.
-func (v *GetUserSubscriptionCreditsUser_credit_balance_breakdown) GetSubscription_mc() *int64 {
-	return v.Subscription_mc
-}
-
-// GetRetry_mc returns GetUserSubscriptionCreditsUser_credit_balance_breakdown.Retry_mc, and is useful for accessing the field via an interface.
-func (v *GetUserSubscriptionCreditsUser_credit_balance_breakdown) GetRetry_mc() *int64 {
-	return v.Retry_mc
-}
-
-// GetExpiring_mc returns GetUserSubscriptionCreditsUser_credit_balance_breakdown.Expiring_mc, and is useful for accessing the field via an interface.
-func (v *GetUserSubscriptionCreditsUser_credit_balance_breakdown) GetExpiring_mc() *int64 {
-	return v.Expiring_mc
-}
-
-// GetNext_expiry_at returns GetUserSubscriptionCreditsUser_credit_balance_breakdown.Next_expiry_at, and is useful for accessing the field via an interface.
-func (v *GetUserSubscriptionCreditsUser_credit_balance_breakdown) GetNext_expiry_at() *string {
-	return v.Next_expiry_at
+// GetCredits_mc returns GetWelcomeGrantWelcome_grants_by_pkWelcome_grants.Credits_mc, and is useful for accessing the field via an interface.
+func (v *GetWelcomeGrantWelcome_grants_by_pkWelcome_grants) GetCredits_mc() int64 {
+	return v.Credits_mc
 }
 
 // ImportMediaURLImport_media_urlImport_media_output includes the requested fields of the GraphQL type import_media_output.
@@ -3875,6 +8401,25 @@ type ImportMediaURLResponse struct {
 // GetImport_media_url returns ImportMediaURLResponse.Import_media_url, and is useful for accessing the field via an interface.
 func (v *ImportMediaURLResponse) GetImport_media_url() ImportMediaURLImport_media_urlImport_media_output {
 	return v.Import_media_url
+}
+
+// ImprovePromptImprove_promptImprove_prompt_output includes the requested fields of the GraphQL type improve_prompt_output.
+type ImprovePromptImprove_promptImprove_prompt_output struct {
+	Text string `json:"text"`
+}
+
+// GetText returns ImprovePromptImprove_promptImprove_prompt_output.Text, and is useful for accessing the field via an interface.
+func (v *ImprovePromptImprove_promptImprove_prompt_output) GetText() string { return v.Text }
+
+// ImprovePromptResponse is returned by ImprovePrompt on success.
+type ImprovePromptResponse struct {
+	// Rewrite the text of a generator form's box the way the chosen model reads it best, with that model's prompt guide. Free; each person may use it 10 times a minute and 100 times a day. The text is not kept.
+	Improve_prompt ImprovePromptImprove_promptImprove_prompt_output `json:"improve_prompt"`
+}
+
+// GetImprove_prompt returns ImprovePromptResponse.Improve_prompt, and is useful for accessing the field via an interface.
+func (v *ImprovePromptResponse) GetImprove_prompt() ImprovePromptImprove_promptImprove_prompt_output {
+	return v.Improve_prompt
 }
 
 // InitVerificationFlowInit_verification_flowAuth_flow includes the requested fields of the GraphQL type auth_flow.
@@ -4020,10 +8565,9 @@ func (v *Jsonb_comparison_exp) GetNin() []json.RawMessage { return v.Nin }
 
 // LoginLoginAuth_result includes the requested fields of the GraphQL type auth_result.
 type LoginLoginAuth_result struct {
-	Success      bool    `json:"success"`
-	Message      string  `json:"message"`
-	Token        *string `json:"token"`
-	Affiliate_id *string `json:"affiliate_id"`
+	Success bool    `json:"success"`
+	Message string  `json:"message"`
+	Token   *string `json:"token"`
 }
 
 // GetSuccess returns LoginLoginAuth_result.Success, and is useful for accessing the field via an interface.
@@ -4034,9 +8578,6 @@ func (v *LoginLoginAuth_result) GetMessage() string { return v.Message }
 
 // GetToken returns LoginLoginAuth_result.Token, and is useful for accessing the field via an interface.
 func (v *LoginLoginAuth_result) GetToken() *string { return v.Token }
-
-// GetAffiliate_id returns LoginLoginAuth_result.Affiliate_id, and is useful for accessing the field via an interface.
-func (v *LoginLoginAuth_result) GetAffiliate_id() *string { return v.Affiliate_id }
 
 // LoginResponse is returned by Login on success.
 type LoginResponse struct {
@@ -4089,6 +8630,28 @@ func (v *MarkAllNotificationsReadUpdate_notificationsNotifications_mutation_resp
 	return v.Affected_rows
 }
 
+// MarkConversationSeenResponse is returned by MarkConversationSeen on success.
+type MarkConversationSeenResponse struct {
+	// update single row of the table: "conversations"
+	Update_conversations_by_pk *MarkConversationSeenUpdate_conversations_by_pkConversations `json:"update_conversations_by_pk"`
+}
+
+// GetUpdate_conversations_by_pk returns MarkConversationSeenResponse.Update_conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *MarkConversationSeenResponse) GetUpdate_conversations_by_pk() *MarkConversationSeenUpdate_conversations_by_pkConversations {
+	return v.Update_conversations_by_pk
+}
+
+// MarkConversationSeenUpdate_conversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type MarkConversationSeenUpdate_conversations_by_pkConversations struct {
+	Id string `json:"id"`
+}
+
+// GetId returns MarkConversationSeenUpdate_conversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *MarkConversationSeenUpdate_conversations_by_pkConversations) GetId() string { return v.Id }
+
 // MarkNotificationReadResponse is returned by MarkNotificationRead on success.
 type MarkNotificationReadResponse struct {
 	// update single row of the table: "notifications"
@@ -4114,6 +8677,329 @@ func (v *MarkNotificationReadUpdate_notifications_by_pkNotifications) GetId() st
 
 // GetRead returns MarkNotificationReadUpdate_notifications_by_pkNotifications.Read, and is useful for accessing the field via an interface.
 func (v *MarkNotificationReadUpdate_notifications_by_pkNotifications) GetRead() bool { return v.Read }
+
+type Messages_aggregate_bool_exp struct {
+	Count *Messages_aggregate_bool_exp_count `json:"count"`
+}
+
+// GetCount returns Messages_aggregate_bool_exp.Count, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_bool_exp) GetCount() *Messages_aggregate_bool_exp_count { return v.Count }
+
+type Messages_aggregate_bool_exp_count struct {
+	Arguments []Messages_select_column `json:"arguments"`
+	Distinct  *bool                    `json:"distinct"`
+	Filter    *Messages_bool_exp       `json:"filter"`
+	Predicate Int_comparison_exp       `json:"predicate"`
+}
+
+// GetArguments returns Messages_aggregate_bool_exp_count.Arguments, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_bool_exp_count) GetArguments() []Messages_select_column {
+	return v.Arguments
+}
+
+// GetDistinct returns Messages_aggregate_bool_exp_count.Distinct, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_bool_exp_count) GetDistinct() *bool { return v.Distinct }
+
+// GetFilter returns Messages_aggregate_bool_exp_count.Filter, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_bool_exp_count) GetFilter() *Messages_bool_exp { return v.Filter }
+
+// GetPredicate returns Messages_aggregate_bool_exp_count.Predicate, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_bool_exp_count) GetPredicate() Int_comparison_exp { return v.Predicate }
+
+// order by aggregate values of table "messages"
+type Messages_aggregate_order_by struct {
+	Avg         *Messages_avg_order_by         `json:"avg"`
+	Count       *Order_by                      `json:"count"`
+	Max         *Messages_max_order_by         `json:"max"`
+	Min         *Messages_min_order_by         `json:"min"`
+	Stddev      *Messages_stddev_order_by      `json:"stddev"`
+	Stddev_pop  *Messages_stddev_pop_order_by  `json:"stddev_pop"`
+	Stddev_samp *Messages_stddev_samp_order_by `json:"stddev_samp"`
+	Sum         *Messages_sum_order_by         `json:"sum"`
+	Var_pop     *Messages_var_pop_order_by     `json:"var_pop"`
+	Var_samp    *Messages_var_samp_order_by    `json:"var_samp"`
+	Variance    *Messages_variance_order_by    `json:"variance"`
+}
+
+// GetAvg returns Messages_aggregate_order_by.Avg, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetAvg() *Messages_avg_order_by { return v.Avg }
+
+// GetCount returns Messages_aggregate_order_by.Count, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetCount() *Order_by { return v.Count }
+
+// GetMax returns Messages_aggregate_order_by.Max, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetMax() *Messages_max_order_by { return v.Max }
+
+// GetMin returns Messages_aggregate_order_by.Min, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetMin() *Messages_min_order_by { return v.Min }
+
+// GetStddev returns Messages_aggregate_order_by.Stddev, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetStddev() *Messages_stddev_order_by { return v.Stddev }
+
+// GetStddev_pop returns Messages_aggregate_order_by.Stddev_pop, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetStddev_pop() *Messages_stddev_pop_order_by {
+	return v.Stddev_pop
+}
+
+// GetStddev_samp returns Messages_aggregate_order_by.Stddev_samp, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetStddev_samp() *Messages_stddev_samp_order_by {
+	return v.Stddev_samp
+}
+
+// GetSum returns Messages_aggregate_order_by.Sum, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetSum() *Messages_sum_order_by { return v.Sum }
+
+// GetVar_pop returns Messages_aggregate_order_by.Var_pop, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetVar_pop() *Messages_var_pop_order_by { return v.Var_pop }
+
+// GetVar_samp returns Messages_aggregate_order_by.Var_samp, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetVar_samp() *Messages_var_samp_order_by { return v.Var_samp }
+
+// GetVariance returns Messages_aggregate_order_by.Variance, and is useful for accessing the field via an interface.
+func (v *Messages_aggregate_order_by) GetVariance() *Messages_variance_order_by { return v.Variance }
+
+// order by avg() on columns of table "messages"
+type Messages_avg_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_avg_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_avg_order_by) GetSeq() *Order_by { return v.Seq }
+
+// Boolean expression to filter rows from the table "messages". All fields are combined with a logical 'AND'.
+type Messages_bool_exp struct {
+	And             []Messages_bool_exp         `json:"_and"`
+	Not             *Messages_bool_exp          `json:"_not"`
+	Or              []Messages_bool_exp         `json:"_or"`
+	Conversation    *Conversations_bool_exp     `json:"conversation"`
+	Conversation_id *Uuid_comparison_exp        `json:"conversation_id"`
+	Created_at      *Timestamptz_comparison_exp `json:"created_at"`
+	Id              *Uuid_comparison_exp        `json:"id"`
+	Kind            *String_comparison_exp      `json:"kind"`
+	Parts           *Jsonb_comparison_exp       `json:"parts"`
+	Role            *String_comparison_exp      `json:"role"`
+	Seq             *Bigint_comparison_exp      `json:"seq"`
+	Status          *String_comparison_exp      `json:"status"`
+	Text            *String_comparison_exp      `json:"text"`
+	Turn_id         *Uuid_comparison_exp        `json:"turn_id"`
+}
+
+// GetAnd returns Messages_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetAnd() []Messages_bool_exp { return v.And }
+
+// GetNot returns Messages_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetNot() *Messages_bool_exp { return v.Not }
+
+// GetOr returns Messages_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetOr() []Messages_bool_exp { return v.Or }
+
+// GetConversation returns Messages_bool_exp.Conversation, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetConversation() *Conversations_bool_exp { return v.Conversation }
+
+// GetConversation_id returns Messages_bool_exp.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetConversation_id() *Uuid_comparison_exp { return v.Conversation_id }
+
+// GetCreated_at returns Messages_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetId returns Messages_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetKind returns Messages_bool_exp.Kind, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetKind() *String_comparison_exp { return v.Kind }
+
+// GetParts returns Messages_bool_exp.Parts, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetParts() *Jsonb_comparison_exp { return v.Parts }
+
+// GetRole returns Messages_bool_exp.Role, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetRole() *String_comparison_exp { return v.Role }
+
+// GetSeq returns Messages_bool_exp.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetSeq() *Bigint_comparison_exp { return v.Seq }
+
+// GetStatus returns Messages_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetText returns Messages_bool_exp.Text, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetText() *String_comparison_exp { return v.Text }
+
+// GetTurn_id returns Messages_bool_exp.Turn_id, and is useful for accessing the field via an interface.
+func (v *Messages_bool_exp) GetTurn_id() *Uuid_comparison_exp { return v.Turn_id }
+
+// order by max() on columns of table "messages"
+type Messages_max_order_by struct {
+	Conversation_id *Order_by `json:"conversation_id"`
+	Created_at      *Order_by `json:"created_at"`
+	Id              *Order_by `json:"id"`
+	Kind            *Order_by `json:"kind"`
+	Role            *Order_by `json:"role"`
+	Seq             *Order_by `json:"seq"`
+	Status          *Order_by `json:"status"`
+	Text            *Order_by `json:"text"`
+	Turn_id         *Order_by `json:"turn_id"`
+}
+
+// GetConversation_id returns Messages_max_order_by.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetConversation_id() *Order_by { return v.Conversation_id }
+
+// GetCreated_at returns Messages_max_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetId returns Messages_max_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetId() *Order_by { return v.Id }
+
+// GetKind returns Messages_max_order_by.Kind, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetKind() *Order_by { return v.Kind }
+
+// GetRole returns Messages_max_order_by.Role, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetRole() *Order_by { return v.Role }
+
+// GetSeq returns Messages_max_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetSeq() *Order_by { return v.Seq }
+
+// GetStatus returns Messages_max_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetText returns Messages_max_order_by.Text, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetText() *Order_by { return v.Text }
+
+// GetTurn_id returns Messages_max_order_by.Turn_id, and is useful for accessing the field via an interface.
+func (v *Messages_max_order_by) GetTurn_id() *Order_by { return v.Turn_id }
+
+// order by min() on columns of table "messages"
+type Messages_min_order_by struct {
+	Conversation_id *Order_by `json:"conversation_id"`
+	Created_at      *Order_by `json:"created_at"`
+	Id              *Order_by `json:"id"`
+	Kind            *Order_by `json:"kind"`
+	Role            *Order_by `json:"role"`
+	Seq             *Order_by `json:"seq"`
+	Status          *Order_by `json:"status"`
+	Text            *Order_by `json:"text"`
+	Turn_id         *Order_by `json:"turn_id"`
+}
+
+// GetConversation_id returns Messages_min_order_by.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetConversation_id() *Order_by { return v.Conversation_id }
+
+// GetCreated_at returns Messages_min_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetId returns Messages_min_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetId() *Order_by { return v.Id }
+
+// GetKind returns Messages_min_order_by.Kind, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetKind() *Order_by { return v.Kind }
+
+// GetRole returns Messages_min_order_by.Role, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetRole() *Order_by { return v.Role }
+
+// GetSeq returns Messages_min_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetSeq() *Order_by { return v.Seq }
+
+// GetStatus returns Messages_min_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetText returns Messages_min_order_by.Text, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetText() *Order_by { return v.Text }
+
+// GetTurn_id returns Messages_min_order_by.Turn_id, and is useful for accessing the field via an interface.
+func (v *Messages_min_order_by) GetTurn_id() *Order_by { return v.Turn_id }
+
+// select columns of table "messages"
+type Messages_select_column string
+
+const (
+	// column name
+	Messages_select_columnConversationId Messages_select_column = "conversation_id"
+	// column name
+	Messages_select_columnCreatedAt Messages_select_column = "created_at"
+	// column name
+	Messages_select_columnId Messages_select_column = "id"
+	// column name
+	Messages_select_columnKind Messages_select_column = "kind"
+	// column name
+	Messages_select_columnParts Messages_select_column = "parts"
+	// column name
+	Messages_select_columnRole Messages_select_column = "role"
+	// column name
+	Messages_select_columnSeq Messages_select_column = "seq"
+	// column name
+	Messages_select_columnStatus Messages_select_column = "status"
+	// column name
+	Messages_select_columnText Messages_select_column = "text"
+	// column name
+	Messages_select_columnTurnId Messages_select_column = "turn_id"
+)
+
+var AllMessages_select_column = []Messages_select_column{
+	Messages_select_columnConversationId,
+	Messages_select_columnCreatedAt,
+	Messages_select_columnId,
+	Messages_select_columnKind,
+	Messages_select_columnParts,
+	Messages_select_columnRole,
+	Messages_select_columnSeq,
+	Messages_select_columnStatus,
+	Messages_select_columnText,
+	Messages_select_columnTurnId,
+}
+
+// order by stddev() on columns of table "messages"
+type Messages_stddev_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_stddev_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_stddev_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by stddev_pop() on columns of table "messages"
+type Messages_stddev_pop_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_stddev_pop_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_stddev_pop_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by stddev_samp() on columns of table "messages"
+type Messages_stddev_samp_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_stddev_samp_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_stddev_samp_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by sum() on columns of table "messages"
+type Messages_sum_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_sum_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_sum_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by var_pop() on columns of table "messages"
+type Messages_var_pop_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_var_pop_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_var_pop_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by var_samp() on columns of table "messages"
+type Messages_var_samp_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_var_samp_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_var_samp_order_by) GetSeq() *Order_by { return v.Seq }
+
+// order by variance() on columns of table "messages"
+type Messages_variance_order_by struct {
+	Seq *Order_by `json:"seq"`
+}
+
+// GetSeq returns Messages_variance_order_by.Seq, and is useful for accessing the field via an interface.
+func (v *Messages_variance_order_by) GetSeq() *Order_by { return v.Seq }
 
 // Boolean expression to filter rows from the table "model_capabilities". All fields are combined with a logical 'AND'.
 type Model_capabilities_bool_exp struct {
@@ -4144,6 +9030,62 @@ func (v *Model_capabilities_bool_exp) GetModel() *Models_bool_exp { return v.Mod
 
 // GetModel_slug returns Model_capabilities_bool_exp.Model_slug, and is useful for accessing the field via an interface.
 func (v *Model_capabilities_bool_exp) GetModel_slug() *String_comparison_exp { return v.Model_slug }
+
+// Boolean expression to filter rows from the table "model_content_restrictions". All fields are combined with a logical 'AND'.
+type Model_content_restrictions_bool_exp struct {
+	And              []Model_content_restrictions_bool_exp `json:"_and"`
+	Not              *Model_content_restrictions_bool_exp  `json:"_not"`
+	Or               []Model_content_restrictions_bool_exp `json:"_or"`
+	Model            *Models_bool_exp                      `json:"model"`
+	Model_slug       *String_comparison_exp                `json:"model_slug"`
+	Restriction      *Content_restrictions_bool_exp        `json:"restriction"`
+	Restriction_slug *String_comparison_exp                `json:"restriction_slug"`
+	Source_url       *String_comparison_exp                `json:"source_url"`
+	Verified_at      *Date_comparison_exp                  `json:"verified_at"`
+}
+
+// GetAnd returns Model_content_restrictions_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetAnd() []Model_content_restrictions_bool_exp {
+	return v.And
+}
+
+// GetNot returns Model_content_restrictions_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetNot() *Model_content_restrictions_bool_exp {
+	return v.Not
+}
+
+// GetOr returns Model_content_restrictions_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetOr() []Model_content_restrictions_bool_exp {
+	return v.Or
+}
+
+// GetModel returns Model_content_restrictions_bool_exp.Model, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetModel() *Models_bool_exp { return v.Model }
+
+// GetModel_slug returns Model_content_restrictions_bool_exp.Model_slug, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetModel_slug() *String_comparison_exp {
+	return v.Model_slug
+}
+
+// GetRestriction returns Model_content_restrictions_bool_exp.Restriction, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetRestriction() *Content_restrictions_bool_exp {
+	return v.Restriction
+}
+
+// GetRestriction_slug returns Model_content_restrictions_bool_exp.Restriction_slug, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetRestriction_slug() *String_comparison_exp {
+	return v.Restriction_slug
+}
+
+// GetSource_url returns Model_content_restrictions_bool_exp.Source_url, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetSource_url() *String_comparison_exp {
+	return v.Source_url
+}
+
+// GetVerified_at returns Model_content_restrictions_bool_exp.Verified_at, and is useful for accessing the field via an interface.
+func (v *Model_content_restrictions_bool_exp) GetVerified_at() *Date_comparison_exp {
+	return v.Verified_at
+}
 
 // Boolean expression to filter rows from the table "model_translations". All fields are combined with a logical 'AND'.
 type Model_translations_bool_exp struct {
@@ -4213,6 +9155,8 @@ type ModelsModels struct {
 	// An array relationship
 	Capabilities []ModelsModelsCapabilitiesModel_capabilities `json:"capabilities"`
 	// An array relationship
+	Content_restrictions []ModelsModelsContent_restrictionsModel_content_restrictions `json:"content_restrictions"`
+	// An array relationship
 	Pipeline_models []ModelsModelsPipeline_models `json:"pipeline_models"`
 	// An array relationship
 	Translations []ModelsModelsTranslationsModel_translations `json:"translations"`
@@ -4265,6 +9209,11 @@ func (v *ModelsModels) GetCapabilities() []ModelsModelsCapabilitiesModel_capabil
 	return v.Capabilities
 }
 
+// GetContent_restrictions returns ModelsModels.Content_restrictions, and is useful for accessing the field via an interface.
+func (v *ModelsModels) GetContent_restrictions() []ModelsModelsContent_restrictionsModel_content_restrictions {
+	return v.Content_restrictions
+}
+
 // GetPipeline_models returns ModelsModels.Pipeline_models, and is useful for accessing the field via an interface.
 func (v *ModelsModels) GetPipeline_models() []ModelsModelsPipeline_models { return v.Pipeline_models }
 
@@ -4284,6 +9233,45 @@ type ModelsModelsCapabilitiesModel_capabilities struct {
 // GetCapability_slug returns ModelsModelsCapabilitiesModel_capabilities.Capability_slug, and is useful for accessing the field via an interface.
 func (v *ModelsModelsCapabilitiesModel_capabilities) GetCapability_slug() string {
 	return v.Capability_slug
+}
+
+// ModelsModelsContent_restrictionsModel_content_restrictions includes the requested fields of the GraphQL type model_content_restrictions.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "model_content_restrictions"
+type ModelsModelsContent_restrictionsModel_content_restrictions struct {
+	Restriction_slug string `json:"restriction_slug"`
+	Source_url       string `json:"source_url"`
+	// An object relationship
+	Restriction ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions `json:"restriction"`
+}
+
+// GetRestriction_slug returns ModelsModelsContent_restrictionsModel_content_restrictions.Restriction_slug, and is useful for accessing the field via an interface.
+func (v *ModelsModelsContent_restrictionsModel_content_restrictions) GetRestriction_slug() string {
+	return v.Restriction_slug
+}
+
+// GetSource_url returns ModelsModelsContent_restrictionsModel_content_restrictions.Source_url, and is useful for accessing the field via an interface.
+func (v *ModelsModelsContent_restrictionsModel_content_restrictions) GetSource_url() string {
+	return v.Source_url
+}
+
+// GetRestriction returns ModelsModelsContent_restrictionsModel_content_restrictions.Restriction, and is useful for accessing the field via an interface.
+func (v *ModelsModelsContent_restrictionsModel_content_restrictions) GetRestriction() ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions {
+	return v.Restriction
+}
+
+// ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions includes the requested fields of the GraphQL type content_restrictions.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "content_restrictions"
+type ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions struct {
+	Description string `json:"description"`
+}
+
+// GetDescription returns ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions.Description, and is useful for accessing the field via an interface.
+func (v *ModelsModelsContent_restrictionsModel_content_restrictionsRestrictionContent_restrictions) GetDescription() string {
+	return v.Description
 }
 
 // ModelsModelsPipeline_models includes the requested fields of the GraphQL type pipeline_models.
@@ -4352,27 +9340,28 @@ func (v *ModelsResponse) GetModels() []ModelsModels { return v.Models }
 
 // Boolean expression to filter rows from the table "models". All fields are combined with a logical 'AND'.
 type Models_bool_exp struct {
-	And              []Models_bool_exp            `json:"_and"`
-	Not              *Models_bool_exp             `json:"_not"`
-	Or               []Models_bool_exp            `json:"_or"`
-	Aliases          *String_array_comparison_exp `json:"aliases"`
-	Capabilities     *Model_capabilities_bool_exp `json:"capabilities"`
-	Description      *String_comparison_exp       `json:"description"`
-	Featured         *Boolean_comparison_exp      `json:"featured"`
-	Icon_url         *String_comparison_exp       `json:"icon_url"`
-	Is_active        *Boolean_comparison_exp      `json:"is_active"`
-	Label            *String_comparison_exp       `json:"label"`
-	Long_description *String_comparison_exp       `json:"long_description"`
-	Max_input_images *Int_comparison_exp          `json:"max_input_images"`
-	Pipeline_models  *Pipeline_models_bool_exp    `json:"pipeline_models"`
-	Poster_url       *String_comparison_exp       `json:"poster_url"`
-	Provider         *String_comparison_exp       `json:"provider"`
-	Provider_info    *Providers_bool_exp          `json:"provider_info"`
-	Public_name      *String_comparison_exp       `json:"public_name"`
-	Quality_score    *Smallint_comparison_exp     `json:"quality_score"`
-	Slug             *String_comparison_exp       `json:"slug"`
-	Sort_order       *Int_comparison_exp          `json:"sort_order"`
-	Translations     *Model_translations_bool_exp `json:"translations"`
+	And                  []Models_bool_exp                    `json:"_and"`
+	Not                  *Models_bool_exp                     `json:"_not"`
+	Or                   []Models_bool_exp                    `json:"_or"`
+	Aliases              *String_array_comparison_exp         `json:"aliases"`
+	Capabilities         *Model_capabilities_bool_exp         `json:"capabilities"`
+	Content_restrictions *Model_content_restrictions_bool_exp `json:"content_restrictions"`
+	Description          *String_comparison_exp               `json:"description"`
+	Featured             *Boolean_comparison_exp              `json:"featured"`
+	Icon_url             *String_comparison_exp               `json:"icon_url"`
+	Is_active            *Boolean_comparison_exp              `json:"is_active"`
+	Label                *String_comparison_exp               `json:"label"`
+	Long_description     *String_comparison_exp               `json:"long_description"`
+	Max_input_images     *Int_comparison_exp                  `json:"max_input_images"`
+	Pipeline_models      *Pipeline_models_bool_exp            `json:"pipeline_models"`
+	Poster_url           *String_comparison_exp               `json:"poster_url"`
+	Provider             *String_comparison_exp               `json:"provider"`
+	Provider_info        *Providers_bool_exp                  `json:"provider_info"`
+	Public_name          *String_comparison_exp               `json:"public_name"`
+	Quality_score        *Smallint_comparison_exp             `json:"quality_score"`
+	Slug                 *String_comparison_exp               `json:"slug"`
+	Sort_order           *Int_comparison_exp                  `json:"sort_order"`
+	Translations         *Model_translations_bool_exp         `json:"translations"`
 }
 
 // GetAnd returns Models_bool_exp.And, and is useful for accessing the field via an interface.
@@ -4389,6 +9378,11 @@ func (v *Models_bool_exp) GetAliases() *String_array_comparison_exp { return v.A
 
 // GetCapabilities returns Models_bool_exp.Capabilities, and is useful for accessing the field via an interface.
 func (v *Models_bool_exp) GetCapabilities() *Model_capabilities_bool_exp { return v.Capabilities }
+
+// GetContent_restrictions returns Models_bool_exp.Content_restrictions, and is useful for accessing the field via an interface.
+func (v *Models_bool_exp) GetContent_restrictions() *Model_content_restrictions_bool_exp {
+	return v.Content_restrictions
+}
 
 // GetDescription returns Models_bool_exp.Description, and is useful for accessing the field via an interface.
 func (v *Models_bool_exp) GetDescription() *String_comparison_exp { return v.Description }
@@ -4488,6 +9482,75 @@ func (v *Numeric_comparison_exp) GetNeq() *float64 { return v.Neq }
 
 // GetNin returns Numeric_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Numeric_comparison_exp) GetNin() []float64 { return v.Nin }
+
+// OfficialSharesResponse is returned by OfficialShares on success.
+type OfficialSharesResponse struct {
+	// An array relationship
+	Shares []OfficialSharesShares `json:"shares"`
+}
+
+// GetShares returns OfficialSharesResponse.Shares, and is useful for accessing the field via an interface.
+func (v *OfficialSharesResponse) GetShares() []OfficialSharesShares { return v.Shares }
+
+// OfficialSharesShares includes the requested fields of the GraphQL type shares.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "shares"
+type OfficialSharesShares struct {
+	Slug       string `json:"slug"`
+	Updated_at string `json:"updated_at"`
+	// An array relationship
+	Translations []OfficialSharesSharesTranslationsShare_translations `json:"translations"`
+}
+
+// GetSlug returns OfficialSharesShares.Slug, and is useful for accessing the field via an interface.
+func (v *OfficialSharesShares) GetSlug() string { return v.Slug }
+
+// GetUpdated_at returns OfficialSharesShares.Updated_at, and is useful for accessing the field via an interface.
+func (v *OfficialSharesShares) GetUpdated_at() string { return v.Updated_at }
+
+// GetTranslations returns OfficialSharesShares.Translations, and is useful for accessing the field via an interface.
+func (v *OfficialSharesShares) GetTranslations() []OfficialSharesSharesTranslationsShare_translations {
+	return v.Translations
+}
+
+// OfficialSharesSharesTranslationsShare_translations includes the requested fields of the GraphQL type share_translations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "share_translations"
+type OfficialSharesSharesTranslationsShare_translations struct {
+	Locale string `json:"locale"`
+}
+
+// GetLocale returns OfficialSharesSharesTranslationsShare_translations.Locale, and is useful for accessing the field via an interface.
+func (v *OfficialSharesSharesTranslationsShare_translations) GetLocale() string { return v.Locale }
+
+// column ordering options
+type Order_by string
+
+const (
+	// in ascending order, nulls last
+	Order_byAsc Order_by = "asc"
+	// in ascending order, nulls first
+	Order_byAscNullsFirst Order_by = "asc_nulls_first"
+	// in ascending order, nulls last
+	Order_byAscNullsLast Order_by = "asc_nulls_last"
+	// in descending order, nulls first
+	Order_byDesc Order_by = "desc"
+	// in descending order, nulls first
+	Order_byDescNullsFirst Order_by = "desc_nulls_first"
+	// in descending order, nulls last
+	Order_byDescNullsLast Order_by = "desc_nulls_last"
+)
+
+var AllOrder_by = []Order_by{
+	Order_byAsc,
+	Order_byAscNullsFirst,
+	Order_byAscNullsLast,
+	Order_byDesc,
+	Order_byDescNullsFirst,
+	Order_byDescNullsLast,
+}
 
 // PipelineModelsPipeline_models includes the requested fields of the GraphQL type pipeline_models.
 // The GraphQL type's documentation follows.
@@ -4644,6 +9707,8 @@ type PipelinePricingPipeline_pricingPipeline_pricing_row struct {
 	From_mc int    `json:"from_mc"`
 	To_mc   *int   `json:"to_mc"`
 	Metered bool   `json:"metered"`
+	// True for a pipeline charged for what a run uses, whose price is not known before it runs: from_mc is then what a run usually costs, and to_mc the most one can cost.
+	Estimate_is_partial bool `json:"estimate_is_partial"`
 }
 
 // GetSlug returns PipelinePricingPipeline_pricingPipeline_pricing_row.Slug, and is useful for accessing the field via an interface.
@@ -4658,6 +9723,11 @@ func (v *PipelinePricingPipeline_pricingPipeline_pricing_row) GetTo_mc() *int { 
 // GetMetered returns PipelinePricingPipeline_pricingPipeline_pricing_row.Metered, and is useful for accessing the field via an interface.
 func (v *PipelinePricingPipeline_pricingPipeline_pricing_row) GetMetered() bool { return v.Metered }
 
+// GetEstimate_is_partial returns PipelinePricingPipeline_pricingPipeline_pricing_row.Estimate_is_partial, and is useful for accessing the field via an interface.
+func (v *PipelinePricingPipeline_pricingPipeline_pricing_row) GetEstimate_is_partial() bool {
+	return v.Estimate_is_partial
+}
+
 // PipelinePricingResponse is returned by PipelinePricing on success.
 type PipelinePricingResponse struct {
 	// Credit pricing for pipelines
@@ -4667,156 +9737,6 @@ type PipelinePricingResponse struct {
 // GetPipeline_pricing returns PipelinePricingResponse.Pipeline_pricing, and is useful for accessing the field via an interface.
 func (v *PipelinePricingResponse) GetPipeline_pricing() []PipelinePricingPipeline_pricingPipeline_pricing_row {
 	return v.Pipeline_pricing
-}
-
-// Boolean expression to filter rows from the table "pipeline_examples". All fields are combined with a logical 'AND'.
-type Pipeline_examples_bool_exp struct {
-	And           []Pipeline_examples_bool_exp             `json:"_and"`
-	Not           *Pipeline_examples_bool_exp              `json:"_not"`
-	Or            []Pipeline_examples_bool_exp             `json:"_or"`
-	Caption       *String_comparison_exp                   `json:"caption"`
-	Content       *String_comparison_exp                   `json:"content"`
-	Created_at    *Timestamptz_comparison_exp              `json:"created_at"`
-	Id            *Uuid_comparison_exp                     `json:"id"`
-	Input_kind    *String_comparison_exp                   `json:"input_kind"`
-	Input_url     *String_comparison_exp                   `json:"input_url"`
-	Inputs        *Jsonb_comparison_exp                    `json:"inputs"`
-	Is_active     *Boolean_comparison_exp                  `json:"is_active"`
-	Model         *Models_bool_exp                         `json:"model"`
-	Model_slug    *String_comparison_exp                   `json:"model_slug"`
-	Output_kind   *String_comparison_exp                   `json:"output_kind"`
-	Output_url    *String_comparison_exp                   `json:"output_url"`
-	Pipeline      *Pipelines_bool_exp                      `json:"pipeline"`
-	Pipeline_id   *Uuid_comparison_exp                     `json:"pipeline_id"`
-	Sort_order    *Int_comparison_exp                      `json:"sort_order"`
-	Thumbnail_url *String_comparison_exp                   `json:"thumbnail_url"`
-	Title         *String_comparison_exp                   `json:"title"`
-	Translations  *Pipeline_examples_translations_bool_exp `json:"translations"`
-	Updated_at    *Timestamptz_comparison_exp              `json:"updated_at"`
-}
-
-// GetAnd returns Pipeline_examples_bool_exp.And, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetAnd() []Pipeline_examples_bool_exp { return v.And }
-
-// GetNot returns Pipeline_examples_bool_exp.Not, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetNot() *Pipeline_examples_bool_exp { return v.Not }
-
-// GetOr returns Pipeline_examples_bool_exp.Or, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetOr() []Pipeline_examples_bool_exp { return v.Or }
-
-// GetCaption returns Pipeline_examples_bool_exp.Caption, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetCaption() *String_comparison_exp { return v.Caption }
-
-// GetContent returns Pipeline_examples_bool_exp.Content, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetContent() *String_comparison_exp { return v.Content }
-
-// GetCreated_at returns Pipeline_examples_bool_exp.Created_at, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
-
-// GetId returns Pipeline_examples_bool_exp.Id, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
-
-// GetInput_kind returns Pipeline_examples_bool_exp.Input_kind, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetInput_kind() *String_comparison_exp { return v.Input_kind }
-
-// GetInput_url returns Pipeline_examples_bool_exp.Input_url, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetInput_url() *String_comparison_exp { return v.Input_url }
-
-// GetInputs returns Pipeline_examples_bool_exp.Inputs, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetInputs() *Jsonb_comparison_exp { return v.Inputs }
-
-// GetIs_active returns Pipeline_examples_bool_exp.Is_active, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetIs_active() *Boolean_comparison_exp { return v.Is_active }
-
-// GetModel returns Pipeline_examples_bool_exp.Model, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetModel() *Models_bool_exp { return v.Model }
-
-// GetModel_slug returns Pipeline_examples_bool_exp.Model_slug, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetModel_slug() *String_comparison_exp { return v.Model_slug }
-
-// GetOutput_kind returns Pipeline_examples_bool_exp.Output_kind, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetOutput_kind() *String_comparison_exp { return v.Output_kind }
-
-// GetOutput_url returns Pipeline_examples_bool_exp.Output_url, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetOutput_url() *String_comparison_exp { return v.Output_url }
-
-// GetPipeline returns Pipeline_examples_bool_exp.Pipeline, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetPipeline() *Pipelines_bool_exp { return v.Pipeline }
-
-// GetPipeline_id returns Pipeline_examples_bool_exp.Pipeline_id, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetPipeline_id() *Uuid_comparison_exp { return v.Pipeline_id }
-
-// GetSort_order returns Pipeline_examples_bool_exp.Sort_order, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetSort_order() *Int_comparison_exp { return v.Sort_order }
-
-// GetThumbnail_url returns Pipeline_examples_bool_exp.Thumbnail_url, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetThumbnail_url() *String_comparison_exp {
-	return v.Thumbnail_url
-}
-
-// GetTitle returns Pipeline_examples_bool_exp.Title, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
-
-// GetTranslations returns Pipeline_examples_bool_exp.Translations, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetTranslations() *Pipeline_examples_translations_bool_exp {
-	return v.Translations
-}
-
-// GetUpdated_at returns Pipeline_examples_bool_exp.Updated_at, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp { return v.Updated_at }
-
-// Boolean expression to filter rows from the table "pipeline_examples_translations". All fields are combined with a logical 'AND'.
-type Pipeline_examples_translations_bool_exp struct {
-	And        []Pipeline_examples_translations_bool_exp `json:"_and"`
-	Not        *Pipeline_examples_translations_bool_exp  `json:"_not"`
-	Or         []Pipeline_examples_translations_bool_exp `json:"_or"`
-	Caption    *String_comparison_exp                    `json:"caption"`
-	Example    *Pipeline_examples_bool_exp               `json:"example"`
-	Example_id *Uuid_comparison_exp                      `json:"example_id"`
-	Locale     *String_comparison_exp                    `json:"locale"`
-	Title      *String_comparison_exp                    `json:"title"`
-	Updated_at *Timestamptz_comparison_exp               `json:"updated_at"`
-}
-
-// GetAnd returns Pipeline_examples_translations_bool_exp.And, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetAnd() []Pipeline_examples_translations_bool_exp {
-	return v.And
-}
-
-// GetNot returns Pipeline_examples_translations_bool_exp.Not, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetNot() *Pipeline_examples_translations_bool_exp {
-	return v.Not
-}
-
-// GetOr returns Pipeline_examples_translations_bool_exp.Or, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetOr() []Pipeline_examples_translations_bool_exp {
-	return v.Or
-}
-
-// GetCaption returns Pipeline_examples_translations_bool_exp.Caption, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetCaption() *String_comparison_exp {
-	return v.Caption
-}
-
-// GetExample returns Pipeline_examples_translations_bool_exp.Example, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetExample() *Pipeline_examples_bool_exp {
-	return v.Example
-}
-
-// GetExample_id returns Pipeline_examples_translations_bool_exp.Example_id, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetExample_id() *Uuid_comparison_exp {
-	return v.Example_id
-}
-
-// GetLocale returns Pipeline_examples_translations_bool_exp.Locale, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetLocale() *String_comparison_exp { return v.Locale }
-
-// GetTitle returns Pipeline_examples_translations_bool_exp.Title, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
-
-// GetUpdated_at returns Pipeline_examples_translations_bool_exp.Updated_at, and is useful for accessing the field via an interface.
-func (v *Pipeline_examples_translations_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp {
-	return v.Updated_at
 }
 
 // Boolean expression to filter rows from the table "pipeline_models". All fields are combined with a logical 'AND'.
@@ -4865,30 +9785,100 @@ func (v *Pipeline_models_bool_exp) GetPipeline_slug() *String_comparison_exp { r
 // GetSort_order returns Pipeline_models_bool_exp.Sort_order, and is useful for accessing the field via an interface.
 func (v *Pipeline_models_bool_exp) GetSort_order() *Int_comparison_exp { return v.Sort_order }
 
+// Boolean expression to filter rows from the table "pipeline_parameter_aliases". All fields are combined with a logical 'AND'.
+type Pipeline_parameter_aliases_bool_exp struct {
+	And            []Pipeline_parameter_aliases_bool_exp `json:"_and"`
+	Not            *Pipeline_parameter_aliases_bool_exp  `json:"_not"`
+	Or             []Pipeline_parameter_aliases_bool_exp `json:"_or"`
+	Alias          *String_comparison_exp                `json:"alias"`
+	Name           *String_comparison_exp                `json:"name"`
+	Number_scale   *Numeric_comparison_exp               `json:"number_scale"`
+	Numeric_string *Boolean_comparison_exp               `json:"numeric_string"`
+	Pipeline       *Pipelines_bool_exp                   `json:"pipeline"`
+	Pipeline_slug  *String_comparison_exp                `json:"pipeline_slug"`
+	Side           *String_comparison_exp                `json:"side"`
+	Value_map      *Jsonb_comparison_exp                 `json:"value_map"`
+}
+
+// GetAnd returns Pipeline_parameter_aliases_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetAnd() []Pipeline_parameter_aliases_bool_exp {
+	return v.And
+}
+
+// GetNot returns Pipeline_parameter_aliases_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetNot() *Pipeline_parameter_aliases_bool_exp {
+	return v.Not
+}
+
+// GetOr returns Pipeline_parameter_aliases_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetOr() []Pipeline_parameter_aliases_bool_exp {
+	return v.Or
+}
+
+// GetAlias returns Pipeline_parameter_aliases_bool_exp.Alias, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetAlias() *String_comparison_exp { return v.Alias }
+
+// GetName returns Pipeline_parameter_aliases_bool_exp.Name, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetName() *String_comparison_exp { return v.Name }
+
+// GetNumber_scale returns Pipeline_parameter_aliases_bool_exp.Number_scale, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetNumber_scale() *Numeric_comparison_exp {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns Pipeline_parameter_aliases_bool_exp.Numeric_string, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetNumeric_string() *Boolean_comparison_exp {
+	return v.Numeric_string
+}
+
+// GetPipeline returns Pipeline_parameter_aliases_bool_exp.Pipeline, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetPipeline() *Pipelines_bool_exp { return v.Pipeline }
+
+// GetPipeline_slug returns Pipeline_parameter_aliases_bool_exp.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetPipeline_slug() *String_comparison_exp {
+	return v.Pipeline_slug
+}
+
+// GetSide returns Pipeline_parameter_aliases_bool_exp.Side, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetSide() *String_comparison_exp { return v.Side }
+
+// GetValue_map returns Pipeline_parameter_aliases_bool_exp.Value_map, and is useful for accessing the field via an interface.
+func (v *Pipeline_parameter_aliases_bool_exp) GetValue_map() *Jsonb_comparison_exp {
+	return v.Value_map
+}
+
 // Boolean expression to filter rows from the table "pipeline_runs". All fields are combined with a logical 'AND'.
 type Pipeline_runs_bool_exp struct {
-	And                     []Pipeline_runs_bool_exp    `json:"_and"`
-	Not                     *Pipeline_runs_bool_exp     `json:"_not"`
-	Or                      []Pipeline_runs_bool_exp    `json:"_or"`
-	Agent_actual_credits_mc *Int_comparison_exp         `json:"agent_actual_credits_mc"`
-	Assets                  *Assets_bool_exp            `json:"assets"`
-	Assets_aggregate        *Assets_aggregate_bool_exp  `json:"assets_aggregate"`
-	Completed_at            *Timestamptz_comparison_exp `json:"completed_at"`
-	Created_at              *Timestamptz_comparison_exp `json:"created_at"`
-	Credits_charged         *Int_comparison_exp         `json:"credits_charged"`
-	Error_message           *String_comparison_exp      `json:"error_message"`
-	Id                      *Uuid_comparison_exp        `json:"id"`
-	Input                   *Jsonb_comparison_exp       `json:"input"`
-	Output                  *Jsonb_comparison_exp       `json:"output"`
-	Parent_run_id           *Uuid_comparison_exp        `json:"parent_run_id"`
-	Pipeline                *Pipelines_bool_exp         `json:"pipeline"`
-	Pipeline_id             *Uuid_comparison_exp        `json:"pipeline_id"`
-	Share_token             *Uuid_comparison_exp        `json:"share_token"`
-	Share_watermark         *Boolean_comparison_exp     `json:"share_watermark"`
-	Started_at              *Timestamptz_comparison_exp `json:"started_at"`
-	Status                  *String_comparison_exp      `json:"status"`
-	Temporal_workflow_id    *String_comparison_exp      `json:"temporal_workflow_id"`
-	User                    *Users_bool_exp             `json:"user"`
+	And                       []Pipeline_runs_bool_exp    `json:"_and"`
+	Not                       *Pipeline_runs_bool_exp     `json:"_not"`
+	Or                        []Pipeline_runs_bool_exp    `json:"_or"`
+	Agent_actual_credits_mc   *Int_comparison_exp         `json:"agent_actual_credits_mc"`
+	Assets                    *Assets_bool_exp            `json:"assets"`
+	Completed_at              *Timestamptz_comparison_exp `json:"completed_at"`
+	Conversation              *Conversations_bool_exp     `json:"conversation"`
+	Conversation_id           *Uuid_comparison_exp        `json:"conversation_id"`
+	Created_at                *Timestamptz_comparison_exp `json:"created_at"`
+	Credits_charged           *Int_comparison_exp         `json:"credits_charged"`
+	Envelope_breakdown        *Jsonb_comparison_exp       `json:"envelope_breakdown"`
+	Envelope_checkpoint_stage *String_comparison_exp      `json:"envelope_checkpoint_stage"`
+	Error_message             *String_comparison_exp      `json:"error_message"`
+	Id                        *Uuid_comparison_exp        `json:"id"`
+	Input                     *Jsonb_comparison_exp       `json:"input"`
+	Internal                  *Boolean_comparison_exp     `json:"internal"`
+	Output                    *Jsonb_comparison_exp       `json:"output"`
+	Parent_run_id             *Uuid_comparison_exp        `json:"parent_run_id"`
+	Pipeline                  *Pipelines_bool_exp         `json:"pipeline"`
+	Pipeline_id               *Uuid_comparison_exp        `json:"pipeline_id"`
+	Pipeline_name             *String_comparison_exp      `json:"pipeline_name"`
+	Plan_message_id           *Uuid_comparison_exp        `json:"plan_message_id"`
+	Plan_step                 *String_comparison_exp      `json:"plan_step"`
+	Share_token               *Uuid_comparison_exp        `json:"share_token"`
+	Share_watermark           *Boolean_comparison_exp     `json:"share_watermark"`
+	Started_at                *Timestamptz_comparison_exp `json:"started_at"`
+	Status                    *String_comparison_exp      `json:"status"`
+	Temporal_workflow_id      *String_comparison_exp      `json:"temporal_workflow_id"`
+	Turn_id                   *Uuid_comparison_exp        `json:"turn_id"`
+	User                      *Users_bool_exp             `json:"user"`
 }
 
 // GetAnd returns Pipeline_runs_bool_exp.And, and is useful for accessing the field via an interface.
@@ -4908,19 +9898,30 @@ func (v *Pipeline_runs_bool_exp) GetAgent_actual_credits_mc() *Int_comparison_ex
 // GetAssets returns Pipeline_runs_bool_exp.Assets, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetAssets() *Assets_bool_exp { return v.Assets }
 
-// GetAssets_aggregate returns Pipeline_runs_bool_exp.Assets_aggregate, and is useful for accessing the field via an interface.
-func (v *Pipeline_runs_bool_exp) GetAssets_aggregate() *Assets_aggregate_bool_exp {
-	return v.Assets_aggregate
-}
-
 // GetCompleted_at returns Pipeline_runs_bool_exp.Completed_at, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetCompleted_at() *Timestamptz_comparison_exp { return v.Completed_at }
+
+// GetConversation returns Pipeline_runs_bool_exp.Conversation, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetConversation() *Conversations_bool_exp { return v.Conversation }
+
+// GetConversation_id returns Pipeline_runs_bool_exp.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetConversation_id() *Uuid_comparison_exp { return v.Conversation_id }
 
 // GetCreated_at returns Pipeline_runs_bool_exp.Created_at, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
 
 // GetCredits_charged returns Pipeline_runs_bool_exp.Credits_charged, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetCredits_charged() *Int_comparison_exp { return v.Credits_charged }
+
+// GetEnvelope_breakdown returns Pipeline_runs_bool_exp.Envelope_breakdown, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetEnvelope_breakdown() *Jsonb_comparison_exp {
+	return v.Envelope_breakdown
+}
+
+// GetEnvelope_checkpoint_stage returns Pipeline_runs_bool_exp.Envelope_checkpoint_stage, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetEnvelope_checkpoint_stage() *String_comparison_exp {
+	return v.Envelope_checkpoint_stage
+}
 
 // GetError_message returns Pipeline_runs_bool_exp.Error_message, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetError_message() *String_comparison_exp { return v.Error_message }
@@ -4930,6 +9931,9 @@ func (v *Pipeline_runs_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
 
 // GetInput returns Pipeline_runs_bool_exp.Input, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetInput() *Jsonb_comparison_exp { return v.Input }
+
+// GetInternal returns Pipeline_runs_bool_exp.Internal, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetInternal() *Boolean_comparison_exp { return v.Internal }
 
 // GetOutput returns Pipeline_runs_bool_exp.Output, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetOutput() *Jsonb_comparison_exp { return v.Output }
@@ -4942,6 +9946,15 @@ func (v *Pipeline_runs_bool_exp) GetPipeline() *Pipelines_bool_exp { return v.Pi
 
 // GetPipeline_id returns Pipeline_runs_bool_exp.Pipeline_id, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetPipeline_id() *Uuid_comparison_exp { return v.Pipeline_id }
+
+// GetPipeline_name returns Pipeline_runs_bool_exp.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetPipeline_name() *String_comparison_exp { return v.Pipeline_name }
+
+// GetPlan_message_id returns Pipeline_runs_bool_exp.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetPlan_message_id() *Uuid_comparison_exp { return v.Plan_message_id }
+
+// GetPlan_step returns Pipeline_runs_bool_exp.Plan_step, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetPlan_step() *String_comparison_exp { return v.Plan_step }
 
 // GetShare_token returns Pipeline_runs_bool_exp.Share_token, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetShare_token() *Uuid_comparison_exp { return v.Share_token }
@@ -4961,6 +9974,9 @@ func (v *Pipeline_runs_bool_exp) GetStatus() *String_comparison_exp { return v.S
 func (v *Pipeline_runs_bool_exp) GetTemporal_workflow_id() *String_comparison_exp {
 	return v.Temporal_workflow_id
 }
+
+// GetTurn_id returns Pipeline_runs_bool_exp.Turn_id, and is useful for accessing the field via an interface.
+func (v *Pipeline_runs_bool_exp) GetTurn_id() *Uuid_comparison_exp { return v.Turn_id }
 
 // GetUser returns Pipeline_runs_bool_exp.User, and is useful for accessing the field via an interface.
 func (v *Pipeline_runs_bool_exp) GetUser() *Users_bool_exp { return v.User }
@@ -5029,31 +10045,34 @@ func (v *Pipeline_translations_bool_exp) GetUpdated_at() *Timestamptz_comparison
 
 // Boolean expression to filter rows from the table "pipelines". All fields are combined with a logical 'AND'.
 type Pipelines_bool_exp struct {
-	And             []Pipelines_bool_exp            `json:"_and"`
-	Not             *Pipelines_bool_exp             `json:"_not"`
-	Or              []Pipelines_bool_exp            `json:"_or"`
-	Cancellable     *Boolean_comparison_exp         `json:"cancellable"`
-	Category        *String_comparison_exp          `json:"category"`
-	Description     *String_comparison_exp          `json:"description"`
-	Examples        *Pipeline_examples_bool_exp     `json:"examples"`
-	Hints           *Jsonb_comparison_exp           `json:"hints"`
-	Icon_url        *String_comparison_exp          `json:"icon_url"`
-	Id              *Uuid_comparison_exp            `json:"id"`
-	Input_schema    *Jsonb_comparison_exp           `json:"input_schema"`
-	Is_active       *Boolean_comparison_exp         `json:"is_active"`
-	Models          *String_array_comparison_exp    `json:"models"`
-	Name            *String_comparison_exp          `json:"name"`
-	Output_schema   *Jsonb_comparison_exp           `json:"output_schema"`
-	Pipeline_models *Pipeline_models_bool_exp       `json:"pipeline_models"`
-	Preview_url     *String_comparison_exp          `json:"preview_url"`
-	Providers       *String_array_comparison_exp    `json:"providers"`
-	Seo_content     *String_comparison_exp          `json:"seo_content"`
-	Seo_faq         *Jsonb_comparison_exp           `json:"seo_faq"`
-	Slug            *String_comparison_exp          `json:"slug"`
-	Sort_order      *Int_comparison_exp             `json:"sort_order"`
-	Tags            *String_array_comparison_exp    `json:"tags"`
-	Translations    *Pipeline_translations_bool_exp `json:"translations"`
-	Ui_schema       *Jsonb_comparison_exp           `json:"ui_schema"`
+	And               []Pipelines_bool_exp                 `json:"_and"`
+	Not               *Pipelines_bool_exp                  `json:"_not"`
+	Or                []Pipelines_bool_exp                 `json:"_or"`
+	Api_only          *Boolean_comparison_exp              `json:"api_only"`
+	Cancellable       *Boolean_comparison_exp              `json:"cancellable"`
+	Category          *String_comparison_exp               `json:"category"`
+	Description       *String_comparison_exp               `json:"description"`
+	Hints             *Jsonb_comparison_exp                `json:"hints"`
+	Icon_url          *String_comparison_exp               `json:"icon_url"`
+	Id                *Uuid_comparison_exp                 `json:"id"`
+	Input_schema      *Jsonb_comparison_exp                `json:"input_schema"`
+	Internal          *Boolean_comparison_exp              `json:"internal"`
+	Is_active         *Boolean_comparison_exp              `json:"is_active"`
+	Models            *String_array_comparison_exp         `json:"models"`
+	Name              *String_comparison_exp               `json:"name"`
+	Output_schema     *Jsonb_comparison_exp                `json:"output_schema"`
+	Parameter_aliases *Pipeline_parameter_aliases_bool_exp `json:"parameter_aliases"`
+	Pipeline_models   *Pipeline_models_bool_exp            `json:"pipeline_models"`
+	Preview_url       *String_comparison_exp               `json:"preview_url"`
+	Providers         *String_array_comparison_exp         `json:"providers"`
+	Seo_content       *String_comparison_exp               `json:"seo_content"`
+	Seo_faq           *Jsonb_comparison_exp                `json:"seo_faq"`
+	Shares            *Shares_bool_exp                     `json:"shares"`
+	Slug              *String_comparison_exp               `json:"slug"`
+	Sort_order        *Int_comparison_exp                  `json:"sort_order"`
+	Tags              *String_array_comparison_exp         `json:"tags"`
+	Translations      *Pipeline_translations_bool_exp      `json:"translations"`
+	Ui_schema         *Jsonb_comparison_exp                `json:"ui_schema"`
 }
 
 // GetAnd returns Pipelines_bool_exp.And, and is useful for accessing the field via an interface.
@@ -5065,6 +10084,9 @@ func (v *Pipelines_bool_exp) GetNot() *Pipelines_bool_exp { return v.Not }
 // GetOr returns Pipelines_bool_exp.Or, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetOr() []Pipelines_bool_exp { return v.Or }
 
+// GetApi_only returns Pipelines_bool_exp.Api_only, and is useful for accessing the field via an interface.
+func (v *Pipelines_bool_exp) GetApi_only() *Boolean_comparison_exp { return v.Api_only }
+
 // GetCancellable returns Pipelines_bool_exp.Cancellable, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetCancellable() *Boolean_comparison_exp { return v.Cancellable }
 
@@ -5073,9 +10095,6 @@ func (v *Pipelines_bool_exp) GetCategory() *String_comparison_exp { return v.Cat
 
 // GetDescription returns Pipelines_bool_exp.Description, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetDescription() *String_comparison_exp { return v.Description }
-
-// GetExamples returns Pipelines_bool_exp.Examples, and is useful for accessing the field via an interface.
-func (v *Pipelines_bool_exp) GetExamples() *Pipeline_examples_bool_exp { return v.Examples }
 
 // GetHints returns Pipelines_bool_exp.Hints, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetHints() *Jsonb_comparison_exp { return v.Hints }
@@ -5089,6 +10108,9 @@ func (v *Pipelines_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
 // GetInput_schema returns Pipelines_bool_exp.Input_schema, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetInput_schema() *Jsonb_comparison_exp { return v.Input_schema }
 
+// GetInternal returns Pipelines_bool_exp.Internal, and is useful for accessing the field via an interface.
+func (v *Pipelines_bool_exp) GetInternal() *Boolean_comparison_exp { return v.Internal }
+
 // GetIs_active returns Pipelines_bool_exp.Is_active, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetIs_active() *Boolean_comparison_exp { return v.Is_active }
 
@@ -5100,6 +10122,11 @@ func (v *Pipelines_bool_exp) GetName() *String_comparison_exp { return v.Name }
 
 // GetOutput_schema returns Pipelines_bool_exp.Output_schema, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetOutput_schema() *Jsonb_comparison_exp { return v.Output_schema }
+
+// GetParameter_aliases returns Pipelines_bool_exp.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *Pipelines_bool_exp) GetParameter_aliases() *Pipeline_parameter_aliases_bool_exp {
+	return v.Parameter_aliases
+}
 
 // GetPipeline_models returns Pipelines_bool_exp.Pipeline_models, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetPipeline_models() *Pipeline_models_bool_exp { return v.Pipeline_models }
@@ -5116,6 +10143,9 @@ func (v *Pipelines_bool_exp) GetSeo_content() *String_comparison_exp { return v.
 // GetSeo_faq returns Pipelines_bool_exp.Seo_faq, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetSeo_faq() *Jsonb_comparison_exp { return v.Seo_faq }
 
+// GetShares returns Pipelines_bool_exp.Shares, and is useful for accessing the field via an interface.
+func (v *Pipelines_bool_exp) GetShares() *Shares_bool_exp { return v.Shares }
+
 // GetSlug returns Pipelines_bool_exp.Slug, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetSlug() *String_comparison_exp { return v.Slug }
 
@@ -5131,13 +10161,57 @@ func (v *Pipelines_bool_exp) GetTranslations() *Pipeline_translations_bool_exp {
 // GetUi_schema returns Pipelines_bool_exp.Ui_schema, and is useful for accessing the field via an interface.
 func (v *Pipelines_bool_exp) GetUi_schema() *Jsonb_comparison_exp { return v.Ui_schema }
 
+// ProviderTermsProviders includes the requested fields of the GraphQL type providers.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "providers"
+type ProviderTermsProviders struct {
+	Slug               string  `json:"slug"`
+	Label              *string `json:"label"`
+	Terms_url          *string `json:"terms_url"`
+	Acceptable_use_url *string `json:"acceptable_use_url"`
+	Privacy_url        *string `json:"privacy_url"`
+	Terms_verified_at  *string `json:"terms_verified_at"`
+}
+
+// GetSlug returns ProviderTermsProviders.Slug, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetSlug() string { return v.Slug }
+
+// GetLabel returns ProviderTermsProviders.Label, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetLabel() *string { return v.Label }
+
+// GetTerms_url returns ProviderTermsProviders.Terms_url, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetTerms_url() *string { return v.Terms_url }
+
+// GetAcceptable_use_url returns ProviderTermsProviders.Acceptable_use_url, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetAcceptable_use_url() *string { return v.Acceptable_use_url }
+
+// GetPrivacy_url returns ProviderTermsProviders.Privacy_url, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetPrivacy_url() *string { return v.Privacy_url }
+
+// GetTerms_verified_at returns ProviderTermsProviders.Terms_verified_at, and is useful for accessing the field via an interface.
+func (v *ProviderTermsProviders) GetTerms_verified_at() *string { return v.Terms_verified_at }
+
+// ProviderTermsResponse is returned by ProviderTerms on success.
+type ProviderTermsResponse struct {
+	// fetch data from the table: "providers"
+	Providers []ProviderTermsProviders `json:"providers"`
+}
+
+// GetProviders returns ProviderTermsResponse.Providers, and is useful for accessing the field via an interface.
+func (v *ProviderTermsResponse) GetProviders() []ProviderTermsProviders { return v.Providers }
+
 // Boolean expression to filter rows from the table "providers". All fields are combined with a logical 'AND'.
 type Providers_bool_exp struct {
-	And   []Providers_bool_exp   `json:"_and"`
-	Not   *Providers_bool_exp    `json:"_not"`
-	Or    []Providers_bool_exp   `json:"_or"`
-	Label *String_comparison_exp `json:"label"`
-	Slug  *String_comparison_exp `json:"slug"`
+	And                []Providers_bool_exp   `json:"_and"`
+	Not                *Providers_bool_exp    `json:"_not"`
+	Or                 []Providers_bool_exp   `json:"_or"`
+	Acceptable_use_url *String_comparison_exp `json:"acceptable_use_url"`
+	Label              *String_comparison_exp `json:"label"`
+	Privacy_url        *String_comparison_exp `json:"privacy_url"`
+	Slug               *String_comparison_exp `json:"slug"`
+	Terms_url          *String_comparison_exp `json:"terms_url"`
+	Terms_verified_at  *Date_comparison_exp   `json:"terms_verified_at"`
 }
 
 // GetAnd returns Providers_bool_exp.And, and is useful for accessing the field via an interface.
@@ -5149,18 +10223,59 @@ func (v *Providers_bool_exp) GetNot() *Providers_bool_exp { return v.Not }
 // GetOr returns Providers_bool_exp.Or, and is useful for accessing the field via an interface.
 func (v *Providers_bool_exp) GetOr() []Providers_bool_exp { return v.Or }
 
+// GetAcceptable_use_url returns Providers_bool_exp.Acceptable_use_url, and is useful for accessing the field via an interface.
+func (v *Providers_bool_exp) GetAcceptable_use_url() *String_comparison_exp {
+	return v.Acceptable_use_url
+}
+
 // GetLabel returns Providers_bool_exp.Label, and is useful for accessing the field via an interface.
 func (v *Providers_bool_exp) GetLabel() *String_comparison_exp { return v.Label }
+
+// GetPrivacy_url returns Providers_bool_exp.Privacy_url, and is useful for accessing the field via an interface.
+func (v *Providers_bool_exp) GetPrivacy_url() *String_comparison_exp { return v.Privacy_url }
 
 // GetSlug returns Providers_bool_exp.Slug, and is useful for accessing the field via an interface.
 func (v *Providers_bool_exp) GetSlug() *String_comparison_exp { return v.Slug }
 
+// GetTerms_url returns Providers_bool_exp.Terms_url, and is useful for accessing the field via an interface.
+func (v *Providers_bool_exp) GetTerms_url() *String_comparison_exp { return v.Terms_url }
+
+// GetTerms_verified_at returns Providers_bool_exp.Terms_verified_at, and is useful for accessing the field via an interface.
+func (v *Providers_bool_exp) GetTerms_verified_at() *Date_comparison_exp { return v.Terms_verified_at }
+
+// RateMessageInsert_message_ratings_oneMessage_ratings includes the requested fields of the GraphQL type message_ratings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "message_ratings"
+type RateMessageInsert_message_ratings_oneMessage_ratings struct {
+	Message_id string `json:"message_id"`
+	Rating     string `json:"rating"`
+}
+
+// GetMessage_id returns RateMessageInsert_message_ratings_oneMessage_ratings.Message_id, and is useful for accessing the field via an interface.
+func (v *RateMessageInsert_message_ratings_oneMessage_ratings) GetMessage_id() string {
+	return v.Message_id
+}
+
+// GetRating returns RateMessageInsert_message_ratings_oneMessage_ratings.Rating, and is useful for accessing the field via an interface.
+func (v *RateMessageInsert_message_ratings_oneMessage_ratings) GetRating() string { return v.Rating }
+
+// RateMessageResponse is returned by RateMessage on success.
+type RateMessageResponse struct {
+	// insert a single row into the table: "message_ratings"
+	Insert_message_ratings_one *RateMessageInsert_message_ratings_oneMessage_ratings `json:"insert_message_ratings_one"`
+}
+
+// GetInsert_message_ratings_one returns RateMessageResponse.Insert_message_ratings_one, and is useful for accessing the field via an interface.
+func (v *RateMessageResponse) GetInsert_message_ratings_one() *RateMessageInsert_message_ratings_oneMessage_ratings {
+	return v.Insert_message_ratings_one
+}
+
 // RegisterRegisterAuth_result includes the requested fields of the GraphQL type auth_result.
 type RegisterRegisterAuth_result struct {
-	Success      bool    `json:"success"`
-	Message      string  `json:"message"`
-	Token        *string `json:"token"`
-	Affiliate_id *string `json:"affiliate_id"`
+	Success bool    `json:"success"`
+	Message string  `json:"message"`
+	Token   *string `json:"token"`
 }
 
 // GetSuccess returns RegisterRegisterAuth_result.Success, and is useful for accessing the field via an interface.
@@ -5172,9 +10287,6 @@ func (v *RegisterRegisterAuth_result) GetMessage() string { return v.Message }
 // GetToken returns RegisterRegisterAuth_result.Token, and is useful for accessing the field via an interface.
 func (v *RegisterRegisterAuth_result) GetToken() *string { return v.Token }
 
-// GetAffiliate_id returns RegisterRegisterAuth_result.Affiliate_id, and is useful for accessing the field via an interface.
-func (v *RegisterRegisterAuth_result) GetAffiliate_id() *string { return v.Affiliate_id }
-
 // RegisterResponse is returned by Register on success.
 type RegisterResponse struct {
 	// Create an account with email and password
@@ -5183,6 +10295,32 @@ type RegisterResponse struct {
 
 // GetRegister returns RegisterResponse.Register, and is useful for accessing the field via an interface.
 func (v *RegisterResponse) GetRegister() RegisterRegisterAuth_result { return v.Register }
+
+// RenameConversationResponse is returned by RenameConversation on success.
+type RenameConversationResponse struct {
+	// update single row of the table: "conversations"
+	Update_conversations_by_pk *RenameConversationUpdate_conversations_by_pkConversations `json:"update_conversations_by_pk"`
+}
+
+// GetUpdate_conversations_by_pk returns RenameConversationResponse.Update_conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *RenameConversationResponse) GetUpdate_conversations_by_pk() *RenameConversationUpdate_conversations_by_pkConversations {
+	return v.Update_conversations_by_pk
+}
+
+// RenameConversationUpdate_conversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type RenameConversationUpdate_conversations_by_pkConversations struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetId returns RenameConversationUpdate_conversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *RenameConversationUpdate_conversations_by_pkConversations) GetId() string { return v.Id }
+
+// GetTitle returns RenameConversationUpdate_conversations_by_pkConversations.Title, and is useful for accessing the field via an interface.
+func (v *RenameConversationUpdate_conversations_by_pkConversations) GetTitle() string { return v.Title }
 
 // RequestAccountDeletionRequest_account_deletionRequest_account_deletion_output includes the requested fields of the GraphQL type request_account_deletion_output.
 type RequestAccountDeletionRequest_account_deletionRequest_account_deletion_output struct {
@@ -5448,43 +10586,40 @@ func (v *RunPipelineRun_pipelineRun_pipeline_output) GetRun_id() string { return
 // GetWorkflow_id returns RunPipelineRun_pipelineRun_pipeline_output.Workflow_id, and is useful for accessing the field via an interface.
 func (v *RunPipelineRun_pipelineRun_pipeline_output) GetWorkflow_id() string { return v.Workflow_id }
 
-// ScheduleSubscriptionPlanChangeResponse is returned by ScheduleSubscriptionPlanChange on success.
-type ScheduleSubscriptionPlanChangeResponse struct {
-	// Schedule a subscription downgrade for the next billing boundary
-	Schedule_subscription_plan_change ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output `json:"schedule_subscription_plan_change"`
+// SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings includes the requested fields of the GraphQL type assistant_settings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_settings"
+type SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings struct {
+	Memory_enabled bool  `json:"memory_enabled"`
+	No_ask_mc      int64 `json:"no_ask_mc"`
+	Plan_cap_mc    int64 `json:"plan_cap_mc"`
 }
 
-// GetSchedule_subscription_plan_change returns ScheduleSubscriptionPlanChangeResponse.Schedule_subscription_plan_change, and is useful for accessing the field via an interface.
-func (v *ScheduleSubscriptionPlanChangeResponse) GetSchedule_subscription_plan_change() ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output {
-	return v.Schedule_subscription_plan_change
+// GetMemory_enabled returns SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings.Memory_enabled, and is useful for accessing the field via an interface.
+func (v *SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings) GetMemory_enabled() bool {
+	return v.Memory_enabled
 }
 
-// ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output includes the requested fields of the GraphQL type subscription_plan_change_output.
-type ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output struct {
-	Success      bool   `json:"success"`
-	Change_id    string `json:"change_id"`
-	Status       string `json:"status"`
-	Effective_at string `json:"effective_at"`
+// GetNo_ask_mc returns SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings.No_ask_mc, and is useful for accessing the field via an interface.
+func (v *SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings) GetNo_ask_mc() int64 {
+	return v.No_ask_mc
 }
 
-// GetSuccess returns ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output.Success, and is useful for accessing the field via an interface.
-func (v *ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output) GetSuccess() bool {
-	return v.Success
+// GetPlan_cap_mc returns SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings.Plan_cap_mc, and is useful for accessing the field via an interface.
+func (v *SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings) GetPlan_cap_mc() int64 {
+	return v.Plan_cap_mc
 }
 
-// GetChange_id returns ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output.Change_id, and is useful for accessing the field via an interface.
-func (v *ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output) GetChange_id() string {
-	return v.Change_id
+// SaveAssistantLimitsResponse is returned by SaveAssistantLimits on success.
+type SaveAssistantLimitsResponse struct {
+	// insert a single row into the table: "assistant_settings"
+	Insert_assistant_settings_one *SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings `json:"insert_assistant_settings_one"`
 }
 
-// GetStatus returns ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output.Status, and is useful for accessing the field via an interface.
-func (v *ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output) GetStatus() string {
-	return v.Status
-}
-
-// GetEffective_at returns ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output.Effective_at, and is useful for accessing the field via an interface.
-func (v *ScheduleSubscriptionPlanChangeSchedule_subscription_plan_changeSubscription_plan_change_output) GetEffective_at() string {
-	return v.Effective_at
+// GetInsert_assistant_settings_one returns SaveAssistantLimitsResponse.Insert_assistant_settings_one, and is useful for accessing the field via an interface.
+func (v *SaveAssistantLimitsResponse) GetInsert_assistant_settings_one() *SaveAssistantLimitsInsert_assistant_settings_oneAssistant_settings {
+	return v.Insert_assistant_settings_one
 }
 
 // SearchPipelinesPipelines includes the requested fields of the GraphQL type pipelines.
@@ -5615,6 +10750,42 @@ func (v *SearchPipelinesResponse) GetPipelines_aggregate() SearchPipelinesPipeli
 	return v.Pipelines_aggregate
 }
 
+// SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings includes the requested fields of the GraphQL type assistant_settings.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assistant_settings"
+type SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings struct {
+	Memory_enabled bool  `json:"memory_enabled"`
+	No_ask_mc      int64 `json:"no_ask_mc"`
+	Plan_cap_mc    int64 `json:"plan_cap_mc"`
+}
+
+// GetMemory_enabled returns SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings.Memory_enabled, and is useful for accessing the field via an interface.
+func (v *SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings) GetMemory_enabled() bool {
+	return v.Memory_enabled
+}
+
+// GetNo_ask_mc returns SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings.No_ask_mc, and is useful for accessing the field via an interface.
+func (v *SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings) GetNo_ask_mc() int64 {
+	return v.No_ask_mc
+}
+
+// GetPlan_cap_mc returns SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings.Plan_cap_mc, and is useful for accessing the field via an interface.
+func (v *SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings) GetPlan_cap_mc() int64 {
+	return v.Plan_cap_mc
+}
+
+// SetAssistantMemoryResponse is returned by SetAssistantMemory on success.
+type SetAssistantMemoryResponse struct {
+	// insert a single row into the table: "assistant_settings"
+	Insert_assistant_settings_one *SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings `json:"insert_assistant_settings_one"`
+}
+
+// GetInsert_assistant_settings_one returns SetAssistantMemoryResponse.Insert_assistant_settings_one, and is useful for accessing the field via an interface.
+func (v *SetAssistantMemoryResponse) GetInsert_assistant_settings_one() *SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings {
+	return v.Insert_assistant_settings_one
+}
+
 // SetRunShareResponse is returned by SetRunShare on success.
 type SetRunShareResponse struct {
 	// update single row of the table: "pipeline_runs"
@@ -5648,6 +10819,216 @@ func (v *SetRunShareUpdate_pipeline_runs_by_pkPipeline_runs) GetShare_token() *s
 func (v *SetRunShareUpdate_pipeline_runs_by_pkPipeline_runs) GetShare_watermark() bool {
 	return v.Share_watermark
 }
+
+// Boolean expression to filter rows from the table "share_media". All fields are combined with a logical 'AND'.
+type Share_media_bool_exp struct {
+	And          []Share_media_bool_exp  `json:"_and"`
+	Not          *Share_media_bool_exp   `json:"_not"`
+	Or           []Share_media_bool_exp  `json:"_or"`
+	Duration_sec *Numeric_comparison_exp `json:"duration_sec"`
+	Height       *Int_comparison_exp     `json:"height"`
+	Kind         *String_comparison_exp  `json:"kind"`
+	Position     *Int_comparison_exp     `json:"position"`
+	Poster_url   *String_comparison_exp  `json:"poster_url"`
+	Role         *String_comparison_exp  `json:"role"`
+	Share        *Shares_bool_exp        `json:"share"`
+	Share_id     *Uuid_comparison_exp    `json:"share_id"`
+	Url          *String_comparison_exp  `json:"url"`
+	Width        *Int_comparison_exp     `json:"width"`
+}
+
+// GetAnd returns Share_media_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetAnd() []Share_media_bool_exp { return v.And }
+
+// GetNot returns Share_media_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetNot() *Share_media_bool_exp { return v.Not }
+
+// GetOr returns Share_media_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetOr() []Share_media_bool_exp { return v.Or }
+
+// GetDuration_sec returns Share_media_bool_exp.Duration_sec, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetDuration_sec() *Numeric_comparison_exp { return v.Duration_sec }
+
+// GetHeight returns Share_media_bool_exp.Height, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetHeight() *Int_comparison_exp { return v.Height }
+
+// GetKind returns Share_media_bool_exp.Kind, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetKind() *String_comparison_exp { return v.Kind }
+
+// GetPosition returns Share_media_bool_exp.Position, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetPosition() *Int_comparison_exp { return v.Position }
+
+// GetPoster_url returns Share_media_bool_exp.Poster_url, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetPoster_url() *String_comparison_exp { return v.Poster_url }
+
+// GetRole returns Share_media_bool_exp.Role, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetRole() *String_comparison_exp { return v.Role }
+
+// GetShare returns Share_media_bool_exp.Share, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetShare() *Shares_bool_exp { return v.Share }
+
+// GetShare_id returns Share_media_bool_exp.Share_id, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetShare_id() *Uuid_comparison_exp { return v.Share_id }
+
+// GetUrl returns Share_media_bool_exp.Url, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetUrl() *String_comparison_exp { return v.Url }
+
+// GetWidth returns Share_media_bool_exp.Width, and is useful for accessing the field via an interface.
+func (v *Share_media_bool_exp) GetWidth() *Int_comparison_exp { return v.Width }
+
+// Boolean expression to filter rows from the table "share_translations". All fields are combined with a logical 'AND'.
+type Share_translations_bool_exp struct {
+	And        []Share_translations_bool_exp `json:"_and"`
+	Not        *Share_translations_bool_exp  `json:"_not"`
+	Or         []Share_translations_bool_exp `json:"_or"`
+	Caption    *String_comparison_exp        `json:"caption"`
+	Locale     *String_comparison_exp        `json:"locale"`
+	Share      *Shares_bool_exp              `json:"share"`
+	Share_id   *Uuid_comparison_exp          `json:"share_id"`
+	Title      *String_comparison_exp        `json:"title"`
+	Updated_at *Timestamptz_comparison_exp   `json:"updated_at"`
+}
+
+// GetAnd returns Share_translations_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetAnd() []Share_translations_bool_exp { return v.And }
+
+// GetNot returns Share_translations_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetNot() *Share_translations_bool_exp { return v.Not }
+
+// GetOr returns Share_translations_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetOr() []Share_translations_bool_exp { return v.Or }
+
+// GetCaption returns Share_translations_bool_exp.Caption, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetCaption() *String_comparison_exp { return v.Caption }
+
+// GetLocale returns Share_translations_bool_exp.Locale, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetLocale() *String_comparison_exp { return v.Locale }
+
+// GetShare returns Share_translations_bool_exp.Share, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetShare() *Shares_bool_exp { return v.Share }
+
+// GetShare_id returns Share_translations_bool_exp.Share_id, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetShare_id() *Uuid_comparison_exp { return v.Share_id }
+
+// GetTitle returns Share_translations_bool_exp.Title, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
+
+// GetUpdated_at returns Share_translations_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Share_translations_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp {
+	return v.Updated_at
+}
+
+// Boolean expression to filter rows from the table "shares". All fields are combined with a logical 'AND'.
+type Shares_bool_exp struct {
+	And           []Shares_bool_exp            `json:"_and"`
+	Not           *Shares_bool_exp             `json:"_not"`
+	Or            []Shares_bool_exp            `json:"_or"`
+	Caption       *String_comparison_exp       `json:"caption"`
+	Ceiling_mc    *Int_comparison_exp          `json:"ceiling_mc"`
+	Content       *String_comparison_exp       `json:"content"`
+	Content_kind  *String_comparison_exp       `json:"content_kind"`
+	Created_at    *Timestamptz_comparison_exp  `json:"created_at"`
+	Credits_mc    *Int_comparison_exp          `json:"credits_mc"`
+	Featured_rank *Int_comparison_exp          `json:"featured_rank"`
+	Id            *Uuid_comparison_exp         `json:"id"`
+	Inputs        *Jsonb_comparison_exp        `json:"inputs"`
+	Is_official   *Boolean_comparison_exp      `json:"is_official"`
+	Locale        *String_comparison_exp       `json:"locale"`
+	Media         *Share_media_bool_exp        `json:"media"`
+	Model         *Models_bool_exp             `json:"model"`
+	Model_slug    *String_comparison_exp       `json:"model_slug"`
+	Pipeline      *Pipelines_bool_exp          `json:"pipeline"`
+	Pipeline_id   *Uuid_comparison_exp         `json:"pipeline_id"`
+	Published_at  *Timestamptz_comparison_exp  `json:"published_at"`
+	Slug          *String_comparison_exp       `json:"slug"`
+	Status        *String_comparison_exp       `json:"status"`
+	Title         *String_comparison_exp       `json:"title"`
+	Translations  *Share_translations_bool_exp `json:"translations"`
+	Updated_at    *Timestamptz_comparison_exp  `json:"updated_at"`
+	Visibility    *String_comparison_exp       `json:"visibility"`
+	Watermark     *Boolean_comparison_exp      `json:"watermark"`
+}
+
+// GetAnd returns Shares_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetAnd() []Shares_bool_exp { return v.And }
+
+// GetNot returns Shares_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetNot() *Shares_bool_exp { return v.Not }
+
+// GetOr returns Shares_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetOr() []Shares_bool_exp { return v.Or }
+
+// GetCaption returns Shares_bool_exp.Caption, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetCaption() *String_comparison_exp { return v.Caption }
+
+// GetCeiling_mc returns Shares_bool_exp.Ceiling_mc, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetCeiling_mc() *Int_comparison_exp { return v.Ceiling_mc }
+
+// GetContent returns Shares_bool_exp.Content, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetContent() *String_comparison_exp { return v.Content }
+
+// GetContent_kind returns Shares_bool_exp.Content_kind, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetContent_kind() *String_comparison_exp { return v.Content_kind }
+
+// GetCreated_at returns Shares_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetCredits_mc returns Shares_bool_exp.Credits_mc, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetCredits_mc() *Int_comparison_exp { return v.Credits_mc }
+
+// GetFeatured_rank returns Shares_bool_exp.Featured_rank, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetFeatured_rank() *Int_comparison_exp { return v.Featured_rank }
+
+// GetId returns Shares_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetInputs returns Shares_bool_exp.Inputs, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetInputs() *Jsonb_comparison_exp { return v.Inputs }
+
+// GetIs_official returns Shares_bool_exp.Is_official, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetIs_official() *Boolean_comparison_exp { return v.Is_official }
+
+// GetLocale returns Shares_bool_exp.Locale, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetLocale() *String_comparison_exp { return v.Locale }
+
+// GetMedia returns Shares_bool_exp.Media, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetMedia() *Share_media_bool_exp { return v.Media }
+
+// GetModel returns Shares_bool_exp.Model, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetModel() *Models_bool_exp { return v.Model }
+
+// GetModel_slug returns Shares_bool_exp.Model_slug, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetModel_slug() *String_comparison_exp { return v.Model_slug }
+
+// GetPipeline returns Shares_bool_exp.Pipeline, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetPipeline() *Pipelines_bool_exp { return v.Pipeline }
+
+// GetPipeline_id returns Shares_bool_exp.Pipeline_id, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetPipeline_id() *Uuid_comparison_exp { return v.Pipeline_id }
+
+// GetPublished_at returns Shares_bool_exp.Published_at, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetPublished_at() *Timestamptz_comparison_exp { return v.Published_at }
+
+// GetSlug returns Shares_bool_exp.Slug, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetSlug() *String_comparison_exp { return v.Slug }
+
+// GetStatus returns Shares_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetTitle returns Shares_bool_exp.Title, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
+
+// GetTranslations returns Shares_bool_exp.Translations, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetTranslations() *Share_translations_bool_exp { return v.Translations }
+
+// GetUpdated_at returns Shares_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp { return v.Updated_at }
+
+// GetVisibility returns Shares_bool_exp.Visibility, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetVisibility() *String_comparison_exp { return v.Visibility }
+
+// GetWatermark returns Shares_bool_exp.Watermark, and is useful for accessing the field via an interface.
+func (v *Shares_bool_exp) GetWatermark() *Boolean_comparison_exp { return v.Watermark }
 
 // Boolean expression to compare columns of type "smallint". All fields are combined with logical 'AND'.
 type Smallint_comparison_exp struct {
@@ -5829,6 +11210,206 @@ func (v *String_comparison_exp) GetRegex() *string { return v.Regex }
 // GetSimilar returns String_comparison_exp.Similar, and is useful for accessing the field via an interface.
 func (v *String_comparison_exp) GetSimilar() *string { return v.Similar }
 
+// Boolean expression to filter rows from the table "style_kits". All fields are combined with a logical 'AND'.
+type Style_kits_bool_exp struct {
+	And                 []Style_kits_bool_exp       `json:"_and"`
+	Not                 *Style_kits_bool_exp        `json:"_not"`
+	Or                  []Style_kits_bool_exp       `json:"_or"`
+	Before_poster_url   *String_comparison_exp      `json:"before_poster_url"`
+	Before_video_url    *String_comparison_exp      `json:"before_video_url"`
+	Category            *String_comparison_exp      `json:"category"`
+	Created_at          *Timestamptz_comparison_exp `json:"created_at"`
+	Example_slug        *String_comparison_exp      `json:"example_slug"`
+	Featured            *Boolean_comparison_exp     `json:"featured"`
+	I18n                *Jsonb_comparison_exp       `json:"i18n"`
+	Id                  *Uuid_comparison_exp        `json:"id"`
+	Input_mode          *String_comparison_exp      `json:"input_mode"`
+	Is_builtin          *Boolean_comparison_exp     `json:"is_builtin"`
+	Name                *String_comparison_exp      `json:"name"`
+	Preview_poster_url  *String_comparison_exp      `json:"preview_poster_url"`
+	Preview_video_url   *String_comparison_exp      `json:"preview_video_url"`
+	Prompt_hint         *String_comparison_exp      `json:"prompt_hint"`
+	Reference_asset_ids *Jsonb_comparison_exp       `json:"reference_asset_ids"`
+	Slug                *String_comparison_exp      `json:"slug"`
+	Sort_order          *Int_comparison_exp         `json:"sort_order"`
+	Source_project_id   *Uuid_comparison_exp        `json:"source_project_id"`
+	Style_markdown      *String_comparison_exp      `json:"style_markdown"`
+	Summary             *String_comparison_exp      `json:"summary"`
+	Tags                *Jsonb_comparison_exp       `json:"tags"`
+	Updated_at          *Timestamptz_comparison_exp `json:"updated_at"`
+}
+
+// GetAnd returns Style_kits_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetAnd() []Style_kits_bool_exp { return v.And }
+
+// GetNot returns Style_kits_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetNot() *Style_kits_bool_exp { return v.Not }
+
+// GetOr returns Style_kits_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetOr() []Style_kits_bool_exp { return v.Or }
+
+// GetBefore_poster_url returns Style_kits_bool_exp.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetBefore_poster_url() *String_comparison_exp {
+	return v.Before_poster_url
+}
+
+// GetBefore_video_url returns Style_kits_bool_exp.Before_video_url, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetBefore_video_url() *String_comparison_exp { return v.Before_video_url }
+
+// GetCategory returns Style_kits_bool_exp.Category, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetCategory() *String_comparison_exp { return v.Category }
+
+// GetCreated_at returns Style_kits_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetExample_slug returns Style_kits_bool_exp.Example_slug, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetExample_slug() *String_comparison_exp { return v.Example_slug }
+
+// GetFeatured returns Style_kits_bool_exp.Featured, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetFeatured() *Boolean_comparison_exp { return v.Featured }
+
+// GetI18n returns Style_kits_bool_exp.I18n, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetI18n() *Jsonb_comparison_exp { return v.I18n }
+
+// GetId returns Style_kits_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetInput_mode returns Style_kits_bool_exp.Input_mode, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetInput_mode() *String_comparison_exp { return v.Input_mode }
+
+// GetIs_builtin returns Style_kits_bool_exp.Is_builtin, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetIs_builtin() *Boolean_comparison_exp { return v.Is_builtin }
+
+// GetName returns Style_kits_bool_exp.Name, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetName() *String_comparison_exp { return v.Name }
+
+// GetPreview_poster_url returns Style_kits_bool_exp.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetPreview_poster_url() *String_comparison_exp {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns Style_kits_bool_exp.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetPreview_video_url() *String_comparison_exp {
+	return v.Preview_video_url
+}
+
+// GetPrompt_hint returns Style_kits_bool_exp.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetPrompt_hint() *String_comparison_exp { return v.Prompt_hint }
+
+// GetReference_asset_ids returns Style_kits_bool_exp.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetReference_asset_ids() *Jsonb_comparison_exp {
+	return v.Reference_asset_ids
+}
+
+// GetSlug returns Style_kits_bool_exp.Slug, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetSlug() *String_comparison_exp { return v.Slug }
+
+// GetSort_order returns Style_kits_bool_exp.Sort_order, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetSort_order() *Int_comparison_exp { return v.Sort_order }
+
+// GetSource_project_id returns Style_kits_bool_exp.Source_project_id, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetSource_project_id() *Uuid_comparison_exp { return v.Source_project_id }
+
+// GetStyle_markdown returns Style_kits_bool_exp.Style_markdown, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetStyle_markdown() *String_comparison_exp { return v.Style_markdown }
+
+// GetSummary returns Style_kits_bool_exp.Summary, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetSummary() *String_comparison_exp { return v.Summary }
+
+// GetTags returns Style_kits_bool_exp.Tags, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetTags() *Jsonb_comparison_exp { return v.Tags }
+
+// GetUpdated_at returns Style_kits_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Style_kits_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp { return v.Updated_at }
+
+// input type for inserting data into table "style_kits"
+type Style_kits_insert_input struct {
+	Category            *string          `json:"category"`
+	Input_mode          *string          `json:"input_mode"`
+	Name                *string          `json:"name"`
+	Prompt_hint         *string          `json:"prompt_hint"`
+	Reference_asset_ids *json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string          `json:"source_project_id"`
+	Style_markdown      *string          `json:"style_markdown"`
+	Summary             *string          `json:"summary"`
+	Tags                *json.RawMessage `json:"tags"`
+}
+
+// GetCategory returns Style_kits_insert_input.Category, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetCategory() *string { return v.Category }
+
+// GetInput_mode returns Style_kits_insert_input.Input_mode, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetInput_mode() *string { return v.Input_mode }
+
+// GetName returns Style_kits_insert_input.Name, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetName() *string { return v.Name }
+
+// GetPrompt_hint returns Style_kits_insert_input.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetPrompt_hint() *string { return v.Prompt_hint }
+
+// GetReference_asset_ids returns Style_kits_insert_input.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetReference_asset_ids() *json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns Style_kits_insert_input.Source_project_id, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetSource_project_id() *string { return v.Source_project_id }
+
+// GetStyle_markdown returns Style_kits_insert_input.Style_markdown, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetStyle_markdown() *string { return v.Style_markdown }
+
+// GetSummary returns Style_kits_insert_input.Summary, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetSummary() *string { return v.Summary }
+
+// GetTags returns Style_kits_insert_input.Tags, and is useful for accessing the field via an interface.
+func (v *Style_kits_insert_input) GetTags() *json.RawMessage { return v.Tags }
+
+// input type for updating data in table "style_kits"
+type Style_kits_set_input struct {
+	Category            *string          `json:"category"`
+	Input_mode          *string          `json:"input_mode"`
+	Name                *string          `json:"name"`
+	Prompt_hint         *string          `json:"prompt_hint"`
+	Reference_asset_ids *json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string          `json:"source_project_id"`
+	Style_markdown      *string          `json:"style_markdown"`
+	Summary             *string          `json:"summary"`
+	Tags                *json.RawMessage `json:"tags"`
+	Updated_at          *string          `json:"updated_at"`
+}
+
+// GetCategory returns Style_kits_set_input.Category, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetCategory() *string { return v.Category }
+
+// GetInput_mode returns Style_kits_set_input.Input_mode, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetInput_mode() *string { return v.Input_mode }
+
+// GetName returns Style_kits_set_input.Name, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetName() *string { return v.Name }
+
+// GetPrompt_hint returns Style_kits_set_input.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetPrompt_hint() *string { return v.Prompt_hint }
+
+// GetReference_asset_ids returns Style_kits_set_input.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetReference_asset_ids() *json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns Style_kits_set_input.Source_project_id, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetSource_project_id() *string { return v.Source_project_id }
+
+// GetStyle_markdown returns Style_kits_set_input.Style_markdown, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetStyle_markdown() *string { return v.Style_markdown }
+
+// GetSummary returns Style_kits_set_input.Summary, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetSummary() *string { return v.Summary }
+
+// GetTags returns Style_kits_set_input.Tags, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetTags() *json.RawMessage { return v.Tags }
+
+// GetUpdated_at returns Style_kits_set_input.Updated_at, and is useful for accessing the field via an interface.
+func (v *Style_kits_set_input) GetUpdated_at() *string { return v.Updated_at }
+
 // SubmitVerificationCodeResponse is returned by SubmitVerificationCode on success.
 type SubmitVerificationCodeResponse struct {
 	// Submit an email verification code
@@ -5896,6 +11477,636 @@ func (v *Timestamptz_comparison_exp) GetNeq() *string { return v.Neq }
 // GetNin returns Timestamptz_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Timestamptz_comparison_exp) GetNin() []string { return v.Nin }
 
+type Turns_aggregate_bool_exp struct {
+	Count *Turns_aggregate_bool_exp_count `json:"count"`
+}
+
+// GetCount returns Turns_aggregate_bool_exp.Count, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_bool_exp) GetCount() *Turns_aggregate_bool_exp_count { return v.Count }
+
+type Turns_aggregate_bool_exp_count struct {
+	Arguments []Turns_select_column `json:"arguments"`
+	Distinct  *bool                 `json:"distinct"`
+	Filter    *Turns_bool_exp       `json:"filter"`
+	Predicate Int_comparison_exp    `json:"predicate"`
+}
+
+// GetArguments returns Turns_aggregate_bool_exp_count.Arguments, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_bool_exp_count) GetArguments() []Turns_select_column { return v.Arguments }
+
+// GetDistinct returns Turns_aggregate_bool_exp_count.Distinct, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_bool_exp_count) GetDistinct() *bool { return v.Distinct }
+
+// GetFilter returns Turns_aggregate_bool_exp_count.Filter, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_bool_exp_count) GetFilter() *Turns_bool_exp { return v.Filter }
+
+// GetPredicate returns Turns_aggregate_bool_exp_count.Predicate, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_bool_exp_count) GetPredicate() Int_comparison_exp { return v.Predicate }
+
+// order by aggregate values of table "turns"
+type Turns_aggregate_order_by struct {
+	Avg         *Turns_avg_order_by         `json:"avg"`
+	Count       *Order_by                   `json:"count"`
+	Max         *Turns_max_order_by         `json:"max"`
+	Min         *Turns_min_order_by         `json:"min"`
+	Stddev      *Turns_stddev_order_by      `json:"stddev"`
+	Stddev_pop  *Turns_stddev_pop_order_by  `json:"stddev_pop"`
+	Stddev_samp *Turns_stddev_samp_order_by `json:"stddev_samp"`
+	Sum         *Turns_sum_order_by         `json:"sum"`
+	Var_pop     *Turns_var_pop_order_by     `json:"var_pop"`
+	Var_samp    *Turns_var_samp_order_by    `json:"var_samp"`
+	Variance    *Turns_variance_order_by    `json:"variance"`
+}
+
+// GetAvg returns Turns_aggregate_order_by.Avg, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetAvg() *Turns_avg_order_by { return v.Avg }
+
+// GetCount returns Turns_aggregate_order_by.Count, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetCount() *Order_by { return v.Count }
+
+// GetMax returns Turns_aggregate_order_by.Max, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetMax() *Turns_max_order_by { return v.Max }
+
+// GetMin returns Turns_aggregate_order_by.Min, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetMin() *Turns_min_order_by { return v.Min }
+
+// GetStddev returns Turns_aggregate_order_by.Stddev, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetStddev() *Turns_stddev_order_by { return v.Stddev }
+
+// GetStddev_pop returns Turns_aggregate_order_by.Stddev_pop, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetStddev_pop() *Turns_stddev_pop_order_by { return v.Stddev_pop }
+
+// GetStddev_samp returns Turns_aggregate_order_by.Stddev_samp, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetStddev_samp() *Turns_stddev_samp_order_by { return v.Stddev_samp }
+
+// GetSum returns Turns_aggregate_order_by.Sum, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetSum() *Turns_sum_order_by { return v.Sum }
+
+// GetVar_pop returns Turns_aggregate_order_by.Var_pop, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetVar_pop() *Turns_var_pop_order_by { return v.Var_pop }
+
+// GetVar_samp returns Turns_aggregate_order_by.Var_samp, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetVar_samp() *Turns_var_samp_order_by { return v.Var_samp }
+
+// GetVariance returns Turns_aggregate_order_by.Variance, and is useful for accessing the field via an interface.
+func (v *Turns_aggregate_order_by) GetVariance() *Turns_variance_order_by { return v.Variance }
+
+// order by avg() on columns of table "turns"
+type Turns_avg_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_avg_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_avg_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_avg_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_avg_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_avg_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_avg_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_avg_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// Boolean expression to filter rows from the table "turns". All fields are combined with a logical 'AND'.
+type Turns_bool_exp struct {
+	And                []Turns_bool_exp            `json:"_and"`
+	Not                *Turns_bool_exp             `json:"_not"`
+	Or                 []Turns_bool_exp            `json:"_or"`
+	Cache_read_tokens  *Int_comparison_exp         `json:"cache_read_tokens"`
+	Cache_write_tokens *Int_comparison_exp         `json:"cache_write_tokens"`
+	Charged_mc         *Bigint_comparison_exp      `json:"charged_mc"`
+	Conversation       *Conversations_bool_exp     `json:"conversation"`
+	Conversation_id    *Uuid_comparison_exp        `json:"conversation_id"`
+	Created_at         *Timestamptz_comparison_exp `json:"created_at"`
+	Error              *String_comparison_exp      `json:"error"`
+	Finished_at        *Timestamptz_comparison_exp `json:"finished_at"`
+	Id                 *Uuid_comparison_exp        `json:"id"`
+	Input_tokens       *Int_comparison_exp         `json:"input_tokens"`
+	Model_slug         *String_comparison_exp      `json:"model_slug"`
+	Output_tokens      *Int_comparison_exp         `json:"output_tokens"`
+	Reserved_mc        *Bigint_comparison_exp      `json:"reserved_mc"`
+	Schedule_id        *Uuid_comparison_exp        `json:"schedule_id"`
+	Scheduled_for      *Timestamptz_comparison_exp `json:"scheduled_for"`
+	Started_at         *Timestamptz_comparison_exp `json:"started_at"`
+	Status             *String_comparison_exp      `json:"status"`
+	Stop_reason        *String_comparison_exp      `json:"stop_reason"`
+	Trigger            *String_comparison_exp      `json:"trigger"`
+}
+
+// GetAnd returns Turns_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetAnd() []Turns_bool_exp { return v.And }
+
+// GetNot returns Turns_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetNot() *Turns_bool_exp { return v.Not }
+
+// GetOr returns Turns_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetOr() []Turns_bool_exp { return v.Or }
+
+// GetCache_read_tokens returns Turns_bool_exp.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetCache_read_tokens() *Int_comparison_exp { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_bool_exp.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetCache_write_tokens() *Int_comparison_exp { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_bool_exp.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetCharged_mc() *Bigint_comparison_exp { return v.Charged_mc }
+
+// GetConversation returns Turns_bool_exp.Conversation, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetConversation() *Conversations_bool_exp { return v.Conversation }
+
+// GetConversation_id returns Turns_bool_exp.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetConversation_id() *Uuid_comparison_exp { return v.Conversation_id }
+
+// GetCreated_at returns Turns_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetError returns Turns_bool_exp.Error, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetError() *String_comparison_exp { return v.Error }
+
+// GetFinished_at returns Turns_bool_exp.Finished_at, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetFinished_at() *Timestamptz_comparison_exp { return v.Finished_at }
+
+// GetId returns Turns_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetInput_tokens returns Turns_bool_exp.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetInput_tokens() *Int_comparison_exp { return v.Input_tokens }
+
+// GetModel_slug returns Turns_bool_exp.Model_slug, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetModel_slug() *String_comparison_exp { return v.Model_slug }
+
+// GetOutput_tokens returns Turns_bool_exp.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetOutput_tokens() *Int_comparison_exp { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_bool_exp.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetReserved_mc() *Bigint_comparison_exp { return v.Reserved_mc }
+
+// GetSchedule_id returns Turns_bool_exp.Schedule_id, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetSchedule_id() *Uuid_comparison_exp { return v.Schedule_id }
+
+// GetScheduled_for returns Turns_bool_exp.Scheduled_for, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetScheduled_for() *Timestamptz_comparison_exp { return v.Scheduled_for }
+
+// GetStarted_at returns Turns_bool_exp.Started_at, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetStarted_at() *Timestamptz_comparison_exp { return v.Started_at }
+
+// GetStatus returns Turns_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetStop_reason returns Turns_bool_exp.Stop_reason, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetStop_reason() *String_comparison_exp { return v.Stop_reason }
+
+// GetTrigger returns Turns_bool_exp.Trigger, and is useful for accessing the field via an interface.
+func (v *Turns_bool_exp) GetTrigger() *String_comparison_exp { return v.Trigger }
+
+// order by max() on columns of table "turns"
+type Turns_max_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Conversation_id    *Order_by `json:"conversation_id"`
+	Created_at         *Order_by `json:"created_at"`
+	Error              *Order_by `json:"error"`
+	Finished_at        *Order_by `json:"finished_at"`
+	Id                 *Order_by `json:"id"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Model_slug         *Order_by `json:"model_slug"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+	Schedule_id        *Order_by `json:"schedule_id"`
+	Scheduled_for      *Order_by `json:"scheduled_for"`
+	Started_at         *Order_by `json:"started_at"`
+	Status             *Order_by `json:"status"`
+	Stop_reason        *Order_by `json:"stop_reason"`
+	Trigger            *Order_by `json:"trigger"`
+}
+
+// GetCache_read_tokens returns Turns_max_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_max_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_max_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetConversation_id returns Turns_max_order_by.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetConversation_id() *Order_by { return v.Conversation_id }
+
+// GetCreated_at returns Turns_max_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetError returns Turns_max_order_by.Error, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetError() *Order_by { return v.Error }
+
+// GetFinished_at returns Turns_max_order_by.Finished_at, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetFinished_at() *Order_by { return v.Finished_at }
+
+// GetId returns Turns_max_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetId() *Order_by { return v.Id }
+
+// GetInput_tokens returns Turns_max_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetModel_slug returns Turns_max_order_by.Model_slug, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetModel_slug() *Order_by { return v.Model_slug }
+
+// GetOutput_tokens returns Turns_max_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_max_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// GetSchedule_id returns Turns_max_order_by.Schedule_id, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetSchedule_id() *Order_by { return v.Schedule_id }
+
+// GetScheduled_for returns Turns_max_order_by.Scheduled_for, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetScheduled_for() *Order_by { return v.Scheduled_for }
+
+// GetStarted_at returns Turns_max_order_by.Started_at, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetStarted_at() *Order_by { return v.Started_at }
+
+// GetStatus returns Turns_max_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetStop_reason returns Turns_max_order_by.Stop_reason, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetStop_reason() *Order_by { return v.Stop_reason }
+
+// GetTrigger returns Turns_max_order_by.Trigger, and is useful for accessing the field via an interface.
+func (v *Turns_max_order_by) GetTrigger() *Order_by { return v.Trigger }
+
+// order by min() on columns of table "turns"
+type Turns_min_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Conversation_id    *Order_by `json:"conversation_id"`
+	Created_at         *Order_by `json:"created_at"`
+	Error              *Order_by `json:"error"`
+	Finished_at        *Order_by `json:"finished_at"`
+	Id                 *Order_by `json:"id"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Model_slug         *Order_by `json:"model_slug"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+	Schedule_id        *Order_by `json:"schedule_id"`
+	Scheduled_for      *Order_by `json:"scheduled_for"`
+	Started_at         *Order_by `json:"started_at"`
+	Status             *Order_by `json:"status"`
+	Stop_reason        *Order_by `json:"stop_reason"`
+	Trigger            *Order_by `json:"trigger"`
+}
+
+// GetCache_read_tokens returns Turns_min_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_min_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_min_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetConversation_id returns Turns_min_order_by.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetConversation_id() *Order_by { return v.Conversation_id }
+
+// GetCreated_at returns Turns_min_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetError returns Turns_min_order_by.Error, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetError() *Order_by { return v.Error }
+
+// GetFinished_at returns Turns_min_order_by.Finished_at, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetFinished_at() *Order_by { return v.Finished_at }
+
+// GetId returns Turns_min_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetId() *Order_by { return v.Id }
+
+// GetInput_tokens returns Turns_min_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetModel_slug returns Turns_min_order_by.Model_slug, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetModel_slug() *Order_by { return v.Model_slug }
+
+// GetOutput_tokens returns Turns_min_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_min_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// GetSchedule_id returns Turns_min_order_by.Schedule_id, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetSchedule_id() *Order_by { return v.Schedule_id }
+
+// GetScheduled_for returns Turns_min_order_by.Scheduled_for, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetScheduled_for() *Order_by { return v.Scheduled_for }
+
+// GetStarted_at returns Turns_min_order_by.Started_at, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetStarted_at() *Order_by { return v.Started_at }
+
+// GetStatus returns Turns_min_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetStop_reason returns Turns_min_order_by.Stop_reason, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetStop_reason() *Order_by { return v.Stop_reason }
+
+// GetTrigger returns Turns_min_order_by.Trigger, and is useful for accessing the field via an interface.
+func (v *Turns_min_order_by) GetTrigger() *Order_by { return v.Trigger }
+
+// select columns of table "turns"
+type Turns_select_column string
+
+const (
+	// column name
+	Turns_select_columnCacheReadTokens Turns_select_column = "cache_read_tokens"
+	// column name
+	Turns_select_columnCacheWriteTokens Turns_select_column = "cache_write_tokens"
+	// column name
+	Turns_select_columnChargedMc Turns_select_column = "charged_mc"
+	// column name
+	Turns_select_columnConversationId Turns_select_column = "conversation_id"
+	// column name
+	Turns_select_columnCreatedAt Turns_select_column = "created_at"
+	// column name
+	Turns_select_columnError Turns_select_column = "error"
+	// column name
+	Turns_select_columnFinishedAt Turns_select_column = "finished_at"
+	// column name
+	Turns_select_columnId Turns_select_column = "id"
+	// column name
+	Turns_select_columnInputTokens Turns_select_column = "input_tokens"
+	// column name
+	Turns_select_columnModelSlug Turns_select_column = "model_slug"
+	// column name
+	Turns_select_columnOutputTokens Turns_select_column = "output_tokens"
+	// column name
+	Turns_select_columnReservedMc Turns_select_column = "reserved_mc"
+	// column name
+	Turns_select_columnScheduleId Turns_select_column = "schedule_id"
+	// column name
+	Turns_select_columnScheduledFor Turns_select_column = "scheduled_for"
+	// column name
+	Turns_select_columnStartedAt Turns_select_column = "started_at"
+	// column name
+	Turns_select_columnStatus Turns_select_column = "status"
+	// column name
+	Turns_select_columnStopReason Turns_select_column = "stop_reason"
+	// column name
+	Turns_select_columnTrigger Turns_select_column = "trigger"
+)
+
+var AllTurns_select_column = []Turns_select_column{
+	Turns_select_columnCacheReadTokens,
+	Turns_select_columnCacheWriteTokens,
+	Turns_select_columnChargedMc,
+	Turns_select_columnConversationId,
+	Turns_select_columnCreatedAt,
+	Turns_select_columnError,
+	Turns_select_columnFinishedAt,
+	Turns_select_columnId,
+	Turns_select_columnInputTokens,
+	Turns_select_columnModelSlug,
+	Turns_select_columnOutputTokens,
+	Turns_select_columnReservedMc,
+	Turns_select_columnScheduleId,
+	Turns_select_columnScheduledFor,
+	Turns_select_columnStartedAt,
+	Turns_select_columnStatus,
+	Turns_select_columnStopReason,
+	Turns_select_columnTrigger,
+}
+
+// order by stddev() on columns of table "turns"
+type Turns_stddev_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_stddev_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_stddev_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_stddev_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_stddev_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_stddev_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_stddev_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by stddev_pop() on columns of table "turns"
+type Turns_stddev_pop_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_stddev_pop_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_stddev_pop_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_stddev_pop_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_stddev_pop_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_stddev_pop_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_stddev_pop_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_pop_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by stddev_samp() on columns of table "turns"
+type Turns_stddev_samp_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_stddev_samp_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_stddev_samp_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_stddev_samp_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_stddev_samp_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_stddev_samp_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_stddev_samp_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_stddev_samp_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by sum() on columns of table "turns"
+type Turns_sum_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_sum_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_sum_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_sum_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_sum_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_sum_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_sum_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_sum_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by var_pop() on columns of table "turns"
+type Turns_var_pop_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_var_pop_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_var_pop_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_var_pop_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_var_pop_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_var_pop_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_var_pop_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_var_pop_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by var_samp() on columns of table "turns"
+type Turns_var_samp_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_var_samp_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_var_samp_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_var_samp_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_var_samp_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_var_samp_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_var_samp_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_var_samp_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// order by variance() on columns of table "turns"
+type Turns_variance_order_by struct {
+	Cache_read_tokens  *Order_by `json:"cache_read_tokens"`
+	Cache_write_tokens *Order_by `json:"cache_write_tokens"`
+	Charged_mc         *Order_by `json:"charged_mc"`
+	Input_tokens       *Order_by `json:"input_tokens"`
+	Output_tokens      *Order_by `json:"output_tokens"`
+	Reserved_mc        *Order_by `json:"reserved_mc"`
+}
+
+// GetCache_read_tokens returns Turns_variance_order_by.Cache_read_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetCache_read_tokens() *Order_by { return v.Cache_read_tokens }
+
+// GetCache_write_tokens returns Turns_variance_order_by.Cache_write_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetCache_write_tokens() *Order_by { return v.Cache_write_tokens }
+
+// GetCharged_mc returns Turns_variance_order_by.Charged_mc, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetCharged_mc() *Order_by { return v.Charged_mc }
+
+// GetInput_tokens returns Turns_variance_order_by.Input_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetInput_tokens() *Order_by { return v.Input_tokens }
+
+// GetOutput_tokens returns Turns_variance_order_by.Output_tokens, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetOutput_tokens() *Order_by { return v.Output_tokens }
+
+// GetReserved_mc returns Turns_variance_order_by.Reserved_mc, and is useful for accessing the field via an interface.
+func (v *Turns_variance_order_by) GetReserved_mc() *Order_by { return v.Reserved_mc }
+
+// UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response includes the requested fields of the GraphQL type assistant_memory_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "assistant_memory"
+type UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
+}
+
+// UndoSavedFactResponse is returned by UndoSavedFact on success.
+type UndoSavedFactResponse struct {
+	// delete data from the table: "assistant_memory"
+	Delete_assistant_memory *UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response `json:"delete_assistant_memory"`
+}
+
+// GetDelete_assistant_memory returns UndoSavedFactResponse.Delete_assistant_memory, and is useful for accessing the field via an interface.
+func (v *UndoSavedFactResponse) GetDelete_assistant_memory() *UndoSavedFactDelete_assistant_memoryAssistant_memory_mutation_response {
+	return v.Delete_assistant_memory
+}
+
 // UpdateAssetTagsResponse is returned by UpdateAssetTags on success.
 type UpdateAssetTagsResponse struct {
 	// update single row of the table: "assets"
@@ -5921,6 +12132,130 @@ func (v *UpdateAssetTagsUpdate_assets_by_pkAssets) GetId() string { return v.Id 
 
 // GetTags returns UpdateAssetTagsUpdate_assets_by_pkAssets.Tags, and is useful for accessing the field via an interface.
 func (v *UpdateAssetTagsUpdate_assets_by_pkAssets) GetTags() []string { return v.Tags }
+
+// UpdateStyleKitResponse is returned by UpdateStyleKit on success.
+type UpdateStyleKitResponse struct {
+	// update single row of the table: "style_kits"
+	Update_style_kits_by_pk *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits `json:"update_style_kits_by_pk"`
+}
+
+// GetUpdate_style_kits_by_pk returns UpdateStyleKitResponse.Update_style_kits_by_pk, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitResponse) GetUpdate_style_kits_by_pk() *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits {
+	return v.Update_style_kits_by_pk
+}
+
+// UpdateStyleKitUpdate_style_kits_by_pkStyle_kits includes the requested fields of the GraphQL type style_kits.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "style_kits"
+type UpdateStyleKitUpdate_style_kits_by_pkStyle_kits struct {
+	Id                  string          `json:"id"`
+	Slug                *string         `json:"slug"`
+	Name                string          `json:"name"`
+	Summary             string          `json:"summary"`
+	Category            string          `json:"category"`
+	Input_mode          string          `json:"input_mode"`
+	Style_markdown      string          `json:"style_markdown"`
+	Reference_asset_ids json.RawMessage `json:"reference_asset_ids"`
+	Source_project_id   *string         `json:"source_project_id"`
+	Is_builtin          bool            `json:"is_builtin"`
+	Preview_poster_url  *string         `json:"preview_poster_url"`
+	Preview_video_url   *string         `json:"preview_video_url"`
+	Before_poster_url   *string         `json:"before_poster_url"`
+	Before_video_url    *string         `json:"before_video_url"`
+	Prompt_hint         string          `json:"prompt_hint"`
+	Featured            bool            `json:"featured"`
+	Tags                json.RawMessage `json:"tags"`
+	I18n                json.RawMessage `json:"i18n"`
+	Example_slug        *string         `json:"example_slug"`
+	Sort_order          int             `json:"sort_order"`
+	Created_at          string          `json:"created_at"`
+	Updated_at          string          `json:"updated_at"`
+}
+
+// GetId returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Id, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetId() string { return v.Id }
+
+// GetSlug returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Slug, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetSlug() *string { return v.Slug }
+
+// GetName returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Name, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetName() string { return v.Name }
+
+// GetSummary returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Summary, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetSummary() string { return v.Summary }
+
+// GetCategory returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Category, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetCategory() string { return v.Category }
+
+// GetInput_mode returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Input_mode, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetInput_mode() string { return v.Input_mode }
+
+// GetStyle_markdown returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Style_markdown, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetStyle_markdown() string {
+	return v.Style_markdown
+}
+
+// GetReference_asset_ids returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Reference_asset_ids, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetReference_asset_ids() json.RawMessage {
+	return v.Reference_asset_ids
+}
+
+// GetSource_project_id returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Source_project_id, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetSource_project_id() *string {
+	return v.Source_project_id
+}
+
+// GetIs_builtin returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Is_builtin, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetIs_builtin() bool { return v.Is_builtin }
+
+// GetPreview_poster_url returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Preview_poster_url, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetPreview_poster_url() *string {
+	return v.Preview_poster_url
+}
+
+// GetPreview_video_url returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Preview_video_url, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetPreview_video_url() *string {
+	return v.Preview_video_url
+}
+
+// GetBefore_poster_url returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Before_poster_url, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetBefore_poster_url() *string {
+	return v.Before_poster_url
+}
+
+// GetBefore_video_url returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Before_video_url, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetBefore_video_url() *string {
+	return v.Before_video_url
+}
+
+// GetPrompt_hint returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Prompt_hint, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetPrompt_hint() string {
+	return v.Prompt_hint
+}
+
+// GetFeatured returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Featured, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetFeatured() bool { return v.Featured }
+
+// GetTags returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Tags, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetTags() json.RawMessage { return v.Tags }
+
+// GetI18n returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.I18n, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetI18n() json.RawMessage { return v.I18n }
+
+// GetExample_slug returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Example_slug, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetExample_slug() *string {
+	return v.Example_slug
+}
+
+// GetSort_order returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Sort_order, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetSort_order() int { return v.Sort_order }
+
+// GetCreated_at returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Created_at, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetCreated_at() string { return v.Created_at }
+
+// GetUpdated_at returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Updated_at, and is useful for accessing the field via an interface.
+func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetUpdated_at() string { return v.Updated_at }
 
 // UserAssetImportsAsset_imports includes the requested fields of the GraphQL type asset_imports.
 // The GraphQL type's documentation follows.
@@ -6116,6 +12451,720 @@ type WatchBillingUpdatesUsers struct {
 // GetUpdated_at returns WatchBillingUpdatesUsers.Updated_at, and is useful for accessing the field via an interface.
 func (v *WatchBillingUpdatesUsers) GetUpdated_at() string { return v.Updated_at }
 
+// WatchChatPlansMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type WatchChatPlansMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns WatchChatPlansMessages.Id, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns WatchChatPlansMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetConversation_id() string { return v.ChatMessage.Conversation_id }
+
+// GetTurn_id returns WatchChatPlansMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns WatchChatPlansMessages.Seq, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns WatchChatPlansMessages.Role, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns WatchChatPlansMessages.Kind, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns WatchChatPlansMessages.Status, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns WatchChatPlansMessages.Parts, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns WatchChatPlansMessages.Text, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns WatchChatPlansMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansMessages) GetCreated_at() string { return v.ChatMessage.Created_at }
+
+func (v *WatchChatPlansMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*WatchChatPlansMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.WatchChatPlansMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalWatchChatPlansMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *WatchChatPlansMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *WatchChatPlansMessages) __premarshalJSON() (*__premarshalWatchChatPlansMessages, error) {
+	var retval __premarshalWatchChatPlansMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// WatchChatPlansResponse is returned by WatchChatPlans on success.
+type WatchChatPlansResponse struct {
+	// An array relationship
+	Messages []WatchChatPlansMessages `json:"messages"`
+}
+
+// GetMessages returns WatchChatPlansResponse.Messages, and is useful for accessing the field via an interface.
+func (v *WatchChatPlansResponse) GetMessages() []WatchChatPlansMessages { return v.Messages }
+
+// WatchChatRunsPipeline_runs includes the requested fields of the GraphQL type pipeline_runs.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_runs"
+type WatchChatRunsPipeline_runs struct {
+	Id                      string           `json:"id"`
+	Status                  string           `json:"status"`
+	Parent_run_id           *string          `json:"parent_run_id"`
+	Plan_message_id         *string          `json:"plan_message_id"`
+	Plan_step               *string          `json:"plan_step"`
+	Error_message           *string          `json:"error_message"`
+	Credits_charged         *int             `json:"credits_charged"`
+	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Envelope_breakdown      *json.RawMessage `json:"envelope_breakdown"`
+	Output_video_url        *json.RawMessage `json:"output_video_url"`
+	Output_image_url        *json.RawMessage `json:"output_image_url"`
+	Created_at              string           `json:"created_at"`
+	Started_at              *string          `json:"started_at"`
+	Completed_at            *string          `json:"completed_at"`
+	Progress                *json.RawMessage `json:"progress"`
+	Review_pass             *json.RawMessage `json:"review_pass"`
+	Review_summary          *json.RawMessage `json:"review_summary"`
+	Review_unmet            *json.RawMessage `json:"review_unmet"`
+	Review_findings         *json.RawMessage `json:"review_findings"`
+	Review_kept             *json.RawMessage `json:"review_kept"`
+	Review_why              *json.RawMessage `json:"review_why"`
+	Notice                  *json.RawMessage `json:"notice"`
+	// An object relationship
+	Pipeline WatchChatRunsPipeline_runsPipelinePipelines `json:"pipeline"`
+	// A computed field, executes function "pipeline_run_assets_resolved"
+	Assets []WatchChatRunsPipeline_runsAssets `json:"assets"`
+}
+
+// GetId returns WatchChatRunsPipeline_runs.Id, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetId() string { return v.Id }
+
+// GetStatus returns WatchChatRunsPipeline_runs.Status, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetStatus() string { return v.Status }
+
+// GetParent_run_id returns WatchChatRunsPipeline_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetParent_run_id() *string { return v.Parent_run_id }
+
+// GetPlan_message_id returns WatchChatRunsPipeline_runs.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetPlan_message_id() *string { return v.Plan_message_id }
+
+// GetPlan_step returns WatchChatRunsPipeline_runs.Plan_step, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetPlan_step() *string { return v.Plan_step }
+
+// GetError_message returns WatchChatRunsPipeline_runs.Error_message, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetError_message() *string { return v.Error_message }
+
+// GetCredits_charged returns WatchChatRunsPipeline_runs.Credits_charged, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetCredits_charged() *int { return v.Credits_charged }
+
+// GetAgent_actual_credits_mc returns WatchChatRunsPipeline_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetEnvelope_breakdown returns WatchChatRunsPipeline_runs.Envelope_breakdown, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetEnvelope_breakdown() *json.RawMessage {
+	return v.Envelope_breakdown
+}
+
+// GetOutput_video_url returns WatchChatRunsPipeline_runs.Output_video_url, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetOutput_video_url() *json.RawMessage {
+	return v.Output_video_url
+}
+
+// GetOutput_image_url returns WatchChatRunsPipeline_runs.Output_image_url, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetOutput_image_url() *json.RawMessage {
+	return v.Output_image_url
+}
+
+// GetCreated_at returns WatchChatRunsPipeline_runs.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetCreated_at() string { return v.Created_at }
+
+// GetStarted_at returns WatchChatRunsPipeline_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetStarted_at() *string { return v.Started_at }
+
+// GetCompleted_at returns WatchChatRunsPipeline_runs.Completed_at, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetCompleted_at() *string { return v.Completed_at }
+
+// GetProgress returns WatchChatRunsPipeline_runs.Progress, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetProgress() *json.RawMessage { return v.Progress }
+
+// GetReview_pass returns WatchChatRunsPipeline_runs.Review_pass, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_pass() *json.RawMessage { return v.Review_pass }
+
+// GetReview_summary returns WatchChatRunsPipeline_runs.Review_summary, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_summary() *json.RawMessage { return v.Review_summary }
+
+// GetReview_unmet returns WatchChatRunsPipeline_runs.Review_unmet, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_unmet() *json.RawMessage { return v.Review_unmet }
+
+// GetReview_findings returns WatchChatRunsPipeline_runs.Review_findings, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_findings() *json.RawMessage { return v.Review_findings }
+
+// GetReview_kept returns WatchChatRunsPipeline_runs.Review_kept, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_kept() *json.RawMessage { return v.Review_kept }
+
+// GetReview_why returns WatchChatRunsPipeline_runs.Review_why, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetReview_why() *json.RawMessage { return v.Review_why }
+
+// GetNotice returns WatchChatRunsPipeline_runs.Notice, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetNotice() *json.RawMessage { return v.Notice }
+
+// GetPipeline returns WatchChatRunsPipeline_runs.Pipeline, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetPipeline() WatchChatRunsPipeline_runsPipelinePipelines {
+	return v.Pipeline
+}
+
+// GetAssets returns WatchChatRunsPipeline_runs.Assets, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runs) GetAssets() []WatchChatRunsPipeline_runsAssets { return v.Assets }
+
+// WatchChatRunsPipeline_runsAssets includes the requested fields of the GraphQL type assets.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "assets"
+type WatchChatRunsPipeline_runsAssets struct {
+	Id            string           `json:"id"`
+	Type          string           `json:"type"`
+	Url           string           `json:"url"`
+	Thumbnail_url *string          `json:"thumbnail_url"`
+	Duration_sec  *float64         `json:"duration_sec"`
+	Meta          *json.RawMessage `json:"meta"`
+}
+
+// GetId returns WatchChatRunsPipeline_runsAssets.Id, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetId() string { return v.Id }
+
+// GetType returns WatchChatRunsPipeline_runsAssets.Type, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetType() string { return v.Type }
+
+// GetUrl returns WatchChatRunsPipeline_runsAssets.Url, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetUrl() string { return v.Url }
+
+// GetThumbnail_url returns WatchChatRunsPipeline_runsAssets.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetThumbnail_url() *string { return v.Thumbnail_url }
+
+// GetDuration_sec returns WatchChatRunsPipeline_runsAssets.Duration_sec, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetDuration_sec() *float64 { return v.Duration_sec }
+
+// GetMeta returns WatchChatRunsPipeline_runsAssets.Meta, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsAssets) GetMeta() *json.RawMessage { return v.Meta }
+
+// WatchChatRunsPipeline_runsPipelinePipelines includes the requested fields of the GraphQL type pipelines.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipelines"
+type WatchChatRunsPipeline_runsPipelinePipelines struct {
+	Slug        string `json:"slug"`
+	Name        string `json:"name"`
+	Cancellable bool   `json:"cancellable"`
+}
+
+// GetSlug returns WatchChatRunsPipeline_runsPipelinePipelines.Slug, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsPipelinePipelines) GetSlug() string { return v.Slug }
+
+// GetName returns WatchChatRunsPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsPipelinePipelines) GetName() string { return v.Name }
+
+// GetCancellable returns WatchChatRunsPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsPipeline_runsPipelinePipelines) GetCancellable() bool { return v.Cancellable }
+
+// WatchChatRunsResponse is returned by WatchChatRuns on success.
+type WatchChatRunsResponse struct {
+	// fetch data from the table: "pipeline_runs"
+	Pipeline_runs []WatchChatRunsPipeline_runs `json:"pipeline_runs"`
+}
+
+// GetPipeline_runs returns WatchChatRunsResponse.Pipeline_runs, and is useful for accessing the field via an interface.
+func (v *WatchChatRunsResponse) GetPipeline_runs() []WatchChatRunsPipeline_runs {
+	return v.Pipeline_runs
+}
+
+// WatchConversationConversations_by_pkConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type WatchConversationConversations_by_pkConversations struct {
+	Id          string  `json:"id"`
+	Title       string  `json:"title"`
+	Archived_at *string `json:"archived_at"`
+}
+
+// GetId returns WatchConversationConversations_by_pkConversations.Id, and is useful for accessing the field via an interface.
+func (v *WatchConversationConversations_by_pkConversations) GetId() string { return v.Id }
+
+// GetTitle returns WatchConversationConversations_by_pkConversations.Title, and is useful for accessing the field via an interface.
+func (v *WatchConversationConversations_by_pkConversations) GetTitle() string { return v.Title }
+
+// GetArchived_at returns WatchConversationConversations_by_pkConversations.Archived_at, and is useful for accessing the field via an interface.
+func (v *WatchConversationConversations_by_pkConversations) GetArchived_at() *string {
+	return v.Archived_at
+}
+
+// WatchConversationListConversations includes the requested fields of the GraphQL type conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "conversations"
+type WatchConversationListConversations struct {
+	Id              string  `json:"id"`
+	Title           string  `json:"title"`
+	Last_line       string  `json:"last_line"`
+	Last_message_at string  `json:"last_message_at"`
+	Last_seen_at    *string `json:"last_seen_at"`
+	// A computed field, executes function "conversation_waiting"
+	Status *string `json:"status"`
+}
+
+// GetId returns WatchConversationListConversations.Id, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetId() string { return v.Id }
+
+// GetTitle returns WatchConversationListConversations.Title, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetTitle() string { return v.Title }
+
+// GetLast_line returns WatchConversationListConversations.Last_line, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetLast_line() string { return v.Last_line }
+
+// GetLast_message_at returns WatchConversationListConversations.Last_message_at, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetLast_message_at() string { return v.Last_message_at }
+
+// GetLast_seen_at returns WatchConversationListConversations.Last_seen_at, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetLast_seen_at() *string { return v.Last_seen_at }
+
+// GetStatus returns WatchConversationListConversations.Status, and is useful for accessing the field via an interface.
+func (v *WatchConversationListConversations) GetStatus() *string { return v.Status }
+
+// WatchConversationListResponse is returned by WatchConversationList on success.
+type WatchConversationListResponse struct {
+	// fetch data from the table: "conversations"
+	Conversations []WatchConversationListConversations `json:"conversations"`
+}
+
+// GetConversations returns WatchConversationListResponse.Conversations, and is useful for accessing the field via an interface.
+func (v *WatchConversationListResponse) GetConversations() []WatchConversationListConversations {
+	return v.Conversations
+}
+
+// WatchConversationResponse is returned by WatchConversation on success.
+type WatchConversationResponse struct {
+	// fetch data from the table: "conversations" using primary key columns
+	Conversations_by_pk *WatchConversationConversations_by_pkConversations `json:"conversations_by_pk"`
+}
+
+// GetConversations_by_pk returns WatchConversationResponse.Conversations_by_pk, and is useful for accessing the field via an interface.
+func (v *WatchConversationResponse) GetConversations_by_pk() *WatchConversationConversations_by_pkConversations {
+	return v.Conversations_by_pk
+}
+
+// WatchLatestTurnResponse is returned by WatchLatestTurn on success.
+type WatchLatestTurnResponse struct {
+	// An array relationship
+	Turns []WatchLatestTurnTurns `json:"turns"`
+}
+
+// GetTurns returns WatchLatestTurnResponse.Turns, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnResponse) GetTurns() []WatchLatestTurnTurns { return v.Turns }
+
+// WatchLatestTurnTurns includes the requested fields of the GraphQL type turns.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "turns"
+type WatchLatestTurnTurns struct {
+	ChatTurnState `json:"-"`
+	Finished_at   *string `json:"finished_at"`
+}
+
+// GetFinished_at returns WatchLatestTurnTurns.Finished_at, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetFinished_at() *string { return v.Finished_at }
+
+// GetId returns WatchLatestTurnTurns.Id, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetId() string { return v.ChatTurnState.Id }
+
+// GetStatus returns WatchLatestTurnTurns.Status, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetStatus() string { return v.ChatTurnState.Status }
+
+// GetStop_reason returns WatchLatestTurnTurns.Stop_reason, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetStop_reason() *string { return v.ChatTurnState.Stop_reason }
+
+// GetError returns WatchLatestTurnTurns.Error, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetError() *string { return v.ChatTurnState.Error }
+
+// GetCharged_mc returns WatchLatestTurnTurns.Charged_mc, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetCharged_mc() int64 { return v.ChatTurnState.Charged_mc }
+
+// GetCreated_at returns WatchLatestTurnTurns.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchLatestTurnTurns) GetCreated_at() string { return v.ChatTurnState.Created_at }
+
+func (v *WatchLatestTurnTurns) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*WatchLatestTurnTurns
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.WatchLatestTurnTurns = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatTurnState)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalWatchLatestTurnTurns struct {
+	Finished_at *string `json:"finished_at"`
+
+	Id string `json:"id"`
+
+	Status string `json:"status"`
+
+	Stop_reason *string `json:"stop_reason"`
+
+	Error *string `json:"error"`
+
+	Charged_mc int64 `json:"charged_mc"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *WatchLatestTurnTurns) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *WatchLatestTurnTurns) __premarshalJSON() (*__premarshalWatchLatestTurnTurns, error) {
+	var retval __premarshalWatchLatestTurnTurns
+
+	retval.Finished_at = v.Finished_at
+	retval.Id = v.ChatTurnState.Id
+	retval.Status = v.ChatTurnState.Status
+	retval.Stop_reason = v.ChatTurnState.Stop_reason
+	retval.Error = v.ChatTurnState.Error
+	retval.Charged_mc = v.ChatTurnState.Charged_mc
+	retval.Created_at = v.ChatTurnState.Created_at
+	return &retval, nil
+}
+
+// WatchMessageUpdatesMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type WatchMessageUpdatesMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns WatchMessageUpdatesMessages.Id, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns WatchMessageUpdatesMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetConversation_id() string {
+	return v.ChatMessage.Conversation_id
+}
+
+// GetTurn_id returns WatchMessageUpdatesMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns WatchMessageUpdatesMessages.Seq, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns WatchMessageUpdatesMessages.Role, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns WatchMessageUpdatesMessages.Kind, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns WatchMessageUpdatesMessages.Status, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns WatchMessageUpdatesMessages.Parts, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns WatchMessageUpdatesMessages.Text, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns WatchMessageUpdatesMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesMessages) GetCreated_at() string { return v.ChatMessage.Created_at }
+
+func (v *WatchMessageUpdatesMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*WatchMessageUpdatesMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.WatchMessageUpdatesMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalWatchMessageUpdatesMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *WatchMessageUpdatesMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *WatchMessageUpdatesMessages) __premarshalJSON() (*__premarshalWatchMessageUpdatesMessages, error) {
+	var retval __premarshalWatchMessageUpdatesMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// WatchMessageUpdatesResponse is returned by WatchMessageUpdates on success.
+type WatchMessageUpdatesResponse struct {
+	// An array relationship
+	Messages []WatchMessageUpdatesMessages `json:"messages"`
+}
+
+// GetMessages returns WatchMessageUpdatesResponse.Messages, and is useful for accessing the field via an interface.
+func (v *WatchMessageUpdatesResponse) GetMessages() []WatchMessageUpdatesMessages { return v.Messages }
+
+// WatchMessagesMessages_streamMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type WatchMessagesMessages_streamMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns WatchMessagesMessages_streamMessages.Id, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns WatchMessagesMessages_streamMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetConversation_id() string {
+	return v.ChatMessage.Conversation_id
+}
+
+// GetTurn_id returns WatchMessagesMessages_streamMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns WatchMessagesMessages_streamMessages.Seq, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns WatchMessagesMessages_streamMessages.Role, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns WatchMessagesMessages_streamMessages.Kind, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns WatchMessagesMessages_streamMessages.Status, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns WatchMessagesMessages_streamMessages.Parts, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns WatchMessagesMessages_streamMessages.Text, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns WatchMessagesMessages_streamMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchMessagesMessages_streamMessages) GetCreated_at() string {
+	return v.ChatMessage.Created_at
+}
+
+func (v *WatchMessagesMessages_streamMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*WatchMessagesMessages_streamMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.WatchMessagesMessages_streamMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalWatchMessagesMessages_streamMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *WatchMessagesMessages_streamMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *WatchMessagesMessages_streamMessages) __premarshalJSON() (*__premarshalWatchMessagesMessages_streamMessages, error) {
+	var retval __premarshalWatchMessagesMessages_streamMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// WatchMessagesResponse is returned by WatchMessages on success.
+type WatchMessagesResponse struct {
+	// fetch data from the table in a streaming manner: "messages"
+	Messages_stream []WatchMessagesMessages_streamMessages `json:"messages_stream"`
+}
+
+// GetMessages_stream returns WatchMessagesResponse.Messages_stream, and is useful for accessing the field via an interface.
+func (v *WatchMessagesResponse) GetMessages_stream() []WatchMessagesMessages_streamMessages {
+	return v.Messages_stream
+}
+
 // WatchNotificationsNotifications includes the requested fields of the GraphQL type notifications.
 // The GraphQL type's documentation follows.
 //
@@ -6216,7 +13265,7 @@ type WatchPipelineRunPipeline_runs_by_pkPipeline_runs struct {
 	Completed_at            *string          `json:"completed_at"`
 	// An object relationship
 	Pipeline WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines `json:"pipeline"`
-	// An array relationship
+	// A computed field, executes function "pipeline_run_assets_resolved"
 	Assets []WatchPipelineRunPipeline_runs_by_pkPipeline_runsAssets `json:"assets"`
 }
 
@@ -6308,8 +13357,10 @@ type WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines struct {
 	Slug          string          `json:"slug"`
 	Output_schema json.RawMessage `json:"output_schema"`
 	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Cancellable   bool            `json:"cancellable"`
+	// An array relationship
+	Parameter_aliases []WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                                                `json:"ui_schema"`
+	Cancellable       bool                                                                                                           `json:"cancellable"`
 }
 
 // GetName returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
@@ -6332,6 +13383,11 @@ func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetI
 	return v.Input_schema
 }
 
+// GetParameter_aliases returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetParameter_aliases() []WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
 	return v.Ui_schema
@@ -6340,6 +13396,43 @@ func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetU
 // GetCancellable returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines) GetCancellable() bool {
 	return v.Cancellable
+}
+
+// WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // WatchPipelineRunResponse is returned by WatchPipelineRun on success.
@@ -6361,16 +13454,18 @@ type WatchPipelineRunsBySlugPipeline_runs struct {
 	Id     string `json:"id"`
 	Status string `json:"status"`
 	// An object relationship
-	Pipeline        WatchPipelineRunsBySlugPipeline_runsPipelinePipelines `json:"pipeline"`
-	Input           json.RawMessage                                       `json:"input"`
-	Output          *json.RawMessage                                      `json:"output"`
-	Error_message   *string                                               `json:"error_message"`
-	Credits_charged *int                                                  `json:"credits_charged"`
-	Created_at      string                                                `json:"created_at"`
-	Completed_at    *string                                               `json:"completed_at"`
-	Share_token     *string                                               `json:"share_token"`
-	Share_watermark bool                                                  `json:"share_watermark"`
-	// An array relationship
+	Pipeline                WatchPipelineRunsBySlugPipeline_runsPipelinePipelines `json:"pipeline"`
+	Input                   json.RawMessage                                       `json:"input"`
+	Output                  *json.RawMessage                                      `json:"output"`
+	Error_message           *string                                               `json:"error_message"`
+	Credits_charged         *int                                                  `json:"credits_charged"`
+	Parent_run_id           *string                                               `json:"parent_run_id"`
+	Agent_actual_credits_mc *int                                                  `json:"agent_actual_credits_mc"`
+	Created_at              string                                                `json:"created_at"`
+	Completed_at            *string                                               `json:"completed_at"`
+	Share_token             *string                                               `json:"share_token"`
+	Share_watermark         bool                                                  `json:"share_watermark"`
+	// A computed field, executes function "pipeline_run_assets_resolved"
 	Assets []WatchPipelineRunsBySlugPipeline_runsAssets `json:"assets"`
 }
 
@@ -6396,6 +13491,14 @@ func (v *WatchPipelineRunsBySlugPipeline_runs) GetError_message() *string { retu
 
 // GetCredits_charged returns WatchPipelineRunsBySlugPipeline_runs.Credits_charged, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunsBySlugPipeline_runs) GetCredits_charged() *int { return v.Credits_charged }
+
+// GetParent_run_id returns WatchPipelineRunsBySlugPipeline_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runs) GetParent_run_id() *string { return v.Parent_run_id }
+
+// GetAgent_actual_credits_mc returns WatchPipelineRunsBySlugPipeline_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
 
 // GetCreated_at returns WatchPipelineRunsBySlugPipeline_runs.Created_at, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunsBySlugPipeline_runs) GetCreated_at() string { return v.Created_at }
@@ -6448,8 +13551,10 @@ type WatchPipelineRunsBySlugPipeline_runsPipelinePipelines struct {
 	Slug          string          `json:"slug"`
 	Output_schema json.RawMessage `json:"output_schema"`
 	Input_schema  json.RawMessage `json:"input_schema"`
-	Ui_schema     json.RawMessage `json:"ui_schema"`
-	Cancellable   bool            `json:"cancellable"`
+	// An array relationship
+	Parameter_aliases []WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases `json:"parameter_aliases"`
+	Ui_schema         json.RawMessage                                                                                    `json:"ui_schema"`
+	Cancellable       bool                                                                                               `json:"cancellable"`
 }
 
 // GetName returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelines.Name, and is useful for accessing the field via an interface.
@@ -6468,6 +13573,11 @@ func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelines) GetInput_schema(
 	return v.Input_schema
 }
 
+// GetParameter_aliases returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelines.Parameter_aliases, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelines) GetParameter_aliases() []WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases {
+	return v.Parameter_aliases
+}
+
 // GetUi_schema returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelines.Ui_schema, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelines) GetUi_schema() json.RawMessage {
 	return v.Ui_schema
@@ -6476,6 +13586,43 @@ func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelines) GetUi_schema() j
 // GetCancellable returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelines.Cancellable, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelines) GetCancellable() bool {
 	return v.Cancellable
+}
+
+// WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases includes the requested fields of the GraphQL type pipeline_parameter_aliases.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "pipeline_parameter_aliases"
+type WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases struct {
+	Alias          string           `json:"alias"`
+	Name           string           `json:"name"`
+	Value_map      *json.RawMessage `json:"value_map"`
+	Number_scale   *float64         `json:"number_scale"`
+	Numeric_string bool             `json:"numeric_string"`
+}
+
+// GetAlias returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Alias, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetAlias() string {
+	return v.Alias
+}
+
+// GetName returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Name, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetName() string {
+	return v.Name
+}
+
+// GetValue_map returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Value_map, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetValue_map() *json.RawMessage {
+	return v.Value_map
+}
+
+// GetNumber_scale returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Number_scale, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumber_scale() *float64 {
+	return v.Number_scale
+}
+
+// GetNumeric_string returns WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases.Numeric_string, and is useful for accessing the field via an interface.
+func (v *WatchPipelineRunsBySlugPipeline_runsPipelinePipelinesParameter_aliasesPipeline_parameter_aliases) GetNumeric_string() bool {
+	return v.Numeric_string
 }
 
 // WatchPipelineRunsBySlugResponse is returned by WatchPipelineRunsBySlug on success.
@@ -6487,6 +13634,154 @@ type WatchPipelineRunsBySlugResponse struct {
 // GetPipeline_runs returns WatchPipelineRunsBySlugResponse.Pipeline_runs, and is useful for accessing the field via an interface.
 func (v *WatchPipelineRunsBySlugResponse) GetPipeline_runs() []WatchPipelineRunsBySlugPipeline_runs {
 	return v.Pipeline_runs
+}
+
+// WatchScheduleReviewsMessages includes the requested fields of the GraphQL type messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "messages"
+type WatchScheduleReviewsMessages struct {
+	ChatMessage `json:"-"`
+}
+
+// GetId returns WatchScheduleReviewsMessages.Id, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetId() string { return v.ChatMessage.Id }
+
+// GetConversation_id returns WatchScheduleReviewsMessages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetConversation_id() string {
+	return v.ChatMessage.Conversation_id
+}
+
+// GetTurn_id returns WatchScheduleReviewsMessages.Turn_id, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetTurn_id() *string { return v.ChatMessage.Turn_id }
+
+// GetSeq returns WatchScheduleReviewsMessages.Seq, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetSeq() int64 { return v.ChatMessage.Seq }
+
+// GetRole returns WatchScheduleReviewsMessages.Role, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetRole() string { return v.ChatMessage.Role }
+
+// GetKind returns WatchScheduleReviewsMessages.Kind, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetKind() string { return v.ChatMessage.Kind }
+
+// GetStatus returns WatchScheduleReviewsMessages.Status, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetStatus() *string { return v.ChatMessage.Status }
+
+// GetParts returns WatchScheduleReviewsMessages.Parts, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetParts() json.RawMessage { return v.ChatMessage.Parts }
+
+// GetText returns WatchScheduleReviewsMessages.Text, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetText() string { return v.ChatMessage.Text }
+
+// GetCreated_at returns WatchScheduleReviewsMessages.Created_at, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsMessages) GetCreated_at() string { return v.ChatMessage.Created_at }
+
+func (v *WatchScheduleReviewsMessages) UnmarshalJSON(b []byte) error {
+
+	if string(b) == "null" {
+		return nil
+	}
+
+	var firstPass struct {
+		*WatchScheduleReviewsMessages
+		graphql.NoUnmarshalJSON
+	}
+	firstPass.WatchScheduleReviewsMessages = v
+
+	err := json.Unmarshal(b, &firstPass)
+	if err != nil {
+		return err
+	}
+
+	err = json.Unmarshal(
+		b, &v.ChatMessage)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type __premarshalWatchScheduleReviewsMessages struct {
+	Id string `json:"id"`
+
+	Conversation_id string `json:"conversation_id"`
+
+	Turn_id *string `json:"turn_id"`
+
+	Seq int64 `json:"seq"`
+
+	Role string `json:"role"`
+
+	Kind string `json:"kind"`
+
+	Status *string `json:"status"`
+
+	Parts json.RawMessage `json:"parts"`
+
+	Text string `json:"text"`
+
+	Created_at string `json:"created_at"`
+}
+
+func (v *WatchScheduleReviewsMessages) MarshalJSON() ([]byte, error) {
+	premarshaled, err := v.__premarshalJSON()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(premarshaled)
+}
+
+func (v *WatchScheduleReviewsMessages) __premarshalJSON() (*__premarshalWatchScheduleReviewsMessages, error) {
+	var retval __premarshalWatchScheduleReviewsMessages
+
+	retval.Id = v.ChatMessage.Id
+	retval.Conversation_id = v.ChatMessage.Conversation_id
+	retval.Turn_id = v.ChatMessage.Turn_id
+	retval.Seq = v.ChatMessage.Seq
+	retval.Role = v.ChatMessage.Role
+	retval.Kind = v.ChatMessage.Kind
+	retval.Status = v.ChatMessage.Status
+	retval.Parts = v.ChatMessage.Parts
+	retval.Text = v.ChatMessage.Text
+	retval.Created_at = v.ChatMessage.Created_at
+	return &retval, nil
+}
+
+// WatchScheduleReviewsResponse is returned by WatchScheduleReviews on success.
+type WatchScheduleReviewsResponse struct {
+	// An array relationship
+	Messages []WatchScheduleReviewsMessages `json:"messages"`
+}
+
+// GetMessages returns WatchScheduleReviewsResponse.Messages, and is useful for accessing the field via an interface.
+func (v *WatchScheduleReviewsResponse) GetMessages() []WatchScheduleReviewsMessages {
+	return v.Messages
+}
+
+// WatchTurnChunksMessage_chunks_streamMessage_chunks includes the requested fields of the GraphQL type message_chunks.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "message_chunks"
+type WatchTurnChunksMessage_chunks_streamMessage_chunks struct {
+	Seq  int    `json:"seq"`
+	Text string `json:"text"`
+}
+
+// GetSeq returns WatchTurnChunksMessage_chunks_streamMessage_chunks.Seq, and is useful for accessing the field via an interface.
+func (v *WatchTurnChunksMessage_chunks_streamMessage_chunks) GetSeq() int { return v.Seq }
+
+// GetText returns WatchTurnChunksMessage_chunks_streamMessage_chunks.Text, and is useful for accessing the field via an interface.
+func (v *WatchTurnChunksMessage_chunks_streamMessage_chunks) GetText() string { return v.Text }
+
+// WatchTurnChunksResponse is returned by WatchTurnChunks on success.
+type WatchTurnChunksResponse struct {
+	// fetch data from the table in a streaming manner: "message_chunks"
+	Message_chunks_stream []WatchTurnChunksMessage_chunks_streamMessage_chunks `json:"message_chunks_stream"`
+}
+
+// GetMessage_chunks_stream returns WatchTurnChunksResponse.Message_chunks_stream, and is useful for accessing the field via an interface.
+func (v *WatchTurnChunksResponse) GetMessage_chunks_stream() []WatchTurnChunksMessage_chunks_streamMessage_chunks {
+	return v.Message_chunks_stream
 }
 
 // __AbortMultipartUploadInput is used internally by genqlient
@@ -6513,6 +13808,18 @@ func (v *__AddAffiliateCodeInput) GetCode() string { return v.Code }
 // GetRedirect_path returns __AddAffiliateCodeInput.Redirect_path, and is useful for accessing the field via an interface.
 func (v *__AddAffiliateCodeInput) GetRedirect_path() *string { return v.Redirect_path }
 
+// __ArchiveConversationInput is used internally by genqlient
+type __ArchiveConversationInput struct {
+	Id          string  `json:"id"`
+	Archived_at *string `json:"archived_at"`
+}
+
+// GetId returns __ArchiveConversationInput.Id, and is useful for accessing the field via an interface.
+func (v *__ArchiveConversationInput) GetId() string { return v.Id }
+
+// GetArchived_at returns __ArchiveConversationInput.Archived_at, and is useful for accessing the field via an interface.
+func (v *__ArchiveConversationInput) GetArchived_at() *string { return v.Archived_at }
+
 // __AssetImportStatusInput is used internally by genqlient
 type __AssetImportStatusInput struct {
 	Id string `json:"id"`
@@ -6520,6 +13827,316 @@ type __AssetImportStatusInput struct {
 
 // GetId returns __AssetImportStatusInput.Id, and is useful for accessing the field via an interface.
 func (v *__AssetImportStatusInput) GetId() string { return v.Id }
+
+// __AssistantAnswerPlanInput is used internally by genqlient
+type __AssistantAnswerPlanInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Approve         bool   `json:"approve"`
+	Idempotency_key string `json:"idempotency_key"`
+}
+
+// GetPlan_message_id returns __AssistantAnswerPlanInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetApprove returns __AssistantAnswerPlanInput.Approve, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanInput) GetApprove() bool { return v.Approve }
+
+// GetIdempotency_key returns __AssistantAnswerPlanInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanInput) GetIdempotency_key() string { return v.Idempotency_key }
+
+// __AssistantAnswerPlanRevisionInput is used internally by genqlient
+type __AssistantAnswerPlanRevisionInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Approve         bool   `json:"approve"`
+	Idempotency_key string `json:"idempotency_key"`
+	Plan_revision   string `json:"plan_revision"`
+}
+
+// GetPlan_message_id returns __AssistantAnswerPlanRevisionInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanRevisionInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetApprove returns __AssistantAnswerPlanRevisionInput.Approve, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanRevisionInput) GetApprove() bool { return v.Approve }
+
+// GetIdempotency_key returns __AssistantAnswerPlanRevisionInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanRevisionInput) GetIdempotency_key() string { return v.Idempotency_key }
+
+// GetPlan_revision returns __AssistantAnswerPlanRevisionInput.Plan_revision, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerPlanRevisionInput) GetPlan_revision() string { return v.Plan_revision }
+
+// __AssistantAnswerScheduleInput is used internally by genqlient
+type __AssistantAnswerScheduleInput struct {
+	Message_id string `json:"message_id"`
+	Approve    bool   `json:"approve"`
+}
+
+// GetMessage_id returns __AssistantAnswerScheduleInput.Message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerScheduleInput) GetMessage_id() string { return v.Message_id }
+
+// GetApprove returns __AssistantAnswerScheduleInput.Approve, and is useful for accessing the field via an interface.
+func (v *__AssistantAnswerScheduleInput) GetApprove() bool { return v.Approve }
+
+// __AssistantCancelTurnInput is used internally by genqlient
+type __AssistantCancelTurnInput struct {
+	Turn_id string `json:"turn_id"`
+}
+
+// GetTurn_id returns __AssistantCancelTurnInput.Turn_id, and is useful for accessing the field via an interface.
+func (v *__AssistantCancelTurnInput) GetTurn_id() string { return v.Turn_id }
+
+// __AssistantChangeStepFilesInput is used internally by genqlient
+type __AssistantChangeStepFilesInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Step            string `json:"step"`
+	Numbers         []int  `json:"numbers"`
+}
+
+// GetPlan_message_id returns __AssistantChangeStepFilesInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepFilesInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetStep returns __AssistantChangeStepFilesInput.Step, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepFilesInput) GetStep() string { return v.Step }
+
+// GetNumbers returns __AssistantChangeStepFilesInput.Numbers, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepFilesInput) GetNumbers() []int { return v.Numbers }
+
+// __AssistantChangeStepModelInput is used internally by genqlient
+type __AssistantChangeStepModelInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Step            string `json:"step"`
+	Model           string `json:"model"`
+}
+
+// GetPlan_message_id returns __AssistantChangeStepModelInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepModelInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetStep returns __AssistantChangeStepModelInput.Step, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepModelInput) GetStep() string { return v.Step }
+
+// GetModel returns __AssistantChangeStepModelInput.Model, and is useful for accessing the field via an interface.
+func (v *__AssistantChangeStepModelInput) GetModel() string { return v.Model }
+
+// __AssistantDeleteScheduleInput is used internally by genqlient
+type __AssistantDeleteScheduleInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __AssistantDeleteScheduleInput.Id, and is useful for accessing the field via an interface.
+func (v *__AssistantDeleteScheduleInput) GetId() string { return v.Id }
+
+// __AssistantEditCheckpointInput is used internally by genqlient
+type __AssistantEditCheckpointInput struct {
+	Plan_message_id        string   `json:"plan_message_id"`
+	Approve                bool     `json:"approve"`
+	Note                   *string  `json:"note"`
+	Approved_keyframe_urls []string `json:"approved_keyframe_urls"`
+}
+
+// GetPlan_message_id returns __AssistantEditCheckpointInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantEditCheckpointInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetApprove returns __AssistantEditCheckpointInput.Approve, and is useful for accessing the field via an interface.
+func (v *__AssistantEditCheckpointInput) GetApprove() bool { return v.Approve }
+
+// GetNote returns __AssistantEditCheckpointInput.Note, and is useful for accessing the field via an interface.
+func (v *__AssistantEditCheckpointInput) GetNote() *string { return v.Note }
+
+// GetApproved_keyframe_urls returns __AssistantEditCheckpointInput.Approved_keyframe_urls, and is useful for accessing the field via an interface.
+func (v *__AssistantEditCheckpointInput) GetApproved_keyframe_urls() []string {
+	return v.Approved_keyframe_urls
+}
+
+// __AssistantEditOverageInput is used internally by genqlient
+type __AssistantEditOverageInput struct {
+	Plan_message_id   string  `json:"plan_message_id"`
+	Request_id        string  `json:"request_id"`
+	Approve           bool    `json:"approve"`
+	Additional_cap_mc *int    `json:"additional_cap_mc"`
+	Note              *string `json:"note"`
+}
+
+// GetPlan_message_id returns __AssistantEditOverageInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantEditOverageInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetRequest_id returns __AssistantEditOverageInput.Request_id, and is useful for accessing the field via an interface.
+func (v *__AssistantEditOverageInput) GetRequest_id() string { return v.Request_id }
+
+// GetApprove returns __AssistantEditOverageInput.Approve, and is useful for accessing the field via an interface.
+func (v *__AssistantEditOverageInput) GetApprove() bool { return v.Approve }
+
+// GetAdditional_cap_mc returns __AssistantEditOverageInput.Additional_cap_mc, and is useful for accessing the field via an interface.
+func (v *__AssistantEditOverageInput) GetAdditional_cap_mc() *int { return v.Additional_cap_mc }
+
+// GetNote returns __AssistantEditOverageInput.Note, and is useful for accessing the field via an interface.
+func (v *__AssistantEditOverageInput) GetNote() *string { return v.Note }
+
+// __AssistantPatchProjectInput is used internally by genqlient
+type __AssistantPatchProjectInput struct {
+	Project_id      string          `json:"project_id"`
+	Ops             json.RawMessage `json:"ops"`
+	Idempotency_key *string         `json:"idempotency_key"`
+}
+
+// GetProject_id returns __AssistantPatchProjectInput.Project_id, and is useful for accessing the field via an interface.
+func (v *__AssistantPatchProjectInput) GetProject_id() string { return v.Project_id }
+
+// GetOps returns __AssistantPatchProjectInput.Ops, and is useful for accessing the field via an interface.
+func (v *__AssistantPatchProjectInput) GetOps() json.RawMessage { return v.Ops }
+
+// GetIdempotency_key returns __AssistantPatchProjectInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__AssistantPatchProjectInput) GetIdempotency_key() *string { return v.Idempotency_key }
+
+// __AssistantPauseScheduleInput is used internally by genqlient
+type __AssistantPauseScheduleInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __AssistantPauseScheduleInput.Id, and is useful for accessing the field via an interface.
+func (v *__AssistantPauseScheduleInput) GetId() string { return v.Id }
+
+// __AssistantRollbackProjectInput is used internally by genqlient
+type __AssistantRollbackProjectInput struct {
+	Project_id      string  `json:"project_id"`
+	Version         int     `json:"version"`
+	Idempotency_key *string `json:"idempotency_key"`
+}
+
+// GetProject_id returns __AssistantRollbackProjectInput.Project_id, and is useful for accessing the field via an interface.
+func (v *__AssistantRollbackProjectInput) GetProject_id() string { return v.Project_id }
+
+// GetVersion returns __AssistantRollbackProjectInput.Version, and is useful for accessing the field via an interface.
+func (v *__AssistantRollbackProjectInput) GetVersion() int { return v.Version }
+
+// GetIdempotency_key returns __AssistantRollbackProjectInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__AssistantRollbackProjectInput) GetIdempotency_key() *string { return v.Idempotency_key }
+
+// __AssistantRunScheduleInput is used internally by genqlient
+type __AssistantRunScheduleInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __AssistantRunScheduleInput.Id, and is useful for accessing the field via an interface.
+func (v *__AssistantRunScheduleInput) GetId() string { return v.Id }
+
+// __AssistantSaveScheduleInput is used internally by genqlient
+type __AssistantSaveScheduleInput struct {
+	Id           *string  `json:"id"`
+	Title        string   `json:"title"`
+	Task         string   `json:"task"`
+	Asset_ids    []string `json:"asset_ids"`
+	Cadence      string   `json:"cadence"`
+	Weekday      *int     `json:"weekday"`
+	Month_day    *int     `json:"month_day"`
+	At_time      string   `json:"at_time"`
+	Timezone     string   `json:"timezone"`
+	Max_run_mc   int      `json:"max_run_mc"`
+	Max_month_mc int      `json:"max_month_mc"`
+}
+
+// GetId returns __AssistantSaveScheduleInput.Id, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetId() *string { return v.Id }
+
+// GetTitle returns __AssistantSaveScheduleInput.Title, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetTitle() string { return v.Title }
+
+// GetTask returns __AssistantSaveScheduleInput.Task, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetTask() string { return v.Task }
+
+// GetAsset_ids returns __AssistantSaveScheduleInput.Asset_ids, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetAsset_ids() []string { return v.Asset_ids }
+
+// GetCadence returns __AssistantSaveScheduleInput.Cadence, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetCadence() string { return v.Cadence }
+
+// GetWeekday returns __AssistantSaveScheduleInput.Weekday, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetWeekday() *int { return v.Weekday }
+
+// GetMonth_day returns __AssistantSaveScheduleInput.Month_day, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetMonth_day() *int { return v.Month_day }
+
+// GetAt_time returns __AssistantSaveScheduleInput.At_time, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetAt_time() string { return v.At_time }
+
+// GetTimezone returns __AssistantSaveScheduleInput.Timezone, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetTimezone() string { return v.Timezone }
+
+// GetMax_run_mc returns __AssistantSaveScheduleInput.Max_run_mc, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetMax_run_mc() int { return v.Max_run_mc }
+
+// GetMax_month_mc returns __AssistantSaveScheduleInput.Max_month_mc, and is useful for accessing the field via an interface.
+func (v *__AssistantSaveScheduleInput) GetMax_month_mc() int { return v.Max_month_mc }
+
+// __AssistantSendMessageInput is used internally by genqlient
+type __AssistantSendMessageInput struct {
+	Conversation_id *string          `json:"conversation_id"`
+	Text            string           `json:"text"`
+	Asset_ids       []string         `json:"asset_ids"`
+	Style_kit_id    *string          `json:"style_kit_id"`
+	References      *json.RawMessage `json:"references"`
+	Idempotency_key string           `json:"idempotency_key"`
+}
+
+// GetConversation_id returns __AssistantSendMessageInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetConversation_id() *string { return v.Conversation_id }
+
+// GetText returns __AssistantSendMessageInput.Text, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetText() string { return v.Text }
+
+// GetAsset_ids returns __AssistantSendMessageInput.Asset_ids, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetAsset_ids() []string { return v.Asset_ids }
+
+// GetStyle_kit_id returns __AssistantSendMessageInput.Style_kit_id, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetStyle_kit_id() *string { return v.Style_kit_id }
+
+// GetReferences returns __AssistantSendMessageInput.References, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetReferences() *json.RawMessage { return v.References }
+
+// GetIdempotency_key returns __AssistantSendMessageInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__AssistantSendMessageInput) GetIdempotency_key() string { return v.Idempotency_key }
+
+// __AssistantSetScheduleStatusInput is used internally by genqlient
+type __AssistantSetScheduleStatusInput struct {
+	Id     string `json:"id"`
+	Status string `json:"status"`
+}
+
+// GetId returns __AssistantSetScheduleStatusInput.Id, and is useful for accessing the field via an interface.
+func (v *__AssistantSetScheduleStatusInput) GetId() string { return v.Id }
+
+// GetStatus returns __AssistantSetScheduleStatusInput.Status, and is useful for accessing the field via an interface.
+func (v *__AssistantSetScheduleStatusInput) GetStatus() string { return v.Status }
+
+// __AssistantStepModelsInput is used internally by genqlient
+type __AssistantStepModelsInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+	Step            string `json:"step"`
+}
+
+// GetPlan_message_id returns __AssistantStepModelsInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantStepModelsInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// GetStep returns __AssistantStepModelsInput.Step, and is useful for accessing the field via an interface.
+func (v *__AssistantStepModelsInput) GetStep() string { return v.Step }
+
+// __AssistantStopPlanInput is used internally by genqlient
+type __AssistantStopPlanInput struct {
+	Plan_message_id string `json:"plan_message_id"`
+}
+
+// GetPlan_message_id returns __AssistantStopPlanInput.Plan_message_id, and is useful for accessing the field via an interface.
+func (v *__AssistantStopPlanInput) GetPlan_message_id() string { return v.Plan_message_id }
+
+// __AssistantTranscribeInput is used internally by genqlient
+type __AssistantTranscribeInput struct {
+	Audio     string `json:"audio"`
+	Mime_type string `json:"mime_type"`
+}
+
+// GetAudio returns __AssistantTranscribeInput.Audio, and is useful for accessing the field via an interface.
+func (v *__AssistantTranscribeInput) GetAudio() string { return v.Audio }
+
+// GetMime_type returns __AssistantTranscribeInput.Mime_type, and is useful for accessing the field via an interface.
+func (v *__AssistantTranscribeInput) GetMime_type() string { return v.Mime_type }
 
 // __CancelMediaImportInput is used internally by genqlient
 type __CancelMediaImportInput struct {
@@ -6564,6 +14181,14 @@ func (v *__ChangePasswordInput) GetCurrent_password() string { return v.Current_
 
 // GetNew_password returns __ChangePasswordInput.New_password, and is useful for accessing the field via an interface.
 func (v *__ChangePasswordInput) GetNew_password() string { return v.New_password }
+
+// __ClearMessageRatingInput is used internally by genqlient
+type __ClearMessageRatingInput struct {
+	Message_id string `json:"message_id"`
+}
+
+// GetMessage_id returns __ClearMessageRatingInput.Message_id, and is useful for accessing the field via an interface.
+func (v *__ClearMessageRatingInput) GetMessage_id() string { return v.Message_id }
 
 // __CompleteMultipartUploadInput is used internally by genqlient
 type __CompleteMultipartUploadInput struct {
@@ -6623,13 +14248,11 @@ func (v *__CreateAuthHandoffCodeInput) GetCode_challenge() string { return v.Cod
 
 // __CreatePaymentInput is used internally by genqlient
 type __CreatePaymentInput struct {
-	Provider          string  `json:"provider"`
-	Attempt_id        string  `json:"attempt_id"`
-	Credit_pack_slug  *string `json:"credit_pack_slug"`
-	Plan_slug         *string `json:"plan_slug"`
-	Currency_id       *string `json:"currency_id"`
-	Country           *string `json:"country"`
-	Recurring_consent *bool   `json:"recurring_consent"`
+	Provider         string  `json:"provider"`
+	Attempt_id       string  `json:"attempt_id"`
+	Credit_pack_slug string  `json:"credit_pack_slug"`
+	Currency_id      *string `json:"currency_id"`
+	Country          *string `json:"country"`
 }
 
 // GetProvider returns __CreatePaymentInput.Provider, and is useful for accessing the field via an interface.
@@ -6639,19 +14262,13 @@ func (v *__CreatePaymentInput) GetProvider() string { return v.Provider }
 func (v *__CreatePaymentInput) GetAttempt_id() string { return v.Attempt_id }
 
 // GetCredit_pack_slug returns __CreatePaymentInput.Credit_pack_slug, and is useful for accessing the field via an interface.
-func (v *__CreatePaymentInput) GetCredit_pack_slug() *string { return v.Credit_pack_slug }
-
-// GetPlan_slug returns __CreatePaymentInput.Plan_slug, and is useful for accessing the field via an interface.
-func (v *__CreatePaymentInput) GetPlan_slug() *string { return v.Plan_slug }
+func (v *__CreatePaymentInput) GetCredit_pack_slug() string { return v.Credit_pack_slug }
 
 // GetCurrency_id returns __CreatePaymentInput.Currency_id, and is useful for accessing the field via an interface.
 func (v *__CreatePaymentInput) GetCurrency_id() *string { return v.Currency_id }
 
 // GetCountry returns __CreatePaymentInput.Country, and is useful for accessing the field via an interface.
 func (v *__CreatePaymentInput) GetCountry() *string { return v.Country }
-
-// GetRecurring_consent returns __CreatePaymentInput.Recurring_consent, and is useful for accessing the field via an interface.
-func (v *__CreatePaymentInput) GetRecurring_consent() *bool { return v.Recurring_consent }
 
 // __CreatePersonalAccessTokenInput is used internally by genqlient
 type __CreatePersonalAccessTokenInput struct {
@@ -6677,6 +14294,14 @@ func (v *__CreatePersonalAccessTokenInput) GetResetPeriod() *string { return v.R
 // GetExpiresInDays returns __CreatePersonalAccessTokenInput.ExpiresInDays, and is useful for accessing the field via an interface.
 func (v *__CreatePersonalAccessTokenInput) GetExpiresInDays() *int { return v.ExpiresInDays }
 
+// __CreateStyleKitInput is used internally by genqlient
+type __CreateStyleKitInput struct {
+	Object Style_kits_insert_input `json:"object"`
+}
+
+// GetObject returns __CreateStyleKitInput.Object, and is useful for accessing the field via an interface.
+func (v *__CreateStyleKitInput) GetObject() Style_kits_insert_input { return v.Object }
+
 // __DeleteAssetActionInput is used internally by genqlient
 type __DeleteAssetActionInput struct {
 	Id string `json:"id"`
@@ -6684,6 +14309,30 @@ type __DeleteAssetActionInput struct {
 
 // GetId returns __DeleteAssetActionInput.Id, and is useful for accessing the field via an interface.
 func (v *__DeleteAssetActionInput) GetId() string { return v.Id }
+
+// __DeleteConversationInput is used internally by genqlient
+type __DeleteConversationInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __DeleteConversationInput.Id, and is useful for accessing the field via an interface.
+func (v *__DeleteConversationInput) GetId() string { return v.Id }
+
+// __DeleteProjectInput is used internally by genqlient
+type __DeleteProjectInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __DeleteProjectInput.Id, and is useful for accessing the field via an interface.
+func (v *__DeleteProjectInput) GetId() string { return v.Id }
+
+// __DeleteStyleKitInput is used internally by genqlient
+type __DeleteStyleKitInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __DeleteStyleKitInput.Id, and is useful for accessing the field via an interface.
+func (v *__DeleteStyleKitInput) GetId() string { return v.Id }
 
 // __DismissAssetImportInput is used internally by genqlient
 type __DismissAssetImportInput struct {
@@ -6721,6 +14370,46 @@ func (v *__ExchangeAuthHandoffCodeInput) GetRedirect_uri() string { return v.Red
 // GetCode_verifier returns __ExchangeAuthHandoffCodeInput.Code_verifier, and is useful for accessing the field via an interface.
 func (v *__ExchangeAuthHandoffCodeInput) GetCode_verifier() string { return v.Code_verifier }
 
+// __ForgetFactInput is used internally by genqlient
+type __ForgetFactInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __ForgetFactInput.Id, and is useful for accessing the field via an interface.
+func (v *__ForgetFactInput) GetId() string { return v.Id }
+
+// __GetAssetTagCountsInput is used internally by genqlient
+type __GetAssetTagCountsInput struct {
+	Where  *Asset_tag_counts_bool_exp `json:"where"`
+	Limit  int                        `json:"limit"`
+	Offset int                        `json:"offset"`
+}
+
+// GetWhere returns __GetAssetTagCountsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagCountsInput) GetWhere() *Asset_tag_counts_bool_exp { return v.Where }
+
+// GetLimit returns __GetAssetTagCountsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagCountsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetAssetTagCountsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagCountsInput) GetOffset() int { return v.Offset }
+
+// __GetAssetTagsInput is used internally by genqlient
+type __GetAssetTagsInput struct {
+	Where  *Asset_tags_bool_exp `json:"where"`
+	Limit  int                  `json:"limit"`
+	Offset int                  `json:"offset"`
+}
+
+// GetWhere returns __GetAssetTagsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagsInput) GetWhere() *Asset_tags_bool_exp { return v.Where }
+
+// GetLimit returns __GetAssetTagsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetAssetTagsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetAssetTagsInput) GetOffset() int { return v.Offset }
+
 // __GetAssetThumbnailInput is used internally by genqlient
 type __GetAssetThumbnailInput struct {
 	Id string `json:"id"`
@@ -6736,6 +14425,58 @@ type __GetAssetThumbnailsByIdsInput struct {
 
 // GetIds returns __GetAssetThumbnailsByIdsInput.Ids, and is useful for accessing the field via an interface.
 func (v *__GetAssetThumbnailsByIdsInput) GetIds() []string { return v.Ids }
+
+// __GetAssistantScheduleOfChatInput is used internally by genqlient
+type __GetAssistantScheduleOfChatInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __GetAssistantScheduleOfChatInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetAssistantScheduleOfChatInput) GetConversation_id() string { return v.Conversation_id }
+
+// __GetAvailableStyleKitsInput is used internally by genqlient
+type __GetAvailableStyleKitsInput struct {
+	Limit  *int `json:"limit"`
+	Offset *int `json:"offset"`
+}
+
+// GetLimit returns __GetAvailableStyleKitsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetAvailableStyleKitsInput) GetLimit() *int { return v.Limit }
+
+// GetOffset returns __GetAvailableStyleKitsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetAvailableStyleKitsInput) GetOffset() *int { return v.Offset }
+
+// __GetChatFileMessagesInput is used internally by genqlient
+type __GetChatFileMessagesInput struct {
+	Conversation_id string              `json:"conversation_id"`
+	Matches         []Messages_bool_exp `json:"matches"`
+	Limit           int                 `json:"limit"`
+}
+
+// GetConversation_id returns __GetChatFileMessagesInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetChatFileMessagesInput) GetConversation_id() string { return v.Conversation_id }
+
+// GetMatches returns __GetChatFileMessagesInput.Matches, and is useful for accessing the field via an interface.
+func (v *__GetChatFileMessagesInput) GetMatches() []Messages_bool_exp { return v.Matches }
+
+// GetLimit returns __GetChatFileMessagesInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetChatFileMessagesInput) GetLimit() int { return v.Limit }
+
+// __GetChatProjectsInput is used internally by genqlient
+type __GetChatProjectsInput struct {
+	Chat_id string `json:"chat_id"`
+}
+
+// GetChat_id returns __GetChatProjectsInput.Chat_id, and is useful for accessing the field via an interface.
+func (v *__GetChatProjectsInput) GetChat_id() string { return v.Chat_id }
+
+// __GetChatRunsInput is used internally by genqlient
+type __GetChatRunsInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __GetChatRunsInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetChatRunsInput) GetConversation_id() string { return v.Conversation_id }
 
 // __GetCheckoutProvidersInput is used internally by genqlient
 type __GetCheckoutProvidersInput struct {
@@ -6753,6 +14494,34 @@ func (v *__GetCheckoutProvidersInput) GetPlatform() string { return v.Platform }
 // GetLocale returns __GetCheckoutProvidersInput.Locale, and is useful for accessing the field via an interface.
 func (v *__GetCheckoutProvidersInput) GetLocale() string { return v.Locale }
 
+// __GetConversationInput is used internally by genqlient
+type __GetConversationInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetConversationInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetConversationInput) GetId() string { return v.Id }
+
+// __GetConversationsInput is used internally by genqlient
+type __GetConversationsInput struct {
+	Limit    int                      `json:"limit"`
+	Offset   int                      `json:"offset"`
+	Where    *Conversations_bool_exp  `json:"where"`
+	Order_by []Conversations_order_by `json:"order_by"`
+}
+
+// GetLimit returns __GetConversationsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetConversationsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetConversationsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetConversationsInput) GetOffset() int { return v.Offset }
+
+// GetWhere returns __GetConversationsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetConversationsInput) GetWhere() *Conversations_bool_exp { return v.Where }
+
+// GetOrder_by returns __GetConversationsInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__GetConversationsInput) GetOrder_by() []Conversations_order_by { return v.Order_by }
+
 // __GetCryptoPaymentCurrenciesInput is used internally by genqlient
 type __GetCryptoPaymentCurrenciesInput struct {
 	Provider string `json:"provider"`
@@ -6761,6 +14530,38 @@ type __GetCryptoPaymentCurrenciesInput struct {
 // GetProvider returns __GetCryptoPaymentCurrenciesInput.Provider, and is useful for accessing the field via an interface.
 func (v *__GetCryptoPaymentCurrenciesInput) GetProvider() string { return v.Provider }
 
+// __GetDashboardRunInput is used internally by genqlient
+type __GetDashboardRunInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetDashboardRunInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetDashboardRunInput) GetId() string { return v.Id }
+
+// __GetDashboardRunsInput is used internally by genqlient
+type __GetDashboardRunsInput struct {
+	Limit  *int                    `json:"limit"`
+	Offset *int                    `json:"offset"`
+	Where  *Pipeline_runs_bool_exp `json:"where"`
+}
+
+// GetLimit returns __GetDashboardRunsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetDashboardRunsInput) GetLimit() *int { return v.Limit }
+
+// GetOffset returns __GetDashboardRunsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetDashboardRunsInput) GetOffset() *int { return v.Offset }
+
+// GetWhere returns __GetDashboardRunsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetDashboardRunsInput) GetWhere() *Pipeline_runs_bool_exp { return v.Where }
+
+// __GetLatestTurnInput is used internally by genqlient
+type __GetLatestTurnInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __GetLatestTurnInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetLatestTurnInput) GetConversation_id() string { return v.Conversation_id }
+
 // __GetLocalizedPricesInput is used internally by genqlient
 type __GetLocalizedPricesInput struct {
 	Country string `json:"country"`
@@ -6768,6 +14569,30 @@ type __GetLocalizedPricesInput struct {
 
 // GetCountry returns __GetLocalizedPricesInput.Country, and is useful for accessing the field via an interface.
 func (v *__GetLocalizedPricesInput) GetCountry() string { return v.Country }
+
+// __GetMessageRatingsInput is used internally by genqlient
+type __GetMessageRatingsInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __GetMessageRatingsInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetMessageRatingsInput) GetConversation_id() string { return v.Conversation_id }
+
+// __GetMessagesInput is used internally by genqlient
+type __GetMessagesInput struct {
+	Conversation_id string `json:"conversation_id"`
+	Before_seq      *int64 `json:"before_seq"`
+	Limit           int    `json:"limit"`
+}
+
+// GetConversation_id returns __GetMessagesInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetMessagesInput) GetConversation_id() string { return v.Conversation_id }
+
+// GetBefore_seq returns __GetMessagesInput.Before_seq, and is useful for accessing the field via an interface.
+func (v *__GetMessagesInput) GetBefore_seq() *int64 { return v.Before_seq }
+
+// GetLimit returns __GetMessagesInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetMessagesInput) GetLimit() int { return v.Limit }
 
 // __GetMyApiKeysInput is used internally by genqlient
 type __GetMyApiKeysInput struct {
@@ -6780,6 +14605,22 @@ func (v *__GetMyApiKeysInput) GetLimit() int { return v.Limit }
 
 // GetOffset returns __GetMyApiKeysInput.Offset, and is useful for accessing the field via an interface.
 func (v *__GetMyApiKeysInput) GetOffset() int { return v.Offset }
+
+// __GetMyStyleKitsInput is used internally by genqlient
+type __GetMyStyleKitsInput struct {
+	Where  *Style_kits_bool_exp `json:"where"`
+	Limit  *int                 `json:"limit"`
+	Offset *int                 `json:"offset"`
+}
+
+// GetWhere returns __GetMyStyleKitsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetMyStyleKitsInput) GetWhere() *Style_kits_bool_exp { return v.Where }
+
+// GetLimit returns __GetMyStyleKitsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetMyStyleKitsInput) GetLimit() *int { return v.Limit }
+
+// GetOffset returns __GetMyStyleKitsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetMyStyleKitsInput) GetOffset() *int { return v.Offset }
 
 // __GetNotificationsInput is used internally by genqlient
 type __GetNotificationsInput struct {
@@ -6877,6 +14718,50 @@ func (v *__GetPipelinesListInput) GetLimit() *int { return v.Limit }
 // GetOffset returns __GetPipelinesListInput.Offset, and is useful for accessing the field via an interface.
 func (v *__GetPipelinesListInput) GetOffset() *int { return v.Offset }
 
+// __GetProjectInput is used internally by genqlient
+type __GetProjectInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetProjectInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetProjectInput) GetId() string { return v.Id }
+
+// __GetSavedFactsInput is used internally by genqlient
+type __GetSavedFactsInput struct {
+	Ids []string `json:"ids"`
+}
+
+// GetIds returns __GetSavedFactsInput.Ids, and is useful for accessing the field via an interface.
+func (v *__GetSavedFactsInput) GetIds() []string { return v.Ids }
+
+// __GetShareInput is used internally by genqlient
+type __GetShareInput struct {
+	Slug string `json:"slug"`
+}
+
+// GetSlug returns __GetShareInput.Slug, and is useful for accessing the field via an interface.
+func (v *__GetShareInput) GetSlug() string { return v.Slug }
+
+// __GetStyleKitByIdInput is used internally by genqlient
+type __GetStyleKitByIdInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetStyleKitByIdInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetStyleKitByIdInput) GetId() string { return v.Id }
+
+// __GetTurnChunksInput is used internally by genqlient
+type __GetTurnChunksInput struct {
+	Turn_id   string `json:"turn_id"`
+	After_seq int    `json:"after_seq"`
+}
+
+// GetTurn_id returns __GetTurnChunksInput.Turn_id, and is useful for accessing the field via an interface.
+func (v *__GetTurnChunksInput) GetTurn_id() string { return v.Turn_id }
+
+// GetAfter_seq returns __GetTurnChunksInput.After_seq, and is useful for accessing the field via an interface.
+func (v *__GetTurnChunksInput) GetAfter_seq() int { return v.After_seq }
+
 // __GetUserAssetsInput is used internally by genqlient
 type __GetUserAssetsInput struct {
 	Where  *Assets_bool_exp `json:"where"`
@@ -6904,6 +14789,30 @@ func (v *__ImportMediaURLInput) GetUrl() string { return v.Url }
 
 // GetTags returns __ImportMediaURLInput.Tags, and is useful for accessing the field via an interface.
 func (v *__ImportMediaURLInput) GetTags() []string { return v.Tags }
+
+// __ImprovePromptInput is used internally by genqlient
+type __ImprovePromptInput struct {
+	Pipeline   string   `json:"pipeline"`
+	Text       string   `json:"text"`
+	Model      *string  `json:"model"`
+	Mode       *string  `json:"mode"`
+	References []string `json:"references"`
+}
+
+// GetPipeline returns __ImprovePromptInput.Pipeline, and is useful for accessing the field via an interface.
+func (v *__ImprovePromptInput) GetPipeline() string { return v.Pipeline }
+
+// GetText returns __ImprovePromptInput.Text, and is useful for accessing the field via an interface.
+func (v *__ImprovePromptInput) GetText() string { return v.Text }
+
+// GetModel returns __ImprovePromptInput.Model, and is useful for accessing the field via an interface.
+func (v *__ImprovePromptInput) GetModel() *string { return v.Model }
+
+// GetMode returns __ImprovePromptInput.Mode, and is useful for accessing the field via an interface.
+func (v *__ImprovePromptInput) GetMode() *string { return v.Mode }
+
+// GetReferences returns __ImprovePromptInput.References, and is useful for accessing the field via an interface.
+func (v *__ImprovePromptInput) GetReferences() []string { return v.References }
 
 // __InitVerificationFlowInput is used internally by genqlient
 type __InitVerificationFlowInput struct {
@@ -6933,6 +14842,14 @@ func (v *__LoginInput) GetPassword() string { return v.Password }
 // GetReferral_code returns __LoginInput.Referral_code, and is useful for accessing the field via an interface.
 func (v *__LoginInput) GetReferral_code() *string { return v.Referral_code }
 
+// __MarkConversationSeenInput is used internally by genqlient
+type __MarkConversationSeenInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __MarkConversationSeenInput.Id, and is useful for accessing the field via an interface.
+func (v *__MarkConversationSeenInput) GetId() string { return v.Id }
+
 // __MarkNotificationReadInput is used internally by genqlient
 type __MarkNotificationReadInput struct {
 	Id string `json:"id"`
@@ -6948,6 +14865,18 @@ type __PipelineModelsInput struct {
 
 // GetSlug returns __PipelineModelsInput.Slug, and is useful for accessing the field via an interface.
 func (v *__PipelineModelsInput) GetSlug() string { return v.Slug }
+
+// __RateMessageInput is used internally by genqlient
+type __RateMessageInput struct {
+	Message_id string `json:"message_id"`
+	Rating     string `json:"rating"`
+}
+
+// GetMessage_id returns __RateMessageInput.Message_id, and is useful for accessing the field via an interface.
+func (v *__RateMessageInput) GetMessage_id() string { return v.Message_id }
+
+// GetRating returns __RateMessageInput.Rating, and is useful for accessing the field via an interface.
+func (v *__RateMessageInput) GetRating() string { return v.Rating }
 
 // __RegisterInput is used internally by genqlient
 type __RegisterInput struct {
@@ -6968,6 +14897,18 @@ func (v *__RegisterInput) GetName() string { return v.Name }
 
 // GetReferral_code returns __RegisterInput.Referral_code, and is useful for accessing the field via an interface.
 func (v *__RegisterInput) GetReferral_code() *string { return v.Referral_code }
+
+// __RenameConversationInput is used internally by genqlient
+type __RenameConversationInput struct {
+	Id    string `json:"id"`
+	Title string `json:"title"`
+}
+
+// GetId returns __RenameConversationInput.Id, and is useful for accessing the field via an interface.
+func (v *__RenameConversationInput) GetId() string { return v.Id }
+
+// GetTitle returns __RenameConversationInput.Title, and is useful for accessing the field via an interface.
+func (v *__RenameConversationInput) GetTitle() string { return v.Title }
 
 // __RequestAvatarUploadInput is used internally by genqlient
 type __RequestAvatarUploadInput struct {
@@ -7057,13 +14998,17 @@ func (v *__RunPipelineInput) GetPipeline_slug() string { return v.Pipeline_slug 
 // GetInput returns __RunPipelineInput.Input, and is useful for accessing the field via an interface.
 func (v *__RunPipelineInput) GetInput() json.RawMessage { return v.Input }
 
-// __ScheduleSubscriptionPlanChangeInput is used internally by genqlient
-type __ScheduleSubscriptionPlanChangeInput struct {
-	Plan_slug string `json:"plan_slug"`
+// __SaveAssistantLimitsInput is used internally by genqlient
+type __SaveAssistantLimitsInput struct {
+	No_ask_mc   int64 `json:"no_ask_mc"`
+	Plan_cap_mc int64 `json:"plan_cap_mc"`
 }
 
-// GetPlan_slug returns __ScheduleSubscriptionPlanChangeInput.Plan_slug, and is useful for accessing the field via an interface.
-func (v *__ScheduleSubscriptionPlanChangeInput) GetPlan_slug() string { return v.Plan_slug }
+// GetNo_ask_mc returns __SaveAssistantLimitsInput.No_ask_mc, and is useful for accessing the field via an interface.
+func (v *__SaveAssistantLimitsInput) GetNo_ask_mc() int64 { return v.No_ask_mc }
+
+// GetPlan_cap_mc returns __SaveAssistantLimitsInput.Plan_cap_mc, and is useful for accessing the field via an interface.
+func (v *__SaveAssistantLimitsInput) GetPlan_cap_mc() int64 { return v.Plan_cap_mc }
 
 // __SearchPipelinesInput is used internally by genqlient
 type __SearchPipelinesInput struct {
@@ -7080,6 +15025,14 @@ func (v *__SearchPipelinesInput) GetOffset() *int { return v.Offset }
 
 // GetSearch returns __SearchPipelinesInput.Search, and is useful for accessing the field via an interface.
 func (v *__SearchPipelinesInput) GetSearch() *string { return v.Search }
+
+// __SetAssistantMemoryInput is used internally by genqlient
+type __SetAssistantMemoryInput struct {
+	Memory_enabled bool `json:"memory_enabled"`
+}
+
+// GetMemory_enabled returns __SetAssistantMemoryInput.Memory_enabled, and is useful for accessing the field via an interface.
+func (v *__SetAssistantMemoryInput) GetMemory_enabled() bool { return v.Memory_enabled }
 
 // __SetRunShareInput is used internally by genqlient
 type __SetRunShareInput struct {
@@ -7113,6 +15066,18 @@ func (v *__SubmitVerificationCodeInput) GetCode() string { return v.Code }
 // GetCsrf_token returns __SubmitVerificationCodeInput.Csrf_token, and is useful for accessing the field via an interface.
 func (v *__SubmitVerificationCodeInput) GetCsrf_token() string { return v.Csrf_token }
 
+// __UndoSavedFactInput is used internally by genqlient
+type __UndoSavedFactInput struct {
+	Id            string `json:"id"`
+	Expected_text string `json:"expected_text"`
+}
+
+// GetId returns __UndoSavedFactInput.Id, and is useful for accessing the field via an interface.
+func (v *__UndoSavedFactInput) GetId() string { return v.Id }
+
+// GetExpected_text returns __UndoSavedFactInput.Expected_text, and is useful for accessing the field via an interface.
+func (v *__UndoSavedFactInput) GetExpected_text() string { return v.Expected_text }
+
 // __UpdateAssetTagsInput is used internally by genqlient
 type __UpdateAssetTagsInput struct {
 	Id   string   `json:"id"`
@@ -7125,6 +15090,18 @@ func (v *__UpdateAssetTagsInput) GetId() string { return v.Id }
 // GetTags returns __UpdateAssetTagsInput.Tags, and is useful for accessing the field via an interface.
 func (v *__UpdateAssetTagsInput) GetTags() []string { return v.Tags }
 
+// __UpdateStyleKitInput is used internally by genqlient
+type __UpdateStyleKitInput struct {
+	Id  string               `json:"id"`
+	Set Style_kits_set_input `json:"set"`
+}
+
+// GetId returns __UpdateStyleKitInput.Id, and is useful for accessing the field via an interface.
+func (v *__UpdateStyleKitInput) GetId() string { return v.Id }
+
+// GetSet returns __UpdateStyleKitInput.Set, and is useful for accessing the field via an interface.
+func (v *__UpdateStyleKitInput) GetSet() Style_kits_set_input { return v.Set }
+
 // __UserAssetImportsInput is used internally by genqlient
 type __UserAssetImportsInput struct {
 	Limit       *int   `json:"limit"`
@@ -7136,6 +15113,66 @@ func (v *__UserAssetImportsInput) GetLimit() *int { return v.Limit }
 
 // GetFailedSince returns __UserAssetImportsInput.FailedSince, and is useful for accessing the field via an interface.
 func (v *__UserAssetImportsInput) GetFailedSince() string { return v.FailedSince }
+
+// __WatchChatPlansInput is used internally by genqlient
+type __WatchChatPlansInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __WatchChatPlansInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__WatchChatPlansInput) GetConversation_id() string { return v.Conversation_id }
+
+// __WatchChatRunsInput is used internally by genqlient
+type __WatchChatRunsInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __WatchChatRunsInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__WatchChatRunsInput) GetConversation_id() string { return v.Conversation_id }
+
+// __WatchConversationInput is used internally by genqlient
+type __WatchConversationInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __WatchConversationInput.Id, and is useful for accessing the field via an interface.
+func (v *__WatchConversationInput) GetId() string { return v.Id }
+
+// __WatchConversationListInput is used internally by genqlient
+type __WatchConversationListInput struct {
+	Limit int `json:"limit"`
+}
+
+// GetLimit returns __WatchConversationListInput.Limit, and is useful for accessing the field via an interface.
+func (v *__WatchConversationListInput) GetLimit() int { return v.Limit }
+
+// __WatchLatestTurnInput is used internally by genqlient
+type __WatchLatestTurnInput struct {
+	Conversation_id string `json:"conversation_id"`
+}
+
+// GetConversation_id returns __WatchLatestTurnInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__WatchLatestTurnInput) GetConversation_id() string { return v.Conversation_id }
+
+// __WatchMessageUpdatesInput is used internally by genqlient
+type __WatchMessageUpdatesInput struct {
+	Ids []string `json:"ids"`
+}
+
+// GetIds returns __WatchMessageUpdatesInput.Ids, and is useful for accessing the field via an interface.
+func (v *__WatchMessageUpdatesInput) GetIds() []string { return v.Ids }
+
+// __WatchMessagesInput is used internally by genqlient
+type __WatchMessagesInput struct {
+	Conversation_id string `json:"conversation_id"`
+	After_seq       int64  `json:"after_seq"`
+}
+
+// GetConversation_id returns __WatchMessagesInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__WatchMessagesInput) GetConversation_id() string { return v.Conversation_id }
+
+// GetAfter_seq returns __WatchMessagesInput.After_seq, and is useful for accessing the field via an interface.
+func (v *__WatchMessagesInput) GetAfter_seq() int64 { return v.After_seq }
 
 // __WatchNotificationsInput is used internally by genqlient
 type __WatchNotificationsInput struct {
@@ -7176,6 +15213,26 @@ func (v *__WatchPipelineRunsBySlugInput) GetLimit() *int { return v.Limit }
 
 // GetOffset returns __WatchPipelineRunsBySlugInput.Offset, and is useful for accessing the field via an interface.
 func (v *__WatchPipelineRunsBySlugInput) GetOffset() *int { return v.Offset }
+
+// __WatchScheduleReviewsInput is used internally by genqlient
+type __WatchScheduleReviewsInput struct {
+	Ids []string `json:"ids"`
+}
+
+// GetIds returns __WatchScheduleReviewsInput.Ids, and is useful for accessing the field via an interface.
+func (v *__WatchScheduleReviewsInput) GetIds() []string { return v.Ids }
+
+// __WatchTurnChunksInput is used internally by genqlient
+type __WatchTurnChunksInput struct {
+	Turn_id   string `json:"turn_id"`
+	After_seq *int   `json:"after_seq"`
+}
+
+// GetTurn_id returns __WatchTurnChunksInput.Turn_id, and is useful for accessing the field via an interface.
+func (v *__WatchTurnChunksInput) GetTurn_id() string { return v.Turn_id }
+
+// GetAfter_seq returns __WatchTurnChunksInput.After_seq, and is useful for accessing the field via an interface.
+func (v *__WatchTurnChunksInput) GetAfter_seq() *int { return v.After_seq }
 
 // The mutation executed by AbortMultipartUpload.
 const AbortMultipartUpload_Operation = `
@@ -7250,6 +15307,44 @@ func AddAffiliateCode(
 	return data_, err_
 }
 
+// The mutation executed by ArchiveConversation.
+const ArchiveConversation_Operation = `
+mutation ArchiveConversation ($id: uuid!, $archived_at: timestamptz) {
+	update_conversations_by_pk(pk_columns: {id:$id}, _set: {archived_at:$archived_at}) {
+		id
+		archived_at
+	}
+}
+`
+
+// archived_at null brings the chat back from the archive.
+func ArchiveConversation(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	archived_at *string,
+) (data_ *ArchiveConversationResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ArchiveConversation",
+		Query:  ArchiveConversation_Operation,
+		Variables: &__ArchiveConversationInput{
+			Id:          id,
+			Archived_at: archived_at,
+		},
+	}
+
+	data_ = &ArchiveConversationResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by AssetImportStatus.
 const AssetImportStatus_Operation = `
 query AssetImportStatus ($id: uuid!) {
@@ -7264,6 +15359,10 @@ query AssetImportStatus ($id: uuid!) {
 		asset_id
 		asset {
 			url
+			type
+			thumbnail_url
+			duration_sec
+			size_bytes
 		}
 		finished_at
 	}
@@ -7287,6 +15386,782 @@ func AssetImportStatus(
 	}
 
 	data_ = &AssetImportStatusResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantAnswerPlan.
+const AssistantAnswerPlan_Operation = `
+mutation AssistantAnswerPlan ($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!) {
+	assistant_answer_plan(plan_message_id: $plan_message_id, approve: $approve, idempotency_key: $idempotency_key) {
+		plan_message_id
+		status
+		price_changed
+	}
+}
+`
+
+// Say yes or no to a plan the assistant proposed (docs/design/assistant-chat.md, 5.4). A yes asks for the price again: at the same price or a lower one the plan runs, and at a higher one nothing runs and the plan
+// shows the new price (price_changed). A no declines it. No turn starts and no model is called.
+func AssistantAnswerPlan(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	approve bool,
+	idempotency_key string,
+) (data_ *AssistantAnswerPlanResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantAnswerPlan",
+		Query:  AssistantAnswerPlan_Operation,
+		Variables: &__AssistantAnswerPlanInput{
+			Plan_message_id: plan_message_id,
+			Approve:         approve,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &AssistantAnswerPlanResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantAnswerPlanRevision.
+const AssistantAnswerPlanRevision_Operation = `
+mutation AssistantAnswerPlanRevision ($plan_message_id: uuid!, $approve: Boolean!, $idempotency_key: String!, $plan_revision: String!) {
+	assistant_answer_plan(plan_message_id: $plan_message_id, approve: $approve, idempotency_key: $idempotency_key, plan_revision: $plan_revision) {
+		plan_message_id
+		status
+		price_changed
+	}
+}
+`
+
+func AssistantAnswerPlanRevision(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	approve bool,
+	idempotency_key string,
+	plan_revision string,
+) (data_ *AssistantAnswerPlanRevisionResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantAnswerPlanRevision",
+		Query:  AssistantAnswerPlanRevision_Operation,
+		Variables: &__AssistantAnswerPlanRevisionInput{
+			Plan_message_id: plan_message_id,
+			Approve:         approve,
+			Idempotency_key: idempotency_key,
+			Plan_revision:   plan_revision,
+		},
+	}
+
+	data_ = &AssistantAnswerPlanRevisionResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantAnswerSchedule.
+const AssistantAnswerSchedule_Operation = `
+mutation AssistantAnswerSchedule ($message_id: uuid!, $approve: Boolean!) {
+	assistant_answer_schedule(message_id: $message_id, approve: $approve) {
+		message_id
+		status
+		schedule_id
+	}
+}
+`
+
+func AssistantAnswerSchedule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	message_id string,
+	approve bool,
+) (data_ *AssistantAnswerScheduleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantAnswerSchedule",
+		Query:  AssistantAnswerSchedule_Operation,
+		Variables: &__AssistantAnswerScheduleInput{
+			Message_id: message_id,
+			Approve:    approve,
+		},
+	}
+
+	data_ = &AssistantAnswerScheduleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantCancelTurn.
+const AssistantCancelTurn_Operation = `
+mutation AssistantCancelTurn ($turn_id: uuid!) {
+	assistant_cancel_turn(turn_id: $turn_id) {
+		success
+	}
+}
+`
+
+func AssistantCancelTurn(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	turn_id string,
+) (data_ *AssistantCancelTurnResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantCancelTurn",
+		Query:  AssistantCancelTurn_Operation,
+		Variables: &__AssistantCancelTurnInput{
+			Turn_id: turn_id,
+		},
+	}
+
+	data_ = &AssistantCancelTurnResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantChangeStepFiles.
+const AssistantChangeStepFiles_Operation = `
+mutation AssistantChangeStepFiles ($plan_message_id: uuid!, $step: String!, $numbers: [Int!]!) {
+	assistant_change_step_files(plan_message_id: $plan_message_id, step: $step, numbers: $numbers) {
+		status
+	}
+}
+`
+
+// Other files of the chat for one step of a plan that waits for a yes: the numbers of the files, in the order the step takes them. The step is priced again and the plan message is written again, so the chat
+// draws the new price from the message it already watches.
+func AssistantChangeStepFiles(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	step string,
+	numbers []int,
+) (data_ *AssistantChangeStepFilesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantChangeStepFiles",
+		Query:  AssistantChangeStepFiles_Operation,
+		Variables: &__AssistantChangeStepFilesInput{
+			Plan_message_id: plan_message_id,
+			Step:            step,
+			Numbers:         numbers,
+		},
+	}
+
+	data_ = &AssistantChangeStepFilesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantChangeStepModel.
+const AssistantChangeStepModel_Operation = `
+mutation AssistantChangeStepModel ($plan_message_id: uuid!, $step: String!, $model: String!) {
+	assistant_change_step_model(plan_message_id: $plan_message_id, step: $step, model: $model) {
+		plan_message_id
+		status
+	}
+}
+`
+
+func AssistantChangeStepModel(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	step string,
+	model string,
+) (data_ *AssistantChangeStepModelResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantChangeStepModel",
+		Query:  AssistantChangeStepModel_Operation,
+		Variables: &__AssistantChangeStepModelInput{
+			Plan_message_id: plan_message_id,
+			Step:            step,
+			Model:           model,
+		},
+	}
+
+	data_ = &AssistantChangeStepModelResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantDeleteSchedule.
+const AssistantDeleteSchedule_Operation = `
+mutation AssistantDeleteSchedule ($id: uuid!) {
+	delete_assistant_schedules_by_pk(id: $id) {
+		id
+	}
+}
+`
+
+// Deleting a task is the table's own delete, under the person's own row permission (AGENTS.md, Hasura-first): no action stands behind it.
+func AssistantDeleteSchedule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *AssistantDeleteScheduleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantDeleteSchedule",
+		Query:  AssistantDeleteSchedule_Operation,
+		Variables: &__AssistantDeleteScheduleInput{
+			Id: id,
+		},
+	}
+
+	data_ = &AssistantDeleteScheduleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantEditCheckpoint.
+const AssistantEditCheckpoint_Operation = `
+mutation AssistantEditCheckpoint ($plan_message_id: uuid!, $approve: Boolean!, $note: String, $approved_keyframe_urls: [String!]) {
+	assistant_edit_checkpoint(plan_message_id: $plan_message_id, approve: $approve, note: $note, approved_keyframe_urls: $approved_keyframe_urls) {
+		plan_message_id
+		status
+	}
+}
+`
+
+func AssistantEditCheckpoint(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	approve bool,
+	note *string,
+	approved_keyframe_urls []string,
+) (data_ *AssistantEditCheckpointResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantEditCheckpoint",
+		Query:  AssistantEditCheckpoint_Operation,
+		Variables: &__AssistantEditCheckpointInput{
+			Plan_message_id:        plan_message_id,
+			Approve:                approve,
+			Note:                   note,
+			Approved_keyframe_urls: approved_keyframe_urls,
+		},
+	}
+
+	data_ = &AssistantEditCheckpointResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantEditOverage.
+const AssistantEditOverage_Operation = `
+mutation AssistantEditOverage ($plan_message_id: uuid!, $request_id: String!, $approve: Boolean!, $additional_cap_mc: Int, $note: String) {
+	assistant_edit_overage(plan_message_id: $plan_message_id, request_id: $request_id, approve: $approve, additional_cap_mc: $additional_cap_mc, note: $note) {
+		plan_message_id
+		status
+	}
+}
+`
+
+func AssistantEditOverage(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	request_id string,
+	approve bool,
+	additional_cap_mc *int,
+	note *string,
+) (data_ *AssistantEditOverageResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantEditOverage",
+		Query:  AssistantEditOverage_Operation,
+		Variables: &__AssistantEditOverageInput{
+			Plan_message_id:   plan_message_id,
+			Request_id:        request_id,
+			Approve:           approve,
+			Additional_cap_mc: additional_cap_mc,
+			Note:              note,
+		},
+	}
+
+	data_ = &AssistantEditOverageResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantPatchProject.
+const AssistantPatchProject_Operation = `
+mutation AssistantPatchProject ($project_id: uuid!, $ops: jsonb!, $idempotency_key: String) {
+	assistant_patch_project(project_id: $project_id, ops: $ops, idempotency_key: $idempotency_key) {
+		run_id
+		project_id
+		audio_only
+		status
+	}
+}
+`
+
+func AssistantPatchProject(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	project_id string,
+	ops json.RawMessage,
+	idempotency_key *string,
+) (data_ *AssistantPatchProjectResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantPatchProject",
+		Query:  AssistantPatchProject_Operation,
+		Variables: &__AssistantPatchProjectInput{
+			Project_id:      project_id,
+			Ops:             ops,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &AssistantPatchProjectResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantPauseSchedule.
+const AssistantPauseSchedule_Operation = `
+mutation AssistantPauseSchedule ($id: uuid!) {
+	update_assistant_schedules_by_pk(pk_columns: {id:$id}, _set: {status:"paused",paused_reason:"person",next_run_at:null}) {
+		id
+		status
+	}
+}
+`
+
+// Pausing a task is the table's own update, under the person's own row permission (AGENTS.md, Hasura-first): no action stands behind it.
+func AssistantPauseSchedule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *AssistantPauseScheduleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantPauseSchedule",
+		Query:  AssistantPauseSchedule_Operation,
+		Variables: &__AssistantPauseScheduleInput{
+			Id: id,
+		},
+	}
+
+	data_ = &AssistantPauseScheduleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantRollbackProject.
+const AssistantRollbackProject_Operation = `
+mutation AssistantRollbackProject ($project_id: uuid!, $version: Int!, $idempotency_key: String) {
+	assistant_rollback_project(project_id: $project_id, version: $version, idempotency_key: $idempotency_key) {
+		run_id
+		project_id
+		version
+		status
+	}
+}
+`
+
+func AssistantRollbackProject(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	project_id string,
+	version int,
+	idempotency_key *string,
+) (data_ *AssistantRollbackProjectResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantRollbackProject",
+		Query:  AssistantRollbackProject_Operation,
+		Variables: &__AssistantRollbackProjectInput{
+			Project_id:      project_id,
+			Version:         version,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &AssistantRollbackProjectResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantRunSchedule.
+const AssistantRunSchedule_Operation = `
+mutation AssistantRunSchedule ($id: uuid!) {
+	assistant_run_schedule(id: $id) {
+		conversation_id
+		turn_id
+	}
+}
+`
+
+func AssistantRunSchedule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *AssistantRunScheduleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantRunSchedule",
+		Query:  AssistantRunSchedule_Operation,
+		Variables: &__AssistantRunScheduleInput{
+			Id: id,
+		},
+	}
+
+	data_ = &AssistantRunScheduleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantSaveSchedule.
+const AssistantSaveSchedule_Operation = `
+mutation AssistantSaveSchedule ($id: uuid, $title: String!, $task: String!, $asset_ids: [uuid!], $cadence: String!, $weekday: Int, $month_day: Int, $at_time: String!, $timezone: String!, $max_run_mc: Int!, $max_month_mc: Int!) {
+	assistant_save_schedule(id: $id, title: $title, task: $task, asset_ids: $asset_ids, cadence: $cadence, weekday: $weekday, month_day: $month_day, at_time: $at_time, timezone: $timezone, max_run_mc: $max_run_mc, max_month_mc: $max_month_mc) {
+		id
+		status
+		next_run_at
+	}
+}
+`
+
+func AssistantSaveSchedule(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id *string,
+	title string,
+	task string,
+	asset_ids []string,
+	cadence string,
+	weekday *int,
+	month_day *int,
+	at_time string,
+	timezone string,
+	max_run_mc int,
+	max_month_mc int,
+) (data_ *AssistantSaveScheduleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantSaveSchedule",
+		Query:  AssistantSaveSchedule_Operation,
+		Variables: &__AssistantSaveScheduleInput{
+			Id:           id,
+			Title:        title,
+			Task:         task,
+			Asset_ids:    asset_ids,
+			Cadence:      cadence,
+			Weekday:      weekday,
+			Month_day:    month_day,
+			At_time:      at_time,
+			Timezone:     timezone,
+			Max_run_mc:   max_run_mc,
+			Max_month_mc: max_month_mc,
+		},
+	}
+
+	data_ = &AssistantSaveScheduleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantSendMessage.
+const AssistantSendMessage_Operation = `
+mutation AssistantSendMessage ($conversation_id: uuid, $text: String!, $asset_ids: [uuid!], $style_kit_id: uuid, $references: jsonb, $idempotency_key: String!) {
+	assistant_send_message(conversation_id: $conversation_id, text: $text, asset_ids: $asset_ids, style_kit_id: $style_kit_id, references: $references, idempotency_key: $idempotency_key) {
+		conversation_id
+		message_id
+		turn_id
+	}
+}
+`
+
+func AssistantSendMessage(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id *string,
+	text string,
+	asset_ids []string,
+	style_kit_id *string,
+	references *json.RawMessage,
+	idempotency_key string,
+) (data_ *AssistantSendMessageResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantSendMessage",
+		Query:  AssistantSendMessage_Operation,
+		Variables: &__AssistantSendMessageInput{
+			Conversation_id: conversation_id,
+			Text:            text,
+			Asset_ids:       asset_ids,
+			Style_kit_id:    style_kit_id,
+			References:      references,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &AssistantSendMessageResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantSetScheduleStatus.
+const AssistantSetScheduleStatus_Operation = `
+mutation AssistantSetScheduleStatus ($id: uuid!, $status: String!) {
+	assistant_set_schedule_status(id: $id, status: $status) {
+		id
+		status
+		next_run_at
+	}
+}
+`
+
+func AssistantSetScheduleStatus(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	status string,
+) (data_ *AssistantSetScheduleStatusResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantSetScheduleStatus",
+		Query:  AssistantSetScheduleStatus_Operation,
+		Variables: &__AssistantSetScheduleStatusInput{
+			Id:     id,
+			Status: status,
+		},
+	}
+
+	data_ = &AssistantSetScheduleStatusResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by AssistantStepModels.
+const AssistantStepModels_Operation = `
+query AssistantStepModels ($plan_message_id: uuid!, $step: String!) {
+	assistant_step_models(plan_message_id: $plan_message_id, step: $step) {
+		plan_message_id
+		step
+		pipeline
+		current_model
+		routed_model
+		routed_model_label
+		group_size
+		options {
+			slug
+			label
+			provider
+			description
+			is_auto
+			routed_model
+			routed_model_label
+			estimate_mc
+			ceiling_mc
+			partial
+			compatible
+			incompatible_reason
+			may_refuse
+			over_plan_limit
+		}
+	}
+}
+`
+
+func AssistantStepModels(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+	step string,
+) (data_ *AssistantStepModelsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantStepModels",
+		Query:  AssistantStepModels_Operation,
+		Variables: &__AssistantStepModelsInput{
+			Plan_message_id: plan_message_id,
+			Step:            step,
+		},
+	}
+
+	data_ = &AssistantStepModelsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantStopPlan.
+const AssistantStopPlan_Operation = `
+mutation AssistantStopPlan ($plan_message_id: uuid!) {
+	assistant_stop_plan(plan_message_id: $plan_message_id) {
+		status
+	}
+}
+`
+
+func AssistantStopPlan(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	plan_message_id string,
+) (data_ *AssistantStopPlanResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantStopPlan",
+		Query:  AssistantStopPlan_Operation,
+		Variables: &__AssistantStopPlanInput{
+			Plan_message_id: plan_message_id,
+		},
+	}
+
+	data_ = &AssistantStopPlanResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by AssistantTranscribe.
+const AssistantTranscribe_Operation = `
+mutation AssistantTranscribe ($audio: String!, $mime_type: String!) {
+	assistant_transcribe(audio: $audio, mime_type: $mime_type) {
+		text
+	}
+}
+`
+
+// Dictation: a recording of the person's voice (base64, up to 3 MB: about 60 seconds of WebM or MP4) becomes the words they said. The recording is read and forgotten; the words are for the box.
+func AssistantTranscribe(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	audio string,
+	mime_type string,
+) (data_ *AssistantTranscribeResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "AssistantTranscribe",
+		Query:  AssistantTranscribe_Operation,
+		Variables: &__AssistantTranscribeInput{
+			Audio:     audio,
+			Mime_type: mime_type,
+		},
+	}
+
+	data_ = &AssistantTranscribeResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -7400,69 +16275,6 @@ func CancelPipelineRun(
 	return data_, err_
 }
 
-// The mutation executed by CancelSubscription.
-const CancelSubscription_Operation = `
-mutation CancelSubscription {
-	cancel_subscription {
-		success
-		message
-		cancel_at_period_end
-	}
-}
-`
-
-func CancelSubscription(
-	ctx_ context.Context,
-	client_ graphql.Client,
-) (data_ *CancelSubscriptionResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "CancelSubscription",
-		Query:  CancelSubscription_Operation,
-	}
-
-	data_ = &CancelSubscriptionResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
-// The mutation executed by CancelSubscriptionPlanChange.
-const CancelSubscriptionPlanChange_Operation = `
-mutation CancelSubscriptionPlanChange {
-	cancel_subscription_plan_change {
-		success
-		cancelled
-	}
-}
-`
-
-func CancelSubscriptionPlanChange(
-	ctx_ context.Context,
-	client_ graphql.Client,
-) (data_ *CancelSubscriptionPlanChangeResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "CancelSubscriptionPlanChange",
-		Query:  CancelSubscriptionPlanChange_Operation,
-	}
-
-	data_ = &CancelSubscriptionPlanChangeResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
 // The mutation executed by ChangeAvatar.
 const ChangeAvatar_Operation = `
 mutation ChangeAvatar ($avatar_url: String!) {
@@ -7561,6 +16373,40 @@ func ChangePassword(
 	}
 
 	data_ = &ChangePasswordResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by ClearMessageRating.
+const ClearMessageRating_Operation = `
+mutation ClearMessageRating ($message_id: uuid!) {
+	delete_message_ratings(where: {message_id:{_eq:$message_id}}) {
+		affected_rows
+	}
+}
+`
+
+func ClearMessageRating(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	message_id string,
+) (data_ *ClearMessageRatingResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ClearMessageRating",
+		Query:  ClearMessageRating_Operation,
+		Variables: &__ClearMessageRatingInput{
+			Message_id: message_id,
+		},
+	}
+
+	data_ = &ClearMessageRatingResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -7733,8 +16579,8 @@ func CreateAuthHandoffCode(
 
 // The mutation executed by CreatePayment.
 const CreatePayment_Operation = `
-mutation CreatePayment ($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String, $plan_slug: String, $currency_id: String, $country: String, $recurring_consent: Boolean) {
-	create_payment(provider: $provider, attempt_id: $attempt_id, credit_pack_slug: $credit_pack_slug, plan_slug: $plan_slug, currency_id: $currency_id, country: $country, recurring_consent: $recurring_consent) {
+mutation CreatePayment ($provider: String!, $attempt_id: uuid!, $credit_pack_slug: String!, $currency_id: String, $country: String) {
+	create_payment(provider: $provider, attempt_id: $attempt_id, credit_pack_slug: $credit_pack_slug, currency_id: $currency_id, country: $country) {
 		success
 		payment_id
 		deposit_address
@@ -7770,23 +16616,19 @@ func CreatePayment(
 	client_ graphql.Client,
 	provider string,
 	attempt_id string,
-	credit_pack_slug *string,
-	plan_slug *string,
+	credit_pack_slug string,
 	currency_id *string,
 	country *string,
-	recurring_consent *bool,
 ) (data_ *CreatePaymentResponse, err_ error) {
 	req_ := &graphql.Request{
 		OpName: "CreatePayment",
 		Query:  CreatePayment_Operation,
 		Variables: &__CreatePaymentInput{
-			Provider:          provider,
-			Attempt_id:        attempt_id,
-			Credit_pack_slug:  credit_pack_slug,
-			Plan_slug:         plan_slug,
-			Currency_id:       currency_id,
-			Country:           country,
-			Recurring_consent: recurring_consent,
+			Provider:         provider,
+			Attempt_id:       attempt_id,
+			Credit_pack_slug: credit_pack_slug,
+			Currency_id:      currency_id,
+			Country:          country,
 		},
 	}
 
@@ -7848,6 +16690,61 @@ func CreatePersonalAccessToken(
 	return data_, err_
 }
 
+// The mutation executed by CreateStyleKit.
+const CreateStyleKit_Operation = `
+mutation CreateStyleKit ($object: style_kits_insert_input!) {
+	insert_style_kits_one(object: $object) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		style_markdown
+		reference_asset_ids
+		source_project_id
+		is_builtin
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		sort_order
+		created_at
+		updated_at
+	}
+}
+`
+
+func CreateStyleKit(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	object Style_kits_insert_input,
+) (data_ *CreateStyleKitResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "CreateStyleKit",
+		Query:  CreateStyleKit_Operation,
+		Variables: &__CreateStyleKitInput{
+			Object: object,
+		},
+	}
+
+	data_ = &CreateStyleKitResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by DeleteAssetAction.
 const DeleteAssetAction_Operation = `
 mutation DeleteAssetAction ($id: uuid!) {
@@ -7871,6 +16768,110 @@ func DeleteAssetAction(
 	}
 
 	data_ = &DeleteAssetActionResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by DeleteConversation.
+const DeleteConversation_Operation = `
+mutation DeleteConversation ($id: uuid!) {
+	delete_conversations_by_pk(id: $id) {
+		id
+	}
+}
+`
+
+func DeleteConversation(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *DeleteConversationResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "DeleteConversation",
+		Query:  DeleteConversation_Operation,
+		Variables: &__DeleteConversationInput{
+			Id: id,
+		},
+	}
+
+	data_ = &DeleteConversationResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by DeleteProject.
+const DeleteProject_Operation = `
+mutation DeleteProject ($id: uuid!) {
+	delete_projects_by_pk(id: $id) {
+		id
+	}
+}
+`
+
+// Deleting a project is the table's own delete, under the person's own row permission (AGENTS.md, Hasura-first): its folder is emptied
+// after the row goes, and the videos it made stay in the library.
+func DeleteProject(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *DeleteProjectResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "DeleteProject",
+		Query:  DeleteProject_Operation,
+		Variables: &__DeleteProjectInput{
+			Id: id,
+		},
+	}
+
+	data_ = &DeleteProjectResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by DeleteStyleKit.
+const DeleteStyleKit_Operation = `
+mutation DeleteStyleKit ($id: uuid!) {
+	delete_style_kits_by_pk(id: $id) {
+		id
+	}
+}
+`
+
+func DeleteStyleKit(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *DeleteStyleKitResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "DeleteStyleKit",
+		Query:  DeleteStyleKit_Operation,
+		Variables: &__DeleteStyleKitInput{
+			Id: id,
+		},
+	}
+
+	data_ = &DeleteStyleKitResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -7957,6 +16958,9 @@ query EstimatePipelineCost ($pipeline_slug: String!, $input: jsonb!) {
 		reservation_mc
 		estimated_mc
 		is_metered
+		estimate_is_partial
+		ceiling_mc
+		length_unknown
 		routed_model
 		routed_reason_code
 		routed_reason_params
@@ -7969,7 +16973,15 @@ query EstimatePipelineCost ($pipeline_slug: String!, $input: jsonb!) {
 // EstimatePipelineCost — read-only cost preview. Server applies the same
 // math handleRunPipeline uses to size the reservation; for metered
 // pipelines (Seedance) also returns the buffer-free estimated_mc so
-// clients can show "reserved up to X / charged ~Y" UIs accurately.
+// clients can show "reserved up to X / charged ~Y" UIs accurately. When
+// estimate_is_partial is true, Y is what a run usually costs and not a full
+// quote: a run that needs more work costs more, up to X.
+// ceiling_mc is set for a run that holds its credits step by step: X is then
+// what it holds to start, Y what a whole run usually costs, and ceiling_mc the
+// most it can hold in total. It stops when the credits run out and keeps what
+// it finished.
+// length_unknown is true when the price goes by the length of a file the input
+// does not name yet: the figures are then those of the longest file.
 func EstimatePipelineCost(
 	ctx_ context.Context,
 	client_ graphql.Client,
@@ -8036,10 +17048,75 @@ func ExchangeAuthHandoffCode(
 	return data_, err_
 }
 
+// The mutation executed by ForgetAllFacts.
+const ForgetAllFacts_Operation = `
+mutation ForgetAllFacts {
+	delete_assistant_memory(where: {}) {
+		affected_rows
+	}
+}
+`
+
+func ForgetAllFacts(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *ForgetAllFactsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ForgetAllFacts",
+		Query:  ForgetAllFacts_Operation,
+	}
+
+	data_ = &ForgetAllFactsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by ForgetFact.
+const ForgetFact_Operation = `
+mutation ForgetFact ($id: uuid!) {
+	delete_assistant_memory(where: {id:{_eq:$id}}) {
+		affected_rows
+	}
+}
+`
+
+// A fact is deleted by its owner, one or all of them. Saving one is the assistant's, through the API.
+func ForgetFact(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *ForgetFactResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ForgetFact",
+		Query:  ForgetFact_Operation,
+		Variables: &__ForgetFactInput{
+			Id: id,
+		},
+	}
+
+	data_ = &ForgetFactResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetActivePipelineRuns.
 const GetActivePipelineRuns_Operation = `
 query GetActivePipelineRuns {
-	pipeline_runs(where: {status:{_in:["pending","running"]}}, order_by: {created_at:desc}, limit: 10) {
+	pipeline_runs(where: {status:{_in:["pending","running"]},internal:{_eq:false}}, order_by: {created_at:desc}, limit: 10) {
 		id
 		status
 		created_at
@@ -8049,7 +17126,7 @@ query GetActivePipelineRuns {
 			cancellable
 		}
 	}
-	active_count: pipeline_runs_aggregate(where: {status:{_in:["pending","running"]}}) {
+	active_count: pipeline_runs_aggregate(where: {status:{_in:["pending","running"]},internal:{_eq:false}}) {
 		aggregate {
 			count
 		}
@@ -8067,6 +17144,130 @@ func GetActivePipelineRuns(
 	}
 
 	data_ = &GetActivePipelineRunsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAffiliateTerms.
+const GetAffiliateTerms_Operation = `
+query GetAffiliateTerms {
+	affiliate_terms_by_pk(slug: "standard") {
+		commission_percent
+	}
+}
+`
+
+// The standard rate of the affiliate program, in percent of the price of every
+// pack a referred person buys. An affiliate's own rate is their commission_percent.
+func GetAffiliateTerms(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetAffiliateTermsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAffiliateTerms",
+		Query:  GetAffiliateTerms_Operation,
+	}
+
+	data_ = &GetAffiliateTermsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAssetTagCounts.
+const GetAssetTagCounts_Operation = `
+query GetAssetTagCounts ($where: asset_tag_counts_bool_exp = {}, $limit: Int!, $offset: Int!) {
+	asset_tag_counts(where: $where, order_by: [{asset_count:desc},{tag:asc},{type:asc}], limit: $limit, offset: $offset) {
+		tag
+		type
+		asset_count
+	}
+	asset_tag_counts_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+// How many assets in the caller's library carry each tag, most used first, with
+// a total for the same type and search filters. A tag has one row per media type.
+func GetAssetTagCounts(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where *Asset_tag_counts_bool_exp,
+	limit int,
+	offset int,
+) (data_ *GetAssetTagCountsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAssetTagCounts",
+		Query:  GetAssetTagCounts_Operation,
+		Variables: &__GetAssetTagCountsInput{
+			Where:  where,
+			Limit:  limit,
+			Offset: offset,
+		},
+	}
+
+	data_ = &GetAssetTagCountsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAssetTags.
+const GetAssetTags_Operation = `
+query GetAssetTags ($where: asset_tags_bool_exp = {}, $limit: Int!, $offset: Int!) {
+	asset_tags(where: $where, distinct_on: tag, order_by: {tag:asc}, limit: $limit, offset: $offset) {
+		tag
+	}
+	asset_tags_aggregate(where: $where) {
+		aggregate {
+			count(columns: tag, distinct: true)
+		}
+	}
+}
+`
+
+// Unique tags in the caller's library, with a total for the same type and search
+// filters. Page through this collection to discover tags beyond recent assets.
+func GetAssetTags(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where *Asset_tags_bool_exp,
+	limit int,
+	offset int,
+) (data_ *GetAssetTagsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAssetTags",
+		Query:  GetAssetTags_Operation,
+		Variables: &__GetAssetTagsInput{
+			Where:  where,
+			Limit:  limit,
+			Offset: offset,
+		},
+	}
+
+	data_ = &GetAssetTagsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8154,6 +17355,429 @@ func GetAssetThumbnailsByIds(
 	return data_, err_
 }
 
+// The query executed by GetAssistantScheduleOfChat.
+const GetAssistantScheduleOfChat_Operation = `
+query GetAssistantScheduleOfChat ($conversation_id: uuid!) {
+	assistant_schedules(where: {conversation_id:{_eq:$conversation_id}}, limit: 1) {
+		... AssistantScheduleRow
+	}
+}
+fragment AssistantScheduleRow on assistant_schedules {
+	id
+	conversation_id
+	title
+	task
+	asset_ids
+	cadence
+	weekday
+	month_day
+	at_time
+	timezone
+	max_run_mc
+	max_month_mc
+	status
+	paused_reason
+	next_run_at
+	last_run_at
+	month_spent_mc
+	last_status
+}
+`
+
+func GetAssistantScheduleOfChat(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+) (data_ *GetAssistantScheduleOfChatResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAssistantScheduleOfChat",
+		Query:  GetAssistantScheduleOfChat_Operation,
+		Variables: &__GetAssistantScheduleOfChatInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	data_ = &GetAssistantScheduleOfChatResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAssistantSchedules.
+const GetAssistantSchedules_Operation = `
+query GetAssistantSchedules {
+	assistant_schedules(order_by: [{created_at:asc}]) {
+		... AssistantScheduleRow
+	}
+}
+fragment AssistantScheduleRow on assistant_schedules {
+	id
+	conversation_id
+	title
+	task
+	asset_ids
+	cadence
+	weekday
+	month_day
+	at_time
+	timezone
+	max_run_mc
+	max_month_mc
+	status
+	paused_reason
+	next_run_at
+	last_run_at
+	month_spent_mc
+	last_status
+}
+`
+
+func GetAssistantSchedules(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetAssistantSchedulesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAssistantSchedules",
+		Query:  GetAssistantSchedules_Operation,
+	}
+
+	data_ = &GetAssistantSchedulesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAssistantSettings.
+const GetAssistantSettings_Operation = `
+query GetAssistantSettings {
+	assistant_settings {
+		memory_enabled
+		no_ask_mc
+		plan_cap_mc
+	}
+	assistant_memory(order_by: [{created_at:desc},{id:asc}]) {
+		id
+		text
+		created_at
+	}
+	schedules: assistant_schedules_aggregate {
+		aggregate {
+			count
+		}
+	}
+	paused_schedules: assistant_schedules_aggregate(where: {status:{_eq:"paused"}}) {
+		aggregate {
+			count
+		}
+	}
+	next_schedule: assistant_schedules(where: {status:{_eq:"active"}}, order_by: [{next_run_at:asc}], limit: 1) {
+		next_run_at
+		timezone
+	}
+}
+`
+
+// The page of the assistant's settings (docs/design/assistant-chat.md, 8 and D7): the person's limits and the facts the assistant remembers. A person who has not saved has no row, and has the defaults
+// (the table's own, which a turn is started with when there is no row).
+func GetAssistantSettings(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetAssistantSettingsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAssistantSettings",
+		Query:  GetAssistantSettings_Operation,
+	}
+
+	data_ = &GetAssistantSettingsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetAvailableStyleKits.
+const GetAvailableStyleKits_Operation = `
+query GetAvailableStyleKits ($limit: Int = 50, $offset: Int = 0) {
+	style_kits(order_by: [{is_builtin:desc},{sort_order:asc},{updated_at:desc}], limit: $limit, offset: $offset) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		style_markdown
+		reference_asset_ids
+		source_project_id
+		is_builtin
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		sort_order
+		created_at
+		updated_at
+	}
+}
+`
+
+func GetAvailableStyleKits(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	limit *int,
+	offset *int,
+) (data_ *GetAvailableStyleKitsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetAvailableStyleKits",
+		Query:  GetAvailableStyleKits_Operation,
+		Variables: &__GetAvailableStyleKitsInput{
+			Limit:  limit,
+			Offset: offset,
+		},
+	}
+
+	data_ = &GetAvailableStyleKitsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetBuiltinStylePresets.
+const GetBuiltinStylePresets_Operation = `
+query GetBuiltinStylePresets {
+	style_kits(where: {is_builtin:{_eq:true}}, order_by: [{sort_order:asc}]) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		is_builtin
+		sort_order
+	}
+}
+`
+
+func GetBuiltinStylePresets(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetBuiltinStylePresetsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetBuiltinStylePresets",
+		Query:  GetBuiltinStylePresets_Operation,
+	}
+
+	data_ = &GetBuiltinStylePresetsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetChatFileMessages.
+const GetChatFileMessages_Operation = `
+query GetChatFileMessages ($conversation_id: uuid!, $matches: [messages_bool_exp!]!, $limit: Int!) {
+	messages(where: {conversation_id:{_eq:$conversation_id},role:{_eq:"user"},_or:$matches}, order_by: [{seq:asc}], limit: $limit) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// A question may name files from messages outside the loaded history page.
+// Each match names one canonical file number; callers supply at most 20.
+func GetChatFileMessages(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+	matches []Messages_bool_exp,
+	limit int,
+) (data_ *GetChatFileMessagesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetChatFileMessages",
+		Query:  GetChatFileMessages_Operation,
+		Variables: &__GetChatFileMessagesInput{
+			Conversation_id: conversation_id,
+			Matches:         matches,
+			Limit:           limit,
+		},
+	}
+
+	data_ = &GetChatFileMessagesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetChatProjects.
+const GetChatProjects_Operation = `
+query GetChatProjects ($chat_id: uuid!) {
+	projects(where: {chat_id:{_eq:$chat_id}}, order_by: [{created_at:asc}]) {
+		id
+		chat_id
+		size_bytes
+		created_at
+		updated_at
+		view
+	}
+}
+`
+
+// The editing projects of a chat, one for each edit, with what the person reads of each (docs/design/assistant-video-editing.md, 5.6 and
+// R22): view is a projection made for people (sources, sections with their versions, states, lines and renders, the versions kept and
+// the size), never the document. One project, by its id, is the address a link opens.
+func GetChatProjects(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	chat_id string,
+) (data_ *GetChatProjectsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetChatProjects",
+		Query:  GetChatProjects_Operation,
+		Variables: &__GetChatProjectsInput{
+			Chat_id: chat_id,
+		},
+	}
+
+	data_ = &GetChatProjectsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetChatRuns.
+const GetChatRuns_Operation = `
+query GetChatRuns ($conversation_id: uuid!) {
+	pipeline_runs(where: {conversation_id:{_eq:$conversation_id}}, order_by: [{created_at:asc}]) {
+		id
+		status
+		parent_run_id
+		plan_message_id
+		plan_step
+		error_message
+		credits_charged
+		agent_actual_credits_mc
+		envelope_breakdown
+		output_video_url: output(path: "video_url")
+		output_image_url: output(path: "image_url")
+		created_at
+		started_at
+		completed_at
+		progress: output(path: "_progress")
+		review_pass: output(path: "pass")
+		review_summary: output(path: "summary")
+		review_unmet: output(path: "unmet")
+		review_findings: output(path: "findings")
+		review_kept: output(path: "kept")
+		review_why: output(path: "why")
+		notice: output(path: "notice")
+		pipeline {
+			slug
+			name
+			cancellable
+		}
+		assets {
+			id
+			type
+			url
+			thumbnail_url
+			duration_sec
+			meta: metadata(path: "meta")
+		}
+	}
+}
+`
+
+// The same, once: a chat that is being opened draws its plans before the subscription has answered.
+func GetChatRuns(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+) (data_ *GetChatRunsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetChatRuns",
+		Query:  GetChatRuns_Operation,
+		Variables: &__GetChatRunsInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	data_ = &GetChatRunsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetCheckoutProviders.
 const GetCheckoutProviders_Operation = `
 query GetCheckoutProviders ($country: String!, $platform: String!, $locale: String!) {
@@ -8165,7 +17789,6 @@ query GetCheckoutProviders ($country: String!, $platform: String!, $locale: Stri
 		fee_bps
 		price_source
 		sort_order
-		supports_recurring
 	}
 }
 `
@@ -8191,6 +17814,100 @@ func GetCheckoutProviders(
 	}
 
 	data_ = &GetCheckoutProvidersResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetConversation.
+const GetConversation_Operation = `
+query GetConversation ($id: uuid!) {
+	conversations_by_pk(id: $id) {
+		id
+		title
+		archived_at
+		last_seen_at
+		created_at
+	}
+}
+`
+
+func GetConversation(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *GetConversationResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetConversation",
+		Query:  GetConversation_Operation,
+		Variables: &__GetConversationInput{
+			Id: id,
+		},
+	}
+
+	data_ = &GetConversationResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetConversations.
+const GetConversations_Operation = `
+query GetConversations ($limit: Int!, $offset: Int!, $where: conversations_bool_exp, $order_by: [conversations_order_by!]) {
+	conversations(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		title
+		last_line
+		last_message_at
+		created_at
+		archived_at
+		last_seen_at
+		status
+		files
+		credits_mc
+	}
+	conversations_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+// The page of all chats: one page of the person's list, read from the conversations entity (what waits, the files and the credits are its computed fields).
+// where narrows it (archived or not, a search by title, what waits) and order_by is what the table sorts by.
+func GetConversations(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	limit int,
+	offset int,
+	where *Conversations_bool_exp,
+	order_by []Conversations_order_by,
+) (data_ *GetConversationsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetConversations",
+		Query:  GetConversations_Operation,
+		Variables: &__GetConversationsInput{
+			Limit:    limit,
+			Offset:   offset,
+			Where:    where,
+			Order_by: order_by,
+		},
+	}
+
+	data_ = &GetConversationsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8247,6 +17964,7 @@ query GetCreditHistory {
 		pipeline_name
 		status
 		reservation_mc
+		conversation_id
 	}
 }
 `
@@ -8286,7 +18004,6 @@ query GetCreditPacks {
 		}
 		versions(where: {is_current:{_eq:true}}, limit: 1) {
 			id
-			whop_plan_id
 			price_cents
 			credits
 		}
@@ -8392,6 +18109,190 @@ func GetCurrentUser(
 	return data_, err_
 }
 
+// The query executed by GetDashboardRun.
+const GetDashboardRun_Operation = `
+query GetDashboardRun ($id: uuid!) {
+	pipeline_runs_by_pk(id: $id) {
+		id
+		status
+		input
+		output
+		error_message
+		credits_charged
+		parent_run_id
+		agent_actual_credits_mc
+		started_at
+		created_at
+		completed_at
+		share_token
+		share_watermark
+		conversation_id
+		conversation {
+			id
+			title
+		}
+		pipeline_name
+		pipeline {
+			name
+			slug
+			output_schema
+			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
+			ui_schema
+			cancellable
+			translations {
+				locale
+				name
+			}
+		}
+		assets {
+			id
+			type
+			url
+			thumbnail_url
+			created_at
+		}
+		workflow_execution {
+			status
+			start_time
+			close_time
+		}
+	}
+}
+`
+
+func GetDashboardRun(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *GetDashboardRunResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetDashboardRun",
+		Query:  GetDashboardRun_Operation,
+		Variables: &__GetDashboardRunInput{
+			Id: id,
+		},
+	}
+
+	data_ = &GetDashboardRunResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetDashboardRuns.
+const GetDashboardRuns_Operation = `
+query GetDashboardRuns ($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs_bool_exp = {}) {
+	pipeline_runs(order_by: {created_at:desc}, limit: $limit, offset: $offset, where: $where) {
+		id
+		pipeline {
+			name
+			slug
+			output_schema
+			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
+			ui_schema
+			cancellable
+			translations {
+				locale
+				name
+			}
+		}
+		pipeline_name
+		status
+		input
+		output
+		error_message
+		credits_charged
+		parent_run_id
+		agent_actual_credits_mc
+		started_at
+		created_at
+		completed_at
+		share_token
+		share_watermark
+		conversation_id
+		conversation {
+			id
+			title
+		}
+		workflow_execution {
+			status
+			start_time
+			close_time
+		}
+	}
+	pipeline_runs_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+	completed: pipeline_runs_aggregate(where: {_and:[$where,{status:{_eq:"completed"}}]}) {
+		aggregate {
+			count
+			sum {
+				credits_charged
+			}
+		}
+	}
+	charged: pipeline_runs_aggregate(where: {_and:[$where,{status:{_in:["completed","cancelled"]}}]}) {
+		aggregate {
+			sum {
+				credits_charged
+				agent_actual_credits_mc
+			}
+		}
+	}
+}
+`
+
+func GetDashboardRuns(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	limit *int,
+	offset *int,
+	where *Pipeline_runs_bool_exp,
+) (data_ *GetDashboardRunsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetDashboardRuns",
+		Query:  GetDashboardRuns_Operation,
+		Variables: &__GetDashboardRunsInput{
+			Limit:  limit,
+			Offset: offset,
+			Where:  where,
+		},
+	}
+
+	data_ = &GetDashboardRunsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetDispatchBlocks.
 const GetDispatchBlocks_Operation = `
 query GetDispatchBlocks {
@@ -8423,6 +18324,120 @@ func GetDispatchBlocks(
 	}
 
 	data_ = &GetDispatchBlocksResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetExpiringCredits.
+const GetExpiringCredits_Operation = `
+query GetExpiringCredits {
+	user_credit_balance_breakdown {
+		retry_mc
+		expiring_mc
+		next_expiry_at
+	}
+}
+`
+
+// The part of the caller's balance that expires: credits given back to retry a
+// failed run. Returns the user's own row via RLS. Permanent credits = total
+// balance − expiring_mc.
+func GetExpiringCredits(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetExpiringCreditsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetExpiringCredits",
+		Query:  GetExpiringCredits_Operation,
+	}
+
+	data_ = &GetExpiringCreditsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetHouseStyle.
+const GetHouseStyle_Operation = `
+query GetHouseStyle {
+	assistant_settings {
+		memory_enabled
+	}
+	assistant_memory(order_by: [{created_at:desc},{id:asc}]) {
+		id
+		text
+		created_at
+	}
+}
+`
+
+// Read-only House Style preferences for external assistant clients (avoids browser-only schedule tables).
+func GetHouseStyle(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetHouseStyleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetHouseStyle",
+		Query:  GetHouseStyle_Operation,
+	}
+
+	data_ = &GetHouseStyleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetLatestTurn.
+const GetLatestTurn_Operation = `
+query GetLatestTurn ($conversation_id: uuid!) {
+	turns(where: {conversation_id:{_eq:$conversation_id}}, order_by: [{created_at:desc}], limit: 1) {
+		... ChatTurnState
+	}
+}
+fragment ChatTurnState on turns {
+	id
+	status
+	stop_reason
+	error
+	charged_mc
+	created_at
+}
+`
+
+// Draw a running turn immediately on reload or from another browser.
+func GetLatestTurn(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+) (data_ *GetLatestTurnResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetLatestTurn",
+		Query:  GetLatestTurn_Operation,
+		Variables: &__GetLatestTurnInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	data_ = &GetLatestTurnResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8482,12 +18497,98 @@ func GetLocalizedPrices(
 	return data_, err_
 }
 
+// The query executed by GetMessageRatings.
+const GetMessageRatings_Operation = `
+query GetMessageRatings ($conversation_id: uuid!) {
+	message_ratings(where: {message:{conversation_id:{_eq:$conversation_id}}}) {
+		message_id
+		rating
+	}
+}
+`
+
+// What the person said of the replies of a chat (good or bad, one for each), so the row under a reply shows it pressed. A rating is set again to change it, and deleted to take it back.
+func GetMessageRatings(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+) (data_ *GetMessageRatingsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetMessageRatings",
+		Query:  GetMessageRatings_Operation,
+		Variables: &__GetMessageRatingsInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	data_ = &GetMessageRatingsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetMessages.
+const GetMessages_Operation = `
+query GetMessages ($conversation_id: uuid!, $before_seq: bigint, $limit: Int!) {
+	messages(where: {conversation_id:{_eq:$conversation_id},seq:{_lt:$before_seq}}, order_by: [{seq:desc}], limit: $limit) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// The newest messages of a chat, newest first; the client reverses them. before_seq pages back through a long chat.
+func GetMessages(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+	before_seq *int64,
+	limit int,
+) (data_ *GetMessagesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetMessages",
+		Query:  GetMessages_Operation,
+		Variables: &__GetMessagesInput{
+			Conversation_id: conversation_id,
+			Before_seq:      before_seq,
+			Limit:           limit,
+		},
+	}
+
+	data_ = &GetMessagesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetMyAffiliate.
 const GetMyAffiliate_Operation = `
 query GetMyAffiliate {
 	affiliates(limit: 1) {
 		id
-		whop_affiliate_id
 		commission_percent
 		is_active
 		codes(order_by: {created_at:desc}) {
@@ -8621,8 +18722,8 @@ query GetMyReferrals {
 			email
 			name
 			signed_up_at
-			subscription_status
-			plan_name
+			purchases
+			credits_bought
 			commission_cents
 		}
 	}
@@ -8661,6 +18762,24 @@ query GetMyStorageUsage {
 			count
 		}
 	}
+	projects_aggregate {
+		aggregate {
+			sum {
+				size_bytes
+			}
+		}
+	}
+	user_storage_quotas {
+		tier_slug
+		purchased_mc
+		tier_until
+		tier_storage_bytes
+		extra_storage_bytes
+		max_storage_bytes
+		max_upload_bytes
+		next_tier_purchased_mc
+		next_tier_storage_bytes
+	}
 }
 `
 
@@ -8674,6 +18793,70 @@ func GetMyStorageUsage(
 	}
 
 	data_ = &GetMyStorageUsageResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetMyStyleKits.
+const GetMyStyleKits_Operation = `
+query GetMyStyleKits ($where: style_kits_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
+	style_kits(where: $where, order_by: [{is_builtin:desc},{sort_order:asc},{updated_at:desc}], limit: $limit, offset: $offset) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		style_markdown
+		reference_asset_ids
+		source_project_id
+		is_builtin
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		sort_order
+		created_at
+		updated_at
+	}
+	style_kits_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+func GetMyStyleKits(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where *Style_kits_bool_exp,
+	limit *int,
+	offset *int,
+) (data_ *GetMyStyleKitsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetMyStyleKits",
+		Query:  GetMyStyleKits_Operation,
+		Variables: &__GetMyStyleKitsInput{
+			Where:  where,
+			Limit:  limit,
+			Offset: offset,
+		},
+	}
+
+	data_ = &GetMyStyleKitsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -8838,51 +19021,10 @@ func GetPayments(
 	return data_, err_
 }
 
-// The query executed by GetPendingSubscriptionPlanChange.
-const GetPendingSubscriptionPlanChange_Operation = `
-query GetPendingSubscriptionPlanChange {
-	subscription_plan_changes(where: {status:{_eq:"pending"}}, limit: 1) {
-		id
-		kind
-		status
-		effective_at
-		to_plan_version {
-			id
-			plan {
-				slug
-				name
-				sort_order
-			}
-		}
-	}
-}
-`
-
-func GetPendingSubscriptionPlanChange(
-	ctx_ context.Context,
-	client_ graphql.Client,
-) (data_ *GetPendingSubscriptionPlanChangeResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "GetPendingSubscriptionPlanChange",
-		Query:  GetPendingSubscriptionPlanChange_Operation,
-	}
-
-	data_ = &GetPendingSubscriptionPlanChangeResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
 // The query executed by GetPipelineBySlug.
 const GetPipelineBySlug_Operation = `
 query GetPipelineBySlug ($slug: String!) {
-	pipelines(where: {slug:{_eq:$slug},is_active:{_eq:true}}, limit: 1) {
+	pipelines(where: {slug:{_eq:$slug},is_active:{_eq:true},internal:{_eq:false}}, limit: 1) {
 		id
 		slug
 		name
@@ -8893,6 +19035,13 @@ query GetPipelineBySlug ($slug: String!) {
 		providers
 		models
 		input_schema
+		parameter_aliases(where: {side:{_eq:"input"}}) {
+			alias
+			name
+			value_map
+			number_scale
+			numeric_string
+		}
 		ui_schema
 		output_schema
 		tags
@@ -8948,15 +19097,25 @@ query GetPipelineRun ($id: uuid!) {
 		credits_charged
 		parent_run_id
 		agent_actual_credits_mc
+		started_at
 		created_at
 		completed_at
 		share_token
 		share_watermark
+		conversation_id
+		pipeline_name
 		pipeline {
 			name
 			slug
 			output_schema
 			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
 			ui_schema
 			cancellable
 			translations {
@@ -9015,6 +19174,13 @@ query GetPipelineRuns ($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs
 			slug
 			output_schema
 			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
 			ui_schema
 			cancellable
 			translations {
@@ -9022,6 +19188,7 @@ query GetPipelineRuns ($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs
 				name
 			}
 		}
+		pipeline_name
 		status
 		input
 		output
@@ -9029,10 +19196,12 @@ query GetPipelineRuns ($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs
 		credits_charged
 		parent_run_id
 		agent_actual_credits_mc
+		started_at
 		created_at
 		completed_at
 		share_token
 		share_watermark
+		conversation_id
 		workflow_execution {
 			status
 			start_time
@@ -9049,6 +19218,14 @@ query GetPipelineRuns ($limit: Int = 12, $offset: Int = 0, $where: pipeline_runs
 			count
 			sum {
 				credits_charged
+			}
+		}
+	}
+	charged: pipeline_runs_aggregate(where: {_and:[$where,{status:{_in:["completed","cancelled"]}}]}) {
+		aggregate {
+			sum {
+				credits_charged
+				agent_actual_credits_mc
 			}
 		}
 	}
@@ -9095,6 +19272,13 @@ query GetPipelineRunsBySlug ($slug: String!, $limit: Int = 10, $offset: Int = 0)
 			slug
 			output_schema
 			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
 			ui_schema
 			cancellable
 		}
@@ -9104,10 +19288,16 @@ query GetPipelineRunsBySlug ($slug: String!, $limit: Int = 10, $offset: Int = 0)
 		credits_charged
 		parent_run_id
 		agent_actual_credits_mc
+		started_at
 		created_at
 		completed_at
 		share_token
 		share_watermark
+		conversation_id
+		conversation {
+			id
+			title
+		}
 		assets {
 			id
 			type
@@ -9157,10 +19347,44 @@ func GetPipelineRunsBySlug(
 	return data_, err_
 }
 
+// The query executed by GetPipelineSlugAliases.
+const GetPipelineSlugAliases_Operation = `
+query GetPipelineSlugAliases {
+	pipeline_slug_aliases(order_by: {slug:asc}) {
+		slug
+		pipeline_slug
+	}
+}
+`
+
+// GetPipelinesList — lightweight, paginated catalog listing for the CLI's
+// GetPipelineSlugAliases — the former slugs of renamed and retired pipelines,
+// so /pipelines/<former> pages redirect to the pipeline they now name.
+func GetPipelineSlugAliases(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetPipelineSlugAliasesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetPipelineSlugAliases",
+		Query:  GetPipelineSlugAliases_Operation,
+	}
+
+	data_ = &GetPipelineSlugAliasesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetPipelines.
 const GetPipelines_Operation = `
 query GetPipelines {
-	pipelines(where: {is_active:{_eq:true}}, order_by: {sort_order:asc}) {
+	pipelines(where: {is_active:{_eq:true},internal:{_eq:false}}, order_by: {sort_order:asc}) {
 		id
 		slug
 		name
@@ -9171,6 +19395,13 @@ query GetPipelines {
 		providers
 		models
 		input_schema
+		parameter_aliases(where: {side:{_eq:"input"}}) {
+			alias
+			name
+			value_map
+			number_scale
+			numeric_string
+		}
 		ui_schema
 		output_schema
 		seo_content
@@ -9178,6 +19409,7 @@ query GetPipelines {
 		tags
 		hints
 		cancellable
+		api_only
 		translations {
 			locale
 			name
@@ -9187,22 +19419,25 @@ query GetPipelines {
 			hints
 			form_i18n
 		}
-		examples(order_by: [{sort_order:asc},{created_at:asc}]) {
+		shares(where: {featured_rank:{_is_null:false},status:{_eq:"active"},visibility:{_eq:"public"}}, order_by: [{featured_rank:asc},{created_at:asc}]) {
 			id
+			slug
 			title
 			caption
-			output_url
-			output_kind
-			input_url
-			input_kind
 			content
+			content_kind
 			inputs
-			thumbnail_url
 			model_slug
 			model {
 				slug
 				label
 				public_name
+			}
+			media(order_by: {position:asc}) {
+				role
+				kind
+				url
+				poster_url
 			}
 			translations {
 				locale
@@ -9243,7 +19478,7 @@ func GetPipelines(
 // The query executed by GetPipelinesList.
 const GetPipelinesList_Operation = `
 query GetPipelinesList ($limit: Int = 20, $offset: Int = 0) {
-	pipelines(where: {is_active:{_eq:true}}, order_by: {sort_order:asc}, limit: $limit, offset: $offset) {
+	pipelines(where: {is_active:{_eq:true},internal:{_eq:false}}, order_by: {sort_order:asc}, limit: $limit, offset: $offset) {
 		id
 		slug
 		name
@@ -9256,6 +19491,7 @@ query GetPipelinesList ($limit: Int = 20, $offset: Int = 0) {
 		tags
 		hints
 		cancellable
+		api_only
 	}
 }
 `
@@ -9292,44 +19528,34 @@ func GetPipelinesList(
 	return data_, err_
 }
 
-// The query executed by GetPlans.
-const GetPlans_Operation = `
-query GetPlans {
-	plans(order_by: {sort_order:asc}) {
+// The query executed by GetProject.
+const GetProject_Operation = `
+query GetProject ($id: uuid!) {
+	projects_by_pk(id: $id) {
 		id
-		slug
-		name
-		description
-		features
-		sort_order
-		translations {
-			locale
-			name
-			description
-			features
-		}
-		versions(where: {is_current:{_eq:true}}, limit: 1) {
-			id
-			whop_plan_id
-			price_cents
-			monthly_credits
-			max_storage_bytes
-			max_upload_bytes
-		}
+		chat_id
+		size_bytes
+		created_at
+		updated_at
+		view
 	}
 }
 `
 
-func GetPlans(
+func GetProject(
 	ctx_ context.Context,
 	client_ graphql.Client,
-) (data_ *GetPlansResponse, err_ error) {
+	id string,
+) (data_ *GetProjectResponse, err_ error) {
 	req_ := &graphql.Request{
-		OpName: "GetPlans",
-		Query:  GetPlans_Operation,
+		OpName: "GetProject",
+		Query:  GetProject_Operation,
+		Variables: &__GetProjectInput{
+			Id: id,
+		},
 	}
 
-	data_ = &GetPlansResponse{}
+	data_ = &GetProjectResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -9341,45 +19567,237 @@ func GetPlans(
 	return data_, err_
 }
 
-// The query executed by GetSubscription.
-const GetSubscription_Operation = `
-query GetSubscription {
-	subscriptions(where: {status:{_in:["active","past_due"]}}, limit: 1) {
+// The query executed by GetSavedFacts.
+const GetSavedFacts_Operation = `
+query GetSavedFacts ($ids: [uuid!]!) {
+	assistant_memory(where: {id:{_in:$ids}}) {
 		id
-		plan_id
-		plan_version_id
-		status
-		period_start
-		period_end
-		cancel_at_period_end
-		metadata
-		plan {
+		text
+	}
+}
+`
+
+// The current wording of facts mentioned in loaded notes: Undo is offered only
+// while the exact wording in that note is still saved.
+func GetSavedFacts(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	ids []string,
+) (data_ *GetSavedFactsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSavedFacts",
+		Query:  GetSavedFacts_Operation,
+		Variables: &__GetSavedFactsInput{
+			Ids: ids,
+		},
+	}
+
+	data_ = &GetSavedFactsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetShare.
+const GetShare_Operation = `
+query GetShare ($slug: String!) {
+	shares(where: {slug:{_eq:$slug},status:{_eq:"active"}}, limit: 1) {
+		id
+		slug
+		title
+		caption
+		content
+		content_kind
+		inputs
+		model_slug
+		model {
+			slug
+			label
+			public_name
+		}
+		credits_mc
+		ceiling_mc
+		media(order_by: {position:asc}) {
+			role
+			kind
+			url
+			poster_url
+			width
+			height
+			duration_sec
+		}
+		translations {
+			locale
+			title
+			caption
+		}
+		is_official
+		visibility
+		watermark
+		published_at
+		pipeline {
 			slug
 			name
-			sort_order
-		}
-		plan_version {
-			id
-			version
-			monthly_credits
-			price_cents
-			max_storage_bytes
-			max_upload_bytes
+			translations {
+				locale
+				name
+			}
 		}
 	}
 }
 `
 
-func GetSubscription(
+// A share's page, /s/<slug> (ADR 0008). The web server reads it with its
+// service client, so unlisted shares resolve by exact slug while the public
+// roles can only list public ones.
+func GetShare(
 	ctx_ context.Context,
 	client_ graphql.Client,
-) (data_ *GetSubscriptionResponse, err_ error) {
+	slug string,
+) (data_ *GetShareResponse, err_ error) {
 	req_ := &graphql.Request{
-		OpName: "GetSubscription",
-		Query:  GetSubscription_Operation,
+		OpName: "GetShare",
+		Query:  GetShare_Operation,
+		Variables: &__GetShareInput{
+			Slug: slug,
+		},
 	}
 
-	data_ = &GetSubscriptionResponse{}
+	data_ = &GetShareResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetStorageTiers.
+const GetStorageTiers_Operation = `
+query GetStorageTiers {
+	storage_tiers(order_by: {min_purchased_mc:asc}) {
+		slug
+		min_purchased_mc
+		max_storage_bytes
+		max_upload_bytes
+	}
+}
+`
+
+// The steps of library storage. Each holds from the credits bought in the last
+// 12 months it names, and sets the library and the largest file of each kind.
+func GetStorageTiers(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *GetStorageTiersResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetStorageTiers",
+		Query:  GetStorageTiers_Operation,
+	}
+
+	data_ = &GetStorageTiersResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetStyleKitById.
+const GetStyleKitById_Operation = `
+query GetStyleKitById ($id: uuid!) {
+	style_kits_by_pk(id: $id) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		style_markdown
+		reference_asset_ids
+		source_project_id
+		is_builtin
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		sort_order
+		created_at
+		updated_at
+	}
+}
+`
+
+func GetStyleKitById(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *GetStyleKitByIdResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetStyleKitById",
+		Query:  GetStyleKitById_Operation,
+		Variables: &__GetStyleKitByIdInput{
+			Id: id,
+		},
+	}
+
+	data_ = &GetStyleKitByIdResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetTurnChunks.
+const GetTurnChunks_Operation = `
+query GetTurnChunks ($turn_id: uuid!, $after_seq: Int!) {
+	message_chunks(where: {turn_id:{_eq:$turn_id},seq:{_gt:$after_seq}}, order_by: [{seq:asc}], limit: 50) {
+		seq
+		text
+	}
+}
+`
+
+// The same pieces over HTTP while the browser's streaming connection is unavailable.
+func GetTurnChunks(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	turn_id string,
+	after_seq int,
+) (data_ *GetTurnChunksResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetTurnChunks",
+		Query:  GetTurnChunks_Operation,
+		Variables: &__GetTurnChunksInput{
+			Turn_id:   turn_id,
+			After_seq: after_seq,
+		},
+	}
+
+	data_ = &GetTurnChunksResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -9394,15 +19812,17 @@ func GetSubscription(
 // The query executed by GetUserAssets.
 const GetUserAssets_Operation = `
 query GetUserAssets ($where: assets_bool_exp = {}, $limit: Int = 20, $offset: Int = 0) {
-	assets(where: $where, order_by: {created_at:desc}, limit: $limit, offset: $offset) {
+	assets(where: $where, order_by: [{last_used_at:desc},{created_at:desc},{id:desc}], limit: $limit, offset: $offset) {
 		id
 		type
 		url
 		thumbnail_url
 		preview_frames
+		duration_sec
 		metadata
 		tags
 		created_at
+		last_used_at
 		pipeline_run_id
 	}
 	assets_aggregate(where: $where) {
@@ -9442,31 +19862,27 @@ func GetUserAssets(
 	return data_, err_
 }
 
-// The query executed by GetUserSubscriptionCredits.
-const GetUserSubscriptionCredits_Operation = `
-query GetUserSubscriptionCredits {
-	user_credit_balance_breakdown {
-		subscription_mc
-		retry_mc
-		expiring_mc
-		next_expiry_at
+// The query executed by GetWelcomeGrant.
+const GetWelcomeGrant_Operation = `
+query GetWelcomeGrant {
+	welcome_grants_by_pk(slug: "signup") {
+		credits_mc
 	}
 }
 `
 
-// The caller's current EXPIRING (subscription) credit balance. Returns the
-// user's own row via RLS (empty when they have no subscription credits).
-// Permanent credits = total balance − remaining_mc.
-func GetUserSubscriptionCredits(
+// The credits a new account gets once, after it confirms its email. The
+// pricing page says how many.
+func GetWelcomeGrant(
 	ctx_ context.Context,
 	client_ graphql.Client,
-) (data_ *GetUserSubscriptionCreditsResponse, err_ error) {
+) (data_ *GetWelcomeGrantResponse, err_ error) {
 	req_ := &graphql.Request{
-		OpName: "GetUserSubscriptionCredits",
-		Query:  GetUserSubscriptionCredits_Operation,
+		OpName: "GetWelcomeGrant",
+		Query:  GetWelcomeGrant_Operation,
 	}
 
-	data_ = &GetUserSubscriptionCreditsResponse{}
+	data_ = &GetWelcomeGrantResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -9508,6 +19924,49 @@ func ImportMediaURL(
 	}
 
 	data_ = &ImportMediaURLResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by ImprovePrompt.
+const ImprovePrompt_Operation = `
+mutation ImprovePrompt ($pipeline: String!, $text: String!, $model: String, $mode: String, $references: [String!]) {
+	improve_prompt(pipeline: $pipeline, text: $text, model: $model, mode: $mode, references: $references) {
+		text
+	}
+}
+`
+
+// Improve prompt: the text of a generator form's box, rewritten the way the chosen model reads it best. Free, for the forms of the site.
+func ImprovePrompt(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	pipeline string,
+	text string,
+	model *string,
+	mode *string,
+	references []string,
+) (data_ *ImprovePromptResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ImprovePrompt",
+		Query:  ImprovePrompt_Operation,
+		Variables: &__ImprovePromptInput{
+			Pipeline:   pipeline,
+			Text:       text,
+			Model:      model,
+			Mode:       mode,
+			References: references,
+		},
+	}
+
+	data_ = &ImprovePromptResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -9563,7 +20022,6 @@ mutation Login ($email: String!, $password: String!, $referral_code: String) {
 		success
 		message
 		token
-		affiliate_id
 	}
 }
 `
@@ -9657,6 +20115,41 @@ func MarkAllNotificationsRead(
 	return data_, err_
 }
 
+// The mutation executed by MarkConversationSeen.
+const MarkConversationSeen_Operation = `
+mutation MarkConversationSeen ($id: uuid!) {
+	update_conversations_by_pk(pk_columns: {id:$id}, _set: {last_seen_at:"now()"}) {
+		id
+	}
+}
+`
+
+// Opening a chat clears New result (not Needs your OK).
+func MarkConversationSeen(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *MarkConversationSeenResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "MarkConversationSeen",
+		Query:  MarkConversationSeen_Operation,
+		Variables: &__MarkConversationSeenInput{
+			Id: id,
+		},
+	}
+
+	data_ = &MarkConversationSeenResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by MarkNotificationRead.
 const MarkNotificationRead_Operation = `
 mutation MarkNotificationRead ($id: uuid!) {
@@ -9715,6 +20208,13 @@ query Models {
 		capabilities {
 			capability_slug
 		}
+		content_restrictions(order_by: {restriction_slug:asc}) {
+			restriction_slug
+			source_url
+			restriction {
+				description
+			}
+		}
 		pipeline_models(order_by: {sort_order:asc}) {
 			pipeline_slug
 			sort_order
@@ -9748,6 +20248,42 @@ func Models(
 	}
 
 	data_ = &ModelsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by OfficialShares.
+const OfficialShares_Operation = `
+query OfficialShares {
+	shares(where: {is_official:{_eq:true},visibility:{_eq:"public"},status:{_eq:"active"}}, order_by: {published_at:desc}) {
+		slug
+		updated_at
+		translations {
+			locale
+		}
+	}
+}
+`
+
+// Indexed share pages for /sitemap-shares.xml: Pipe2's public shares only. A
+// user's share page is never indexed, even when public (ADR 0008).
+func OfficialShares(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *OfficialSharesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "OfficialShares",
+		Query:  OfficialShares_Operation,
+	}
+
+	data_ = &OfficialSharesResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -9831,6 +20367,7 @@ query PipelinePricing {
 		from_mc
 		to_mc
 		metered
+		estimate_is_partial
 	}
 }
 `
@@ -9859,6 +20396,80 @@ func PipelinePricing(
 	return data_, err_
 }
 
+// The query executed by ProviderTerms.
+const ProviderTerms_Operation = `
+query ProviderTerms {
+	providers(where: {terms_url:{_is_null:false}}, order_by: {label:asc}) {
+		slug
+		label
+		terms_url
+		acceptable_use_url
+		privacy_url
+		terms_verified_at
+	}
+}
+`
+
+// The providers whose terms a run of some pipelines accepts (migration 197): the third-party terms page lists them,
+// and a pipeline using one shows a line under its run button. Providers and links only: no model, no pipeline.
+func ProviderTerms(
+	ctx_ context.Context,
+	client_ graphql.Client,
+) (data_ *ProviderTermsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ProviderTerms",
+		Query:  ProviderTerms_Operation,
+	}
+
+	data_ = &ProviderTermsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by RateMessage.
+const RateMessage_Operation = `
+mutation RateMessage ($message_id: uuid!, $rating: String!) {
+	insert_message_ratings_one(object: {message_id:$message_id,rating:$rating}, on_conflict: {constraint:message_ratings_pkey,update_columns:[rating]}) {
+		message_id
+		rating
+	}
+}
+`
+
+func RateMessage(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	message_id string,
+	rating string,
+) (data_ *RateMessageResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "RateMessage",
+		Query:  RateMessage_Operation,
+		Variables: &__RateMessageInput{
+			Message_id: message_id,
+			Rating:     rating,
+		},
+	}
+
+	data_ = &RateMessageResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by Register.
 const Register_Operation = `
 mutation Register ($email: String!, $password: String!, $name: String!, $referral_code: String) {
@@ -9866,7 +20477,6 @@ mutation Register ($email: String!, $password: String!, $name: String!, $referra
 		success
 		message
 		token
-		affiliate_id
 	}
 }
 `
@@ -9891,6 +20501,43 @@ func Register(
 	}
 
 	data_ = &RegisterResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by RenameConversation.
+const RenameConversation_Operation = `
+mutation RenameConversation ($id: uuid!, $title: String!) {
+	update_conversations_by_pk(pk_columns: {id:$id}, _set: {title:$title}) {
+		id
+		title
+	}
+}
+`
+
+func RenameConversation(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	title string,
+) (data_ *RenameConversationResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "RenameConversation",
+		Query:  RenameConversation_Operation,
+		Variables: &__RenameConversationInput{
+			Id:    id,
+			Title: title,
+		},
+	}
+
+	data_ = &RenameConversationResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -10205,32 +20852,34 @@ func RunPipeline(
 	return data_, err_
 }
 
-// The mutation executed by ScheduleSubscriptionPlanChange.
-const ScheduleSubscriptionPlanChange_Operation = `
-mutation ScheduleSubscriptionPlanChange ($plan_slug: String!) {
-	schedule_subscription_plan_change(plan_slug: $plan_slug) {
-		success
-		change_id
-		status
-		effective_at
+// The mutation executed by SaveAssistantLimits.
+const SaveAssistantLimits_Operation = `
+mutation SaveAssistantLimits ($no_ask_mc: bigint!, $plan_cap_mc: bigint!) {
+	insert_assistant_settings_one(object: {no_ask_mc:$no_ask_mc,plan_cap_mc:$plan_cap_mc}, on_conflict: {constraint:assistant_settings_pkey,update_columns:[no_ask_mc,plan_cap_mc]}) {
+		memory_enabled
+		no_ask_mc
+		plan_cap_mc
 	}
 }
 `
 
-func ScheduleSubscriptionPlanChange(
+// Save changes of the two spending limits. The memory switch is its own change: it is made when it is pressed.
+func SaveAssistantLimits(
 	ctx_ context.Context,
 	client_ graphql.Client,
-	plan_slug string,
-) (data_ *ScheduleSubscriptionPlanChangeResponse, err_ error) {
+	no_ask_mc int64,
+	plan_cap_mc int64,
+) (data_ *SaveAssistantLimitsResponse, err_ error) {
 	req_ := &graphql.Request{
-		OpName: "ScheduleSubscriptionPlanChange",
-		Query:  ScheduleSubscriptionPlanChange_Operation,
-		Variables: &__ScheduleSubscriptionPlanChangeInput{
-			Plan_slug: plan_slug,
+		OpName: "SaveAssistantLimits",
+		Query:  SaveAssistantLimits_Operation,
+		Variables: &__SaveAssistantLimitsInput{
+			No_ask_mc:   no_ask_mc,
+			Plan_cap_mc: plan_cap_mc,
 		},
 	}
 
-	data_ = &ScheduleSubscriptionPlanChangeResponse{}
+	data_ = &SaveAssistantLimitsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -10245,7 +20894,7 @@ func ScheduleSubscriptionPlanChange(
 // The query executed by SearchPipelines.
 const SearchPipelines_Operation = `
 query SearchPipelines ($limit: Int = 20, $offset: Int = 0, $search: String = "%%") {
-	pipelines(where: {_and:[{is_active:{_eq:true}},{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}},{category:{_ilike:$search}},{translations:{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}}]}}]}]}, order_by: [{sort_order:asc},{slug:asc}], limit: $limit, offset: $offset) {
+	pipelines(where: {_and:[{is_active:{_eq:true}},{internal:{_eq:false}},{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}},{category:{_ilike:$search}},{translations:{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}}]}}]}]}, order_by: [{sort_order:asc},{slug:asc}], limit: $limit, offset: $offset) {
 		id
 		slug
 		name
@@ -10264,7 +20913,7 @@ query SearchPipelines ($limit: Int = 20, $offset: Int = 0, $search: String = "%%
 			description
 		}
 	}
-	pipelines_aggregate(where: {_and:[{is_active:{_eq:true}},{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}},{category:{_ilike:$search}},{translations:{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}}]}}]}]}) {
+	pipelines_aggregate(where: {_and:[{is_active:{_eq:true}},{internal:{_eq:false}},{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}},{category:{_ilike:$search}},{translations:{_or:[{name:{_ilike:$search}},{description:{_ilike:$search}}]}}]}]}) {
 		aggregate {
 			count
 		}
@@ -10291,6 +20940,42 @@ func SearchPipelines(
 	}
 
 	data_ = &SearchPipelinesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by SetAssistantMemory.
+const SetAssistantMemory_Operation = `
+mutation SetAssistantMemory ($memory_enabled: Boolean!) {
+	insert_assistant_settings_one(object: {memory_enabled:$memory_enabled}, on_conflict: {constraint:assistant_settings_pkey,update_columns:[memory_enabled]}) {
+		memory_enabled
+		no_ask_mc
+		plan_cap_mc
+	}
+}
+`
+
+func SetAssistantMemory(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	memory_enabled bool,
+) (data_ *SetAssistantMemoryResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "SetAssistantMemory",
+		Query:  SetAssistantMemory_Operation,
+		Variables: &__SetAssistantMemoryInput{
+			Memory_enabled: memory_enabled,
+		},
+	}
+
+	data_ = &SetAssistantMemoryResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -10384,6 +21069,44 @@ func SubmitVerificationCode(
 	return data_, err_
 }
 
+// The mutation executed by UndoSavedFact.
+const UndoSavedFact_Operation = `
+mutation UndoSavedFact ($id: uuid!, $expected_text: String!) {
+	delete_assistant_memory(where: {id:{_eq:$id},text:{_eq:$expected_text}}) {
+		affected_rows
+	}
+}
+`
+
+// Undo only the exact saved wording shown by a note. A later correction of the
+// same fact must survive a click on an older note.
+func UndoSavedFact(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	expected_text string,
+) (data_ *UndoSavedFactResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "UndoSavedFact",
+		Query:  UndoSavedFact_Operation,
+		Variables: &__UndoSavedFactInput{
+			Id:            id,
+			Expected_text: expected_text,
+		},
+	}
+
+	data_ = &UndoSavedFactResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by UpdateAssetTags.
 const UpdateAssetTags_Operation = `
 mutation UpdateAssetTags ($id: uuid!, $tags: [String!]!) {
@@ -10410,6 +21133,63 @@ func UpdateAssetTags(
 	}
 
 	data_ = &UpdateAssetTagsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by UpdateStyleKit.
+const UpdateStyleKit_Operation = `
+mutation UpdateStyleKit ($id: uuid!, $set: style_kits_set_input!) {
+	update_style_kits_by_pk(pk_columns: {id:$id}, _set: $set) {
+		id
+		slug
+		name
+		summary
+		category
+		input_mode
+		style_markdown
+		reference_asset_ids
+		source_project_id
+		is_builtin
+		preview_poster_url
+		preview_video_url
+		before_poster_url
+		before_video_url
+		prompt_hint
+		featured
+		tags
+		i18n
+		example_slug
+		sort_order
+		created_at
+		updated_at
+	}
+}
+`
+
+func UpdateStyleKit(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+	set Style_kits_set_input,
+) (data_ *UpdateStyleKitResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "UpdateStyleKit",
+		Query:  UpdateStyleKit_Operation,
+		Variables: &__UpdateStyleKitInput{
+			Id:  id,
+			Set: set,
+		},
+	}
+
+	data_ = &UpdateStyleKitResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -10473,7 +21253,7 @@ func UserAssetImports(
 // The subscription executed by WatchActivePipelineRuns.
 const WatchActivePipelineRuns_Operation = `
 subscription WatchActivePipelineRuns {
-	pipeline_runs(where: {status:{_in:["pending","running"]}}, order_by: {created_at:desc}, limit: 10) {
+	pipeline_runs(where: {status:{_in:["pending","running"]},internal:{_eq:false}}, order_by: {created_at:desc}, limit: 10) {
 		id
 		status
 		created_at
@@ -10581,6 +21361,482 @@ func WatchBillingUpdatesForwardData(interfaceChan interface{}, jsonRawMsg json.R
 	return nil
 }
 
+// The subscription executed by WatchChatPlans.
+const WatchChatPlans_Operation = `
+subscription WatchChatPlans ($conversation_id: uuid!) {
+	messages(where: {conversation_id:{_eq:$conversation_id},kind:{_eq:"plan"}}, order_by: [{seq:asc}]) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// The plans of the chat, kept live. A plan message is added once and then changed (it waits for a yes, runs, ends), which the stream of new messages does not carry: this does. A chat has a few plans, so the
+// whole list is cheap to watch.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchChatPlans(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	conversation_id string,
+) (dataChan_ chan WatchChatPlansWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchChatPlans",
+		Query:  WatchChatPlans_Operation,
+		Variables: &__WatchChatPlansInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	dataChan_ = make(chan WatchChatPlansWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchChatPlansForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchChatPlansWsResponse graphql.BaseResponse[*WatchChatPlansResponse]
+
+func WatchChatPlansForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchChatPlansWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchChatPlansWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchChatPlansWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchChatRuns.
+const WatchChatRuns_Operation = `
+subscription WatchChatRuns ($conversation_id: uuid!) {
+	pipeline_runs(where: {conversation_id:{_eq:$conversation_id}}, order_by: [{created_at:asc}]) {
+		id
+		status
+		parent_run_id
+		plan_message_id
+		plan_step
+		error_message
+		credits_charged
+		agent_actual_credits_mc
+		envelope_breakdown
+		output_video_url: output(path: "video_url")
+		output_image_url: output(path: "image_url")
+		created_at
+		started_at
+		completed_at
+		progress: output(path: "_progress")
+		review_pass: output(path: "pass")
+		review_summary: output(path: "summary")
+		review_unmet: output(path: "unmet")
+		review_findings: output(path: "findings")
+		review_kept: output(path: "kept")
+		review_why: output(path: "why")
+		notice: output(path: "notice")
+		pipeline {
+			slug
+			name
+			cancellable
+		}
+		assets {
+			id
+			type
+			url
+			thumbnail_url
+			duration_sec
+			meta: metadata(path: "meta")
+		}
+	}
+}
+`
+
+// The runs of the chat's plans, kept live: the state of each step, the stage it reports while it runs (output._progress: stage and eta_seconds, as the pipeline page shows them), what it charged, and what it made.
+// A chat reads these beside its messages: a plan is drawn from its message and its runs, and nothing writes into the chat when a run ends. A file's
+// meta (width, height, duration_sec, has_audio) gives a result its shape when its plan did not ask for one.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchChatRuns(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	conversation_id string,
+) (dataChan_ chan WatchChatRunsWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchChatRuns",
+		Query:  WatchChatRuns_Operation,
+		Variables: &__WatchChatRunsInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	dataChan_ = make(chan WatchChatRunsWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchChatRunsForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchChatRunsWsResponse graphql.BaseResponse[*WatchChatRunsResponse]
+
+func WatchChatRunsForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchChatRunsWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchChatRunsWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchChatRunsWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchConversation.
+const WatchConversation_Operation = `
+subscription WatchConversation ($id: uuid!) {
+	conversations_by_pk(id: $id) {
+		id
+		title
+		archived_at
+	}
+}
+`
+
+// The open chat's own row, kept live: its title (the assistant names a chat with its first reply, the person renames it) and whether it is archived.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchConversation(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	id string,
+) (dataChan_ chan WatchConversationWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchConversation",
+		Query:  WatchConversation_Operation,
+		Variables: &__WatchConversationInput{
+			Id: id,
+		},
+	}
+
+	dataChan_ = make(chan WatchConversationWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchConversationForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchConversationWsResponse graphql.BaseResponse[*WatchConversationResponse]
+
+func WatchConversationForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchConversationWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchConversationWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchConversationWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchConversationList.
+const WatchConversationList_Operation = `
+subscription WatchConversationList ($limit: Int!) {
+	conversations(where: {archived_at:{_is_null:true}}, order_by: [{last_message_at:desc}], limit: $limit) {
+		id
+		title
+		last_line
+		last_message_at
+		last_seen_at
+		status
+	}
+}
+`
+
+// The sidebar's Recents: the newest chats that are not archived, kept live, so a chat that finishes while the person is elsewhere says so.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchConversationList(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	limit int,
+) (dataChan_ chan WatchConversationListWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchConversationList",
+		Query:  WatchConversationList_Operation,
+		Variables: &__WatchConversationListInput{
+			Limit: limit,
+		},
+	}
+
+	dataChan_ = make(chan WatchConversationListWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchConversationListForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchConversationListWsResponse graphql.BaseResponse[*WatchConversationListResponse]
+
+func WatchConversationListForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchConversationListWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchConversationListWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchConversationListWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchLatestTurn.
+const WatchLatestTurn_Operation = `
+subscription WatchLatestTurn ($conversation_id: uuid!) {
+	turns(where: {conversation_id:{_eq:$conversation_id}}, order_by: [{created_at:desc}], limit: 1) {
+		... ChatTurnState
+		finished_at
+	}
+}
+fragment ChatTurnState on turns {
+	id
+	status
+	stop_reason
+	error
+	charged_mc
+	created_at
+}
+`
+
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchLatestTurn(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	conversation_id string,
+) (dataChan_ chan WatchLatestTurnWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchLatestTurn",
+		Query:  WatchLatestTurn_Operation,
+		Variables: &__WatchLatestTurnInput{
+			Conversation_id: conversation_id,
+		},
+	}
+
+	dataChan_ = make(chan WatchLatestTurnWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchLatestTurnForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchLatestTurnWsResponse graphql.BaseResponse[*WatchLatestTurnResponse]
+
+func WatchLatestTurnForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchLatestTurnWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchLatestTurnWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchLatestTurnWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchMessageUpdates.
+const WatchMessageUpdates_Operation = `
+subscription WatchMessageUpdates ($ids: [uuid!]!) {
+	messages(where: {id:{_in:$ids}}, order_by: [{seq:asc}]) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// Changed rows already loaded in the paginated thread, including a memory notice
+// corrected again within one turn. The insertion stream cannot deliver these.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchMessageUpdates(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	ids []string,
+) (dataChan_ chan WatchMessageUpdatesWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchMessageUpdates",
+		Query:  WatchMessageUpdates_Operation,
+		Variables: &__WatchMessageUpdatesInput{
+			Ids: ids,
+		},
+	}
+
+	dataChan_ = make(chan WatchMessageUpdatesWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchMessageUpdatesForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchMessageUpdatesWsResponse graphql.BaseResponse[*WatchMessageUpdatesResponse]
+
+func WatchMessageUpdatesForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchMessageUpdatesWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchMessageUpdatesWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchMessageUpdatesWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchMessages.
+const WatchMessages_Operation = `
+subscription WatchMessages ($conversation_id: uuid!, $after_seq: bigint!) {
+	messages_stream(cursor: [{initial_value:{seq:$after_seq},ordering:ASC}], batch_size: 20, where: {conversation_id:{_eq:$conversation_id}}) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// New messages of a chat, each sent once, from the cursor on. Changes to loaded plans and memory notices are watched separately.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchMessages(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	conversation_id string,
+	after_seq int64,
+) (dataChan_ chan WatchMessagesWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchMessages",
+		Query:  WatchMessages_Operation,
+		Variables: &__WatchMessagesInput{
+			Conversation_id: conversation_id,
+			After_seq:       after_seq,
+		},
+	}
+
+	dataChan_ = make(chan WatchMessagesWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchMessagesForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchMessagesWsResponse graphql.BaseResponse[*WatchMessagesResponse]
+
+func WatchMessagesForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchMessagesWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchMessagesWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchMessagesWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
 // The subscription executed by WatchNotifications.
 const WatchNotifications_Operation = `
 subscription WatchNotifications ($limit: Int!) {
@@ -10662,6 +21918,13 @@ subscription WatchPipelineRun ($run_id: uuid!) {
 			slug
 			output_schema
 			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
 			ui_schema
 			cancellable
 		}
@@ -10789,6 +22052,13 @@ subscription WatchPipelineRunsBySlug ($slug: String!, $limit: Int = 10, $offset:
 			slug
 			output_schema
 			input_schema
+			parameter_aliases(where: {side:{_eq:"input"}}) {
+				alias
+				name
+				value_map
+				number_scale
+				numeric_string
+			}
 			ui_schema
 			cancellable
 		}
@@ -10796,6 +22066,8 @@ subscription WatchPipelineRunsBySlug ($slug: String!, $limit: Int = 10, $offset:
 		output
 		error_message
 		credits_charged
+		parent_run_id
+		agent_actual_credits_mc
 		created_at
 		completed_at
 		share_token
@@ -10857,6 +22129,132 @@ func WatchPipelineRunsBySlugForwardData(interfaceChan interface{}, jsonRawMsg js
 	dataChan_, ok := interfaceChan.(chan WatchPipelineRunsBySlugWsResponse)
 	if !ok {
 		return errors.New("failed to cast interface into 'chan WatchPipelineRunsBySlugWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchScheduleReviews.
+const WatchScheduleReviews_Operation = `
+subscription WatchScheduleReviews ($ids: [uuid!]!) {
+	messages(where: {id:{_in:$ids},parts:{_contains:[{type:"schedule_request"}]}}, order_by: [{seq:asc}]) {
+		... ChatMessage
+	}
+}
+fragment ChatMessage on messages {
+	id
+	conversation_id
+	turn_id
+	seq
+	role
+	kind
+	status
+	parts
+	text
+	created_at
+}
+`
+
+// Only reviews already loaded in the paginated thread; do not subscribe to every
+// notice a long chat has ever produced.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchScheduleReviews(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	ids []string,
+) (dataChan_ chan WatchScheduleReviewsWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchScheduleReviews",
+		Query:  WatchScheduleReviews_Operation,
+		Variables: &__WatchScheduleReviewsInput{
+			Ids: ids,
+		},
+	}
+
+	dataChan_ = make(chan WatchScheduleReviewsWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchScheduleReviewsForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchScheduleReviewsWsResponse graphql.BaseResponse[*WatchScheduleReviewsResponse]
+
+func WatchScheduleReviewsForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchScheduleReviewsWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchScheduleReviewsWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchScheduleReviewsWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
+}
+
+// The subscription executed by WatchTurnChunks.
+const WatchTurnChunks_Operation = `
+subscription WatchTurnChunks ($turn_id: uuid!, $after_seq: Int = -1) {
+	message_chunks_stream(cursor: [{initial_value:{seq:$after_seq},ordering:ASC}], batch_size: 50, where: {turn_id:{_eq:$turn_id}}) {
+		seq
+		text
+	}
+}
+`
+
+// The reply of a turn while it is being written, resuming from the last piece received.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchTurnChunks(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+	turn_id string,
+	after_seq *int,
+) (dataChan_ chan WatchTurnChunksWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchTurnChunks",
+		Query:  WatchTurnChunks_Operation,
+		Variables: &__WatchTurnChunksInput{
+			Turn_id:   turn_id,
+			After_seq: after_seq,
+		},
+	}
+
+	dataChan_ = make(chan WatchTurnChunksWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchTurnChunksForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchTurnChunksWsResponse graphql.BaseResponse[*WatchTurnChunksResponse]
+
+func WatchTurnChunksForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchTurnChunksWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchTurnChunksWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchTurnChunksWsResponse'")
 	}
 	dataChan_ <- wsResp
 	return nil

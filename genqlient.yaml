@@ -18,6 +18,9 @@ bindings:
     type: string
   timestamptz:
     type: string
+  # Postgres DATE (model_content_restrictions.verified_at, migration 133).
+  date:
+    type: string
   jsonb:
     type: encoding/json.RawMessage
   bigint:
