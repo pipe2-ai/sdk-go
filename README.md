@@ -1,8 +1,9 @@
 # pipe2-ai/sdk-go
 
-Official Go SDK for [Pipe2.ai](https://pipe2.ai) — run AI media pipelines
-(video generation, image generation, text-to-speech, video reframing) and track
-their results from Go.
+Official Go SDK for [Pipe2.ai](https://pipe2.ai) — the AI video editor and
+composable media pipeline platform. Programmatically edit video, apply Video
+Styles, add captions and dubbing, generate video/image/audio scenes, and track
+results from Go.
 
 ## Install
 

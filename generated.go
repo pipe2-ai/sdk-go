@@ -593,7 +593,7 @@ func (v *AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoi
 
 // AssistantEditCheckpointResponse is returned by AssistantEditCheckpoint on success.
 type AssistantEditCheckpointResponse struct {
-	// Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop EditAgentWorkflow.
+	// Approve or decline a high-cost edit storyboard checkpoint in chat to resume or stop the edit.
 	Assistant_edit_checkpoint AssistantEditCheckpointAssistant_edit_checkpointAssistant_edit_checkpoint_output `json:"assistant_edit_checkpoint"`
 }
 
@@ -620,7 +620,7 @@ func (v *AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output
 
 // AssistantEditOverageResponse is returned by AssistantEditOverage on success.
 type AssistantEditOverageResponse struct {
-	// Approve or decline additional credits requested mid-edit by EditAgentWorkflow.
+	// Approve or decline additional credits requested mid-edit.
 	Assistant_edit_overage AssistantEditOverageAssistant_edit_overageAssistant_edit_overage_output `json:"assistant_edit_overage"`
 }
 
@@ -1785,11 +1785,13 @@ func (v *CreateAuthHandoffCodeResponse) GetCreate_auth_handoff_code() CreateAuth
 
 // CreatePaymentCreate_paymentPayment_output includes the requested fields of the GraphQL type payment_output.
 type CreatePaymentCreate_paymentPayment_output struct {
-	Success                 bool     `json:"success"`
-	Payment_id              string   `json:"payment_id"`
-	Deposit_address         *string  `json:"deposit_address"`
-	Expected_usdt           *float64 `json:"expected_usdt"`
-	Credits                 float64  `json:"credits"`
+	Success         bool     `json:"success"`
+	Payment_id      string   `json:"payment_id"`
+	Deposit_address *string  `json:"deposit_address"`
+	Expected_usdt   *float64 `json:"expected_usdt"`
+	Credits         float64  `json:"credits"`
+	// Bonus credits a sale adds to this order on top of credits, at no extra cost. 0 or null when the order earns none.
+	Bonus_credits           *int     `json:"bonus_credits"`
 	Network                 *string  `json:"network"`
 	Currency_id             *string  `json:"currency_id"`
 	Expires_at              string   `json:"expires_at"`
@@ -1829,6 +1831,9 @@ func (v *CreatePaymentCreate_paymentPayment_output) GetExpected_usdt() *float64 
 
 // GetCredits returns CreatePaymentCreate_paymentPayment_output.Credits, and is useful for accessing the field via an interface.
 func (v *CreatePaymentCreate_paymentPayment_output) GetCredits() float64 { return v.Credits }
+
+// GetBonus_credits returns CreatePaymentCreate_paymentPayment_output.Bonus_credits, and is useful for accessing the field via an interface.
+func (v *CreatePaymentCreate_paymentPayment_output) GetBonus_credits() *int { return v.Bonus_credits }
 
 // GetNetwork returns CreatePaymentCreate_paymentPayment_output.Network, and is useful for accessing the field via an interface.
 func (v *CreatePaymentCreate_paymentPayment_output) GetNetwork() *string { return v.Network }
@@ -2161,7 +2166,7 @@ func (v *DeleteConversationResponse) GetDelete_conversations_by_pk() *DeleteConv
 // DeleteProjectDelete_projects_by_pkProjects includes the requested fields of the GraphQL type projects.
 // The GraphQL type's documentation follows.
 //
-// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+// columns and relationships of "projects"
 type DeleteProjectDelete_projects_by_pkProjects struct {
 	Id string `json:"id"`
 }
@@ -2513,9 +2518,8 @@ func (v *GetActivePipelineRunsResponse) GetActive_count() GetActivePipelineRunsA
 // GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms includes the requested fields of the GraphQL type affiliate_terms.
 // The GraphQL type's documentation follows.
 //
-// The terms of the affiliate program. The row standard holds the rate every affiliate earns unless an admin gives them one of their own.
+// columns and relationships of "affiliate_terms"
 type GetAffiliateTermsAffiliate_terms_by_pkAffiliate_terms struct {
-	// The share of the price of every pack a referred person buys, in percent.
 	Commission_percent int `json:"commission_percent"`
 }
 
@@ -2538,7 +2542,7 @@ func (v *GetAffiliateTermsResponse) GetAffiliate_terms_by_pk() *GetAffiliateTerm
 // GetAssetTagCountsAsset_tag_counts includes the requested fields of the GraphQL type asset_tag_counts.
 // The GraphQL type's documentation follows.
 //
-// The number of assets that carry each tag, per media type.
+// columns and relationships of "asset_tag_counts"
 type GetAssetTagCountsAsset_tag_counts struct {
 	Tag         *string `json:"tag"`
 	Type        *string `json:"type"`
@@ -2601,7 +2605,7 @@ func (v *GetAssetTagCountsResponse) GetAsset_tag_counts_aggregate() GetAssetTagC
 // GetAssetTagsAsset_tags includes the requested fields of the GraphQL type asset_tags.
 // The GraphQL type's documentation follows.
 //
-// Tags attached to assets, searchable and filterable by media type.
+// columns and relationships of "asset_tags"
 type GetAssetTagsAsset_tags struct {
 	Tag *string `json:"tag"`
 }
@@ -3602,15 +3606,14 @@ func (v *GetChatFileMessagesResponse) GetMessages() []GetChatFileMessagesMessage
 // GetChatProjectsProjects includes the requested fields of the GraphQL type projects.
 // The GraphQL type's documentation follows.
 //
-// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+// columns and relationships of "projects"
 type GetChatProjectsProjects struct {
-	Id      string  `json:"id"`
-	Chat_id *string `json:"chat_id"`
-	// What the project's folder holds; it counts toward the owner's storage.
-	Size_bytes int64  `json:"size_bytes"`
-	Created_at string `json:"created_at"`
-	Updated_at string `json:"updated_at"`
-	// What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size.
+	Id         string  `json:"id"`
+	Chat_id    *string `json:"chat_id"`
+	Size_bytes int64   `json:"size_bytes"`
+	Created_at string  `json:"created_at"`
+	Updated_at string  `json:"updated_at"`
+	// A computed field, executes function "project_view"
 	View *json.RawMessage `json:"view"`
 }
 
@@ -4311,7 +4314,7 @@ type GetDashboardRunPipeline_runs_by_pkPipeline_runs struct {
 	Conversation_id         *string          `json:"conversation_id"`
 	// An object relationship
 	Conversation *GetDashboardRunPipeline_runs_by_pkPipeline_runsConversationConversations `json:"conversation"`
-	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	// A computed field, executes function "pipeline_run_pipeline_name"
 	Pipeline_name *string `json:"pipeline_name"`
 	// An object relationship
 	Pipeline GetDashboardRunPipeline_runs_by_pkPipeline_runsPipelinePipelines `json:"pipeline"`
@@ -4704,7 +4707,7 @@ type GetDashboardRunsPipeline_runs struct {
 	Id string `json:"id"`
 	// An object relationship
 	Pipeline GetDashboardRunsPipeline_runsPipelinePipelines `json:"pipeline"`
-	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	// A computed field, executes function "pipeline_run_pipeline_name"
 	Pipeline_name           *string          `json:"pipeline_name"`
 	Status                  string           `json:"status"`
 	Input                   json.RawMessage  `json:"input"`
@@ -5043,13 +5046,10 @@ func (v *GetExpiringCreditsResponse) GetUser_credit_balance_breakdown() []GetExp
 // GetExpiringCreditsUser_credit_balance_breakdown includes the requested fields of the GraphQL type user_credit_balance_breakdown.
 // The GraphQL type's documentation follows.
 //
-// The part of the caller's balance that expires: credits given back to retry a failed run, and any other grant with an expiry.
+// columns and relationships of "user_credit_balance_breakdown"
 type GetExpiringCreditsUser_credit_balance_breakdown struct {
-	// Credits given back to retry a failed run, not yet spent, in millicredits.
-	Retry_mc *int64 `json:"retry_mc"`
-	// Credits on the balance that expire, in millicredits.
-	Expiring_mc *int64 `json:"expiring_mc"`
-	// When the first of the expiring credits expires. Null when nothing expires.
+	Retry_mc       *int64  `json:"retry_mc"`
+	Expiring_mc    *int64  `json:"expiring_mc"`
 	Next_expiry_at *string `json:"next_expiry_at"`
 }
 
@@ -5065,6 +5065,30 @@ func (v *GetExpiringCreditsUser_credit_balance_breakdown) GetExpiring_mc() *int6
 func (v *GetExpiringCreditsUser_credit_balance_breakdown) GetNext_expiry_at() *string {
 	return v.Next_expiry_at
 }
+
+// GetFailedTurnsResponse is returned by GetFailedTurns on success.
+type GetFailedTurnsResponse struct {
+	// An array relationship
+	Turns []GetFailedTurnsTurns `json:"turns"`
+}
+
+// GetTurns returns GetFailedTurnsResponse.Turns, and is useful for accessing the field via an interface.
+func (v *GetFailedTurnsResponse) GetTurns() []GetFailedTurnsTurns { return v.Turns }
+
+// GetFailedTurnsTurns includes the requested fields of the GraphQL type turns.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "turns"
+type GetFailedTurnsTurns struct {
+	Id    string  `json:"id"`
+	Error *string `json:"error"`
+}
+
+// GetId returns GetFailedTurnsTurns.Id, and is useful for accessing the field via an interface.
+func (v *GetFailedTurnsTurns) GetId() string { return v.Id }
+
+// GetError returns GetFailedTurnsTurns.Error, and is useful for accessing the field via an interface.
+func (v *GetFailedTurnsTurns) GetError() *string { return v.Error }
 
 // GetHouseStyleAssistant_memory includes the requested fields of the GraphQL type assistant_memory.
 // The GraphQL type's documentation follows.
@@ -5211,11 +5235,10 @@ func (v *GetLatestTurnTurns) __premarshalJSON() (*__premarshalGetLatestTurnTurns
 // GetLocalizedPricesCountries includes the requested fields of the GraphQL type countries.
 // The GraphQL type's documentation follows.
 //
-// ISO 3166-1 alpha-2, plus a literal '*' row meaning "any country".
+// columns and relationships of "countries"
 type GetLocalizedPricesCountries struct {
-	Code string `json:"code"`
-	Name string `json:"name"`
-	// ISO-4217 code of the country's current legal tender (CLDR currencyData). DISPLAY ONLY — every rail still settles in USD, so this never touches the amount charged.
+	Code     string  `json:"code"`
+	Name     string  `json:"name"`
 	Currency *string `json:"currency"`
 }
 
@@ -5231,7 +5254,7 @@ func (v *GetLocalizedPricesCountries) GetCurrency() *string { return v.Currency 
 // GetLocalizedPricesLocalized_product_prices includes the requested fields of the GraphQL type localized_product_prices.
 // The GraphQL type's documentation follows.
 //
-// Indicative local display prices for the current public credit packs. Provider quotes remain authoritative for settlement.
+// columns and relationships of "localized_product_prices"
 type GetLocalizedPricesLocalized_product_prices struct {
 	Product_kind    *string  `json:"product_kind"`
 	Product_slug    *string  `json:"product_slug"`
@@ -5429,7 +5452,7 @@ func (v *GetMessagesResponse) GetMessages() []GetMessagesMessages { return v.Mes
 // columns and relationships of "affiliates"
 type GetMyAffiliateAffiliates struct {
 	Id string `json:"id"`
-	// The rate the affiliate earns, in percent of the price of every pack the people they brought buy - their own, or the standard one.
+	// A computed field, executes function "affiliate_commission_percent"
 	Commission_percent *int  `json:"commission_percent"`
 	Is_active          *bool `json:"is_active"`
 	// An array relationship
@@ -5631,6 +5654,97 @@ func (v *GetMyApiKeysResponse) GetPersonal_access_tokens_aggregate() GetMyApiKey
 	return v.Personal_access_tokens_aggregate
 }
 
+// GetMyAuditEventsResponse is returned by GetMyAuditEvents on success.
+type GetMyAuditEventsResponse struct {
+	// fetch data from the table: "user_audit_events"
+	User_audit_events []GetMyAuditEventsUser_audit_events `json:"user_audit_events"`
+	// fetch aggregated fields from the table: "user_audit_events"
+	User_audit_events_aggregate GetMyAuditEventsUser_audit_events_aggregate `json:"user_audit_events_aggregate"`
+}
+
+// GetUser_audit_events returns GetMyAuditEventsResponse.User_audit_events, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsResponse) GetUser_audit_events() []GetMyAuditEventsUser_audit_events {
+	return v.User_audit_events
+}
+
+// GetUser_audit_events_aggregate returns GetMyAuditEventsResponse.User_audit_events_aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsResponse) GetUser_audit_events_aggregate() GetMyAuditEventsUser_audit_events_aggregate {
+	return v.User_audit_events_aggregate
+}
+
+// GetMyAuditEventsUser_audit_events includes the requested fields of the GraphQL type user_audit_events.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "user_audit_events"
+type GetMyAuditEventsUser_audit_events struct {
+	Id           string          `json:"id"`
+	Category     string          `json:"category"`
+	Action       string          `json:"action"`
+	Actor_kind   string          `json:"actor_kind"`
+	Actor_id     *string         `json:"actor_id"`
+	Ip_address   *string         `json:"ip_address"`
+	Country_code *string         `json:"country_code"`
+	User_agent   *string         `json:"user_agent"`
+	Metadata     json.RawMessage `json:"metadata"`
+	Created_at   string          `json:"created_at"`
+}
+
+// GetId returns GetMyAuditEventsUser_audit_events.Id, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetId() string { return v.Id }
+
+// GetCategory returns GetMyAuditEventsUser_audit_events.Category, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetCategory() string { return v.Category }
+
+// GetAction returns GetMyAuditEventsUser_audit_events.Action, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetAction() string { return v.Action }
+
+// GetActor_kind returns GetMyAuditEventsUser_audit_events.Actor_kind, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetActor_kind() string { return v.Actor_kind }
+
+// GetActor_id returns GetMyAuditEventsUser_audit_events.Actor_id, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetActor_id() *string { return v.Actor_id }
+
+// GetIp_address returns GetMyAuditEventsUser_audit_events.Ip_address, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetIp_address() *string { return v.Ip_address }
+
+// GetCountry_code returns GetMyAuditEventsUser_audit_events.Country_code, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetCountry_code() *string { return v.Country_code }
+
+// GetUser_agent returns GetMyAuditEventsUser_audit_events.User_agent, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetUser_agent() *string { return v.User_agent }
+
+// GetMetadata returns GetMyAuditEventsUser_audit_events.Metadata, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetMetadata() json.RawMessage { return v.Metadata }
+
+// GetCreated_at returns GetMyAuditEventsUser_audit_events.Created_at, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events) GetCreated_at() string { return v.Created_at }
+
+// GetMyAuditEventsUser_audit_events_aggregate includes the requested fields of the GraphQL type user_audit_events_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "user_audit_events"
+type GetMyAuditEventsUser_audit_events_aggregate struct {
+	Aggregate *GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetMyAuditEventsUser_audit_events_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events_aggregate) GetAggregate() *GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields includes the requested fields of the GraphQL type user_audit_events_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "user_audit_events"
+type GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetMyAuditEventsUser_audit_events_aggregateAggregateUser_audit_events_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
 // GetMyReferralsGet_my_referralsGet_my_referrals_output includes the requested fields of the GraphQL type get_my_referrals_output.
 type GetMyReferralsGet_my_referralsGet_my_referrals_output struct {
 	Total_referrals int `json:"total_referrals"`
@@ -5795,7 +5909,6 @@ func (v *GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fields) 
 //
 // aggregate sum on columns
 type GetMyStorageUsageProjects_aggregateAggregateProjects_aggregate_fieldsSumProjects_sum_fields struct {
-	// What the project's folder holds; it counts toward the owner's storage.
 	Size_bytes *int64 `json:"size_bytes"`
 }
 
@@ -5832,26 +5945,17 @@ func (v *GetMyStorageUsageResponse) GetUser_storage_quotas() []GetMyStorageUsage
 // GetMyStorageUsageUser_storage_quotas includes the requested fields of the GraphQL type user_storage_quotas.
 // The GraphQL type's documentation follows.
 //
-// The caller's upload limits: the step of library storage their credits bought in the last 12 months reach, plus any extra storage on the account.
+// columns and relationships of "user_storage_quotas"
 type GetMyStorageUsageUser_storage_quotas struct {
-	// Step of library storage the limits come from.
-	Tier_slug *string `json:"tier_slug"`
-	// Credits bought in the last 12 months, in millicredits. Free credits do not count.
-	Purchased_mc *int64 `json:"purchased_mc"`
-	// When the step ends if nothing more is bought. Null on the step everyone has.
-	Tier_until *string `json:"tier_until"`
-	// Library storage of the step, in bytes.
-	Tier_storage_bytes *int64 `json:"tier_storage_bytes"`
-	// Extra library storage added to this account, in bytes. It stays whatever the step.
-	Extra_storage_bytes *int64 `json:"extra_storage_bytes"`
-	// Total library storage allowed, in bytes: tier_storage_bytes plus extra_storage_bytes.
-	Max_storage_bytes *int64 `json:"max_storage_bytes"`
-	// Largest single file allowed for each asset type, in bytes, keyed by type.
-	Max_upload_bytes *json.RawMessage `json:"max_upload_bytes"`
-	// Credits bought in the last 12 months, in millicredits, from which the next step holds. Null on the largest step.
-	Next_tier_purchased_mc *int64 `json:"next_tier_purchased_mc"`
-	// Library storage of the next step, in bytes. Null on the largest step.
-	Next_tier_storage_bytes *int64 `json:"next_tier_storage_bytes"`
+	Tier_slug               *string          `json:"tier_slug"`
+	Purchased_mc            *int64           `json:"purchased_mc"`
+	Tier_until              *string          `json:"tier_until"`
+	Tier_storage_bytes      *int64           `json:"tier_storage_bytes"`
+	Extra_storage_bytes     *int64           `json:"extra_storage_bytes"`
+	Max_storage_bytes       *int64           `json:"max_storage_bytes"`
+	Max_upload_bytes        *json.RawMessage `json:"max_upload_bytes"`
+	Next_tier_purchased_mc  *int64           `json:"next_tier_purchased_mc"`
+	Next_tier_storage_bytes *int64           `json:"next_tier_storage_bytes"`
 }
 
 // GetTier_slug returns GetMyStorageUsageUser_storage_quotas.Tier_slug, and is useful for accessing the field via an interface.
@@ -6113,11 +6217,13 @@ func (v *GetNotificationsUnreadNotifications_aggregateAggregateNotifications_agg
 
 // GetPaymentGet_payment_statusPayment_output includes the requested fields of the GraphQL type payment_output.
 type GetPaymentGet_payment_statusPayment_output struct {
-	Success                 bool     `json:"success"`
-	Payment_id              string   `json:"payment_id"`
-	Provider                string   `json:"provider"`
-	Status                  string   `json:"status"`
-	Credits                 float64  `json:"credits"`
+	Success    bool    `json:"success"`
+	Payment_id string  `json:"payment_id"`
+	Provider   string  `json:"provider"`
+	Status     string  `json:"status"`
+	Credits    float64 `json:"credits"`
+	// Bonus credits a sale adds to this order on top of credits, at no extra cost. 0 or null when the order earns none.
+	Bonus_credits           *int     `json:"bonus_credits"`
 	Expected_usdt           *float64 `json:"expected_usdt"`
 	Amount_paid_usdt        *float64 `json:"amount_paid_usdt"`
 	Deposit_address         *string  `json:"deposit_address"`
@@ -6153,6 +6259,9 @@ func (v *GetPaymentGet_payment_statusPayment_output) GetStatus() string { return
 
 // GetCredits returns GetPaymentGet_payment_statusPayment_output.Credits, and is useful for accessing the field via an interface.
 func (v *GetPaymentGet_payment_statusPayment_output) GetCredits() float64 { return v.Credits }
+
+// GetBonus_credits returns GetPaymentGet_payment_statusPayment_output.Bonus_credits, and is useful for accessing the field via an interface.
+func (v *GetPaymentGet_payment_statusPayment_output) GetBonus_credits() *int { return v.Bonus_credits }
 
 // GetExpected_usdt returns GetPaymentGet_payment_statusPayment_output.Expected_usdt, and is useful for accessing the field via an interface.
 func (v *GetPaymentGet_payment_statusPayment_output) GetExpected_usdt() *float64 {
@@ -6311,9 +6420,8 @@ type GetPipelineBySlugPipelines struct {
 	Ui_schema         json.RawMessage                                                         `json:"ui_schema"`
 	Output_schema     json.RawMessage                                                         `json:"output_schema"`
 	Tags              []string                                                                `json:"tags"`
-	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
-	Hints       json.RawMessage `json:"hints"`
-	Cancellable bool            `json:"cancellable"`
+	Hints             json.RawMessage                                                         `json:"hints"`
+	Cancellable       bool                                                                    `json:"cancellable"`
 	// An array relationship
 	Translations []GetPipelineBySlugPipelinesTranslationsPipeline_translations `json:"translations"`
 }
@@ -6469,7 +6577,7 @@ type GetPipelineRunPipeline_runs_by_pkPipeline_runs struct {
 	Share_token             *string          `json:"share_token"`
 	Share_watermark         bool             `json:"share_watermark"`
 	Conversation_id         *string          `json:"conversation_id"`
-	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	// A computed field, executes function "pipeline_run_pipeline_name"
 	Pipeline_name *string `json:"pipeline_name"`
 	// An object relationship
 	Pipeline GetPipelineRunPipeline_runs_by_pkPipeline_runsPipelinePipelines `json:"pipeline"`
@@ -7120,7 +7228,7 @@ type GetPipelineRunsPipeline_runs struct {
 	Id string `json:"id"`
 	// An object relationship
 	Pipeline GetPipelineRunsPipeline_runsPipelinePipelines `json:"pipeline"`
-	// The name of the pipeline a run ran, also after it left the catalogue; null for an internal pipeline.
+	// A computed field, executes function "pipeline_run_pipeline_name"
 	Pipeline_name           *string                                                              `json:"pipeline_name"`
 	Status                  string                                                               `json:"status"`
 	Input                   json.RawMessage                                                      `json:"input"`
@@ -7418,17 +7526,16 @@ func (v *GetPipelineSlugAliasesResponse) GetPipeline_slug_aliases() []GetPipelin
 //
 // columns and relationships of "pipelines"
 type GetPipelinesListPipelines struct {
-	Id          string   `json:"id"`
-	Slug        string   `json:"slug"`
-	Name        string   `json:"name"`
-	Description *string  `json:"description"`
-	Category    string   `json:"category"`
-	Icon_url    *string  `json:"icon_url"`
-	Preview_url *string  `json:"preview_url"`
-	Providers   []string `json:"providers"`
-	Models      []string `json:"models"`
-	Tags        []string `json:"tags"`
-	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
+	Id          string          `json:"id"`
+	Slug        string          `json:"slug"`
+	Name        string          `json:"name"`
+	Description *string         `json:"description"`
+	Category    string          `json:"category"`
+	Icon_url    *string         `json:"icon_url"`
+	Preview_url *string         `json:"preview_url"`
+	Providers   []string        `json:"providers"`
+	Models      []string        `json:"models"`
+	Tags        []string        `json:"tags"`
 	Hints       json.RawMessage `json:"hints"`
 	Cancellable bool            `json:"cancellable"`
 	Api_only    bool            `json:"api_only"`
@@ -7504,10 +7611,9 @@ type GetPipelinesPipelines struct {
 	Seo_content       *string                                                            `json:"seo_content"`
 	Seo_faq           *json.RawMessage                                                   `json:"seo_faq"`
 	Tags              []string                                                           `json:"tags"`
-	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
-	Hints       json.RawMessage `json:"hints"`
-	Cancellable bool            `json:"cancellable"`
-	Api_only    bool            `json:"api_only"`
+	Hints             json.RawMessage                                                    `json:"hints"`
+	Cancellable       bool                                                               `json:"cancellable"`
+	Api_only          bool                                                               `json:"api_only"`
 	// An array relationship
 	Translations []GetPipelinesPipelinesTranslationsPipeline_translations `json:"translations"`
 	// An array relationship
@@ -7802,15 +7908,14 @@ func (v *GetPipelinesResponse) GetPipelines() []GetPipelinesPipelines { return v
 // GetProjectProjects_by_pkProjects includes the requested fields of the GraphQL type projects.
 // The GraphQL type's documentation follows.
 //
-// An editing project: what the video pipelines decided for one edit, continued run after run, and a folder of its files.
+// columns and relationships of "projects"
 type GetProjectProjects_by_pkProjects struct {
-	Id      string  `json:"id"`
-	Chat_id *string `json:"chat_id"`
-	// What the project's folder holds; it counts toward the owner's storage.
-	Size_bytes int64  `json:"size_bytes"`
-	Created_at string `json:"created_at"`
-	Updated_at string `json:"updated_at"`
-	// What you read of an editing project: its sources, each section (the sound effects among them) with its version, whether it is current, a line about it and its renders, the versions it kept and its size.
+	Id         string  `json:"id"`
+	Chat_id    *string `json:"chat_id"`
+	Size_bytes int64   `json:"size_bytes"`
+	Created_at string  `json:"created_at"`
+	Updated_at string  `json:"updated_at"`
+	// A computed field, executes function "project_view"
 	View *json.RawMessage `json:"view"`
 }
 
@@ -8091,15 +8196,12 @@ func (v *GetStorageTiersResponse) GetStorage_tiers() []GetStorageTiersStorage_ti
 // GetStorageTiersStorage_tiers includes the requested fields of the GraphQL type storage_tiers.
 // The GraphQL type's documentation follows.
 //
-// The steps of library storage: a person is on the largest step whose min_purchased_mc they have bought in the last 12 months. The step at 0 is everyone's.
+// columns and relationships of "storage_tiers"
 type GetStorageTiersStorage_tiers struct {
-	Slug string `json:"slug"`
-	// Credits bought in the last 12 months, in millicredits, from which the step holds.
-	Min_purchased_mc int64 `json:"min_purchased_mc"`
-	// Library storage the step allows, in bytes.
-	Max_storage_bytes int64 `json:"max_storage_bytes"`
-	// Largest single file allowed for each asset type, in bytes, keyed by type.
-	Max_upload_bytes json.RawMessage `json:"max_upload_bytes"`
+	Slug              string          `json:"slug"`
+	Min_purchased_mc  int64           `json:"min_purchased_mc"`
+	Max_storage_bytes int64           `json:"max_storage_bytes"`
+	Max_upload_bytes  json.RawMessage `json:"max_upload_bytes"`
 }
 
 // GetSlug returns GetStorageTiersStorage_tiers.Slug, and is useful for accessing the field via an interface.
@@ -8369,9 +8471,8 @@ func (v *GetWelcomeGrantResponse) GetWelcome_grants_by_pk() *GetWelcomeGrantWelc
 // GetWelcomeGrantWelcome_grants_by_pkWelcome_grants includes the requested fields of the GraphQL type welcome_grants.
 // The GraphQL type's documentation follows.
 //
-// Credits given once to a new account. The row signup is the welcome grant every new account gets after it confirms its email.
+// columns and relationships of "welcome_grants"
 type GetWelcomeGrantWelcome_grants_by_pkWelcome_grants struct {
-	// The grant, in millicredits.
 	Credits_mc int64 `json:"credits_mc"`
 }
 
@@ -8598,7 +8699,7 @@ func (v *LogoutLogoutLogout_output) GetSuccess() bool { return v.Success }
 
 // LogoutResponse is returned by Logout on success.
 type LogoutResponse struct {
-	// Revoke all Kratos sessions for the current user
+	// Sign out and revoke active sessions for the current user
 	Logout LogoutLogoutLogout_output `json:"logout"`
 }
 
@@ -9149,9 +9250,8 @@ type ModelsModels struct {
 	Poster_url       *string                            `json:"poster_url"`
 	Max_input_images *int                               `json:"max_input_images"`
 	Featured         bool                               `json:"featured"`
-	// Pipe2 editorial output-quality score. NULL means not yet assessed.
-	Quality_score *int16 `json:"quality_score"`
-	Sort_order    int    `json:"sort_order"`
+	Quality_score    *int16                             `json:"quality_score"`
+	Sort_order       int                                `json:"sort_order"`
 	// An array relationship
 	Capabilities []ModelsModelsCapabilitiesModel_capabilities `json:"capabilities"`
 	// An array relationship
@@ -9593,8 +9693,7 @@ type PipelineModelsPipeline_modelsModelModels struct {
 	Description      string  `json:"description"`
 	Long_description *string `json:"long_description"`
 	Provider         string  `json:"provider"`
-	// Pipe2 editorial output-quality score. NULL means not yet assessed.
-	Quality_score *int16 `json:"quality_score"`
+	Quality_score    *int16  `json:"quality_score"`
 	// An array relationship
 	Capabilities []PipelineModelsPipeline_modelsModelModelsCapabilitiesModel_capabilities `json:"capabilities"`
 	// An object relationship
@@ -10271,31 +10370,6 @@ func (v *RateMessageResponse) GetInsert_message_ratings_one() *RateMessageInsert
 	return v.Insert_message_ratings_one
 }
 
-// RegisterRegisterAuth_result includes the requested fields of the GraphQL type auth_result.
-type RegisterRegisterAuth_result struct {
-	Success bool    `json:"success"`
-	Message string  `json:"message"`
-	Token   *string `json:"token"`
-}
-
-// GetSuccess returns RegisterRegisterAuth_result.Success, and is useful for accessing the field via an interface.
-func (v *RegisterRegisterAuth_result) GetSuccess() bool { return v.Success }
-
-// GetMessage returns RegisterRegisterAuth_result.Message, and is useful for accessing the field via an interface.
-func (v *RegisterRegisterAuth_result) GetMessage() string { return v.Message }
-
-// GetToken returns RegisterRegisterAuth_result.Token, and is useful for accessing the field via an interface.
-func (v *RegisterRegisterAuth_result) GetToken() *string { return v.Token }
-
-// RegisterResponse is returned by Register on success.
-type RegisterResponse struct {
-	// Create an account with email and password
-	Register RegisterRegisterAuth_result `json:"register"`
-}
-
-// GetRegister returns RegisterResponse.Register, and is useful for accessing the field via an interface.
-func (v *RegisterResponse) GetRegister() RegisterRegisterAuth_result { return v.Register }
-
 // RenameConversationResponse is returned by RenameConversation on success.
 type RenameConversationResponse struct {
 	// update single row of the table: "conversations"
@@ -10627,17 +10701,16 @@ func (v *SaveAssistantLimitsResponse) GetInsert_assistant_settings_one() *SaveAs
 //
 // columns and relationships of "pipelines"
 type SearchPipelinesPipelines struct {
-	Id          string   `json:"id"`
-	Slug        string   `json:"slug"`
-	Name        string   `json:"name"`
-	Description *string  `json:"description"`
-	Category    string   `json:"category"`
-	Icon_url    *string  `json:"icon_url"`
-	Preview_url *string  `json:"preview_url"`
-	Providers   []string `json:"providers"`
-	Models      []string `json:"models"`
-	Tags        []string `json:"tags"`
-	// Structured metadata for AI orchestrators: best_for, avoid_for, limitations, output_characteristics, composability, quality_tips
+	Id          string          `json:"id"`
+	Slug        string          `json:"slug"`
+	Name        string          `json:"name"`
+	Description *string         `json:"description"`
+	Category    string          `json:"category"`
+	Icon_url    *string         `json:"icon_url"`
+	Preview_url *string         `json:"preview_url"`
+	Providers   []string        `json:"providers"`
+	Models      []string        `json:"models"`
+	Tags        []string        `json:"tags"`
 	Hints       json.RawMessage `json:"hints"`
 	Cancellable bool            `json:"cancellable"`
 	// An array relationship
@@ -10748,6 +10821,56 @@ func (v *SearchPipelinesResponse) GetPipelines() []SearchPipelinesPipelines { re
 // GetPipelines_aggregate returns SearchPipelinesResponse.Pipelines_aggregate, and is useful for accessing the field via an interface.
 func (v *SearchPipelinesResponse) GetPipelines_aggregate() SearchPipelinesPipelines_aggregate {
 	return v.Pipelines_aggregate
+}
+
+// SetAccountCountryResponse is returned by SetAccountCountry on success.
+type SetAccountCountryResponse struct {
+	// update data of the table: "users"
+	Update_users *SetAccountCountryUpdate_usersUsers_mutation_response `json:"update_users"`
+}
+
+// GetUpdate_users returns SetAccountCountryResponse.Update_users, and is useful for accessing the field via an interface.
+func (v *SetAccountCountryResponse) GetUpdate_users() *SetAccountCountryUpdate_usersUsers_mutation_response {
+	return v.Update_users
+}
+
+// SetAccountCountryUpdate_usersUsers_mutation_response includes the requested fields of the GraphQL type users_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "users"
+type SetAccountCountryUpdate_usersUsers_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns SetAccountCountryUpdate_usersUsers_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *SetAccountCountryUpdate_usersUsers_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
+}
+
+// SetAccountLocaleResponse is returned by SetAccountLocale on success.
+type SetAccountLocaleResponse struct {
+	// update data of the table: "users"
+	Update_users *SetAccountLocaleUpdate_usersUsers_mutation_response `json:"update_users"`
+}
+
+// GetUpdate_users returns SetAccountLocaleResponse.Update_users, and is useful for accessing the field via an interface.
+func (v *SetAccountLocaleResponse) GetUpdate_users() *SetAccountLocaleUpdate_usersUsers_mutation_response {
+	return v.Update_users
+}
+
+// SetAccountLocaleUpdate_usersUsers_mutation_response includes the requested fields of the GraphQL type users_mutation_response.
+// The GraphQL type's documentation follows.
+//
+// response of any mutation on the table "users"
+type SetAccountLocaleUpdate_usersUsers_mutation_response struct {
+	// number of rows affected by the mutation
+	Affected_rows int `json:"affected_rows"`
+}
+
+// GetAffected_rows returns SetAccountLocaleUpdate_usersUsers_mutation_response.Affected_rows, and is useful for accessing the field via an interface.
+func (v *SetAccountLocaleUpdate_usersUsers_mutation_response) GetAffected_rows() int {
+	return v.Affected_rows
 }
 
 // SetAssistantMemoryInsert_assistant_settings_oneAssistant_settings includes the requested fields of the GraphQL type assistant_settings.
@@ -12319,12 +12442,123 @@ func (v *UserAssetImportsResponse) GetAsset_imports() []UserAssetImportsAsset_im
 	return v.Asset_imports
 }
 
+// Boolean expression to filter rows from the table "user_audit_events". All fields are combined with a logical 'AND'.
+type User_audit_events_bool_exp struct {
+	And          []User_audit_events_bool_exp `json:"_and"`
+	Not          *User_audit_events_bool_exp  `json:"_not"`
+	Or           []User_audit_events_bool_exp `json:"_or"`
+	Action       *String_comparison_exp       `json:"action"`
+	Actor_id     *Uuid_comparison_exp         `json:"actor_id"`
+	Actor_kind   *String_comparison_exp       `json:"actor_kind"`
+	Category     *String_comparison_exp       `json:"category"`
+	Country_code *String_comparison_exp       `json:"country_code"`
+	Created_at   *Timestamptz_comparison_exp  `json:"created_at"`
+	Id           *Uuid_comparison_exp         `json:"id"`
+	Ip_address   *String_comparison_exp       `json:"ip_address"`
+	Metadata     *Jsonb_comparison_exp        `json:"metadata"`
+	User         *Users_bool_exp              `json:"user"`
+	User_agent   *String_comparison_exp       `json:"user_agent"`
+}
+
+// GetAnd returns User_audit_events_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetAnd() []User_audit_events_bool_exp { return v.And }
+
+// GetNot returns User_audit_events_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetNot() *User_audit_events_bool_exp { return v.Not }
+
+// GetOr returns User_audit_events_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetOr() []User_audit_events_bool_exp { return v.Or }
+
+// GetAction returns User_audit_events_bool_exp.Action, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetAction() *String_comparison_exp { return v.Action }
+
+// GetActor_id returns User_audit_events_bool_exp.Actor_id, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetActor_id() *Uuid_comparison_exp { return v.Actor_id }
+
+// GetActor_kind returns User_audit_events_bool_exp.Actor_kind, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetActor_kind() *String_comparison_exp { return v.Actor_kind }
+
+// GetCategory returns User_audit_events_bool_exp.Category, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetCategory() *String_comparison_exp { return v.Category }
+
+// GetCountry_code returns User_audit_events_bool_exp.Country_code, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetCountry_code() *String_comparison_exp { return v.Country_code }
+
+// GetCreated_at returns User_audit_events_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetId returns User_audit_events_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetIp_address returns User_audit_events_bool_exp.Ip_address, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetIp_address() *String_comparison_exp { return v.Ip_address }
+
+// GetMetadata returns User_audit_events_bool_exp.Metadata, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetMetadata() *Jsonb_comparison_exp { return v.Metadata }
+
+// GetUser returns User_audit_events_bool_exp.User, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetUser() *Users_bool_exp { return v.User }
+
+// GetUser_agent returns User_audit_events_bool_exp.User_agent, and is useful for accessing the field via an interface.
+func (v *User_audit_events_bool_exp) GetUser_agent() *String_comparison_exp { return v.User_agent }
+
+// Ordering options when selecting data from "user_audit_events".
+type User_audit_events_order_by struct {
+	Action       *Order_by       `json:"action"`
+	Actor_id     *Order_by       `json:"actor_id"`
+	Actor_kind   *Order_by       `json:"actor_kind"`
+	Category     *Order_by       `json:"category"`
+	Country_code *Order_by       `json:"country_code"`
+	Created_at   *Order_by       `json:"created_at"`
+	Id           *Order_by       `json:"id"`
+	Ip_address   *Order_by       `json:"ip_address"`
+	Metadata     *Order_by       `json:"metadata"`
+	User         *Users_order_by `json:"user"`
+	User_agent   *Order_by       `json:"user_agent"`
+}
+
+// GetAction returns User_audit_events_order_by.Action, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetAction() *Order_by { return v.Action }
+
+// GetActor_id returns User_audit_events_order_by.Actor_id, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetActor_id() *Order_by { return v.Actor_id }
+
+// GetActor_kind returns User_audit_events_order_by.Actor_kind, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetActor_kind() *Order_by { return v.Actor_kind }
+
+// GetCategory returns User_audit_events_order_by.Category, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetCategory() *Order_by { return v.Category }
+
+// GetCountry_code returns User_audit_events_order_by.Country_code, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetCountry_code() *Order_by { return v.Country_code }
+
+// GetCreated_at returns User_audit_events_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetId returns User_audit_events_order_by.Id, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetId() *Order_by { return v.Id }
+
+// GetIp_address returns User_audit_events_order_by.Ip_address, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetIp_address() *Order_by { return v.Ip_address }
+
+// GetMetadata returns User_audit_events_order_by.Metadata, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetMetadata() *Order_by { return v.Metadata }
+
+// GetUser returns User_audit_events_order_by.User, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetUser() *Users_order_by { return v.User }
+
+// GetUser_agent returns User_audit_events_order_by.User_agent, and is useful for accessing the field via an interface.
+func (v *User_audit_events_order_by) GetUser_agent() *Order_by { return v.User_agent }
+
 // Boolean expression to filter rows from the table "users". All fields are combined with a logical 'AND'.
 type Users_bool_exp struct {
-	And        []Users_bool_exp            `json:"_and"`
-	Not        *Users_bool_exp             `json:"_not"`
-	Or         []Users_bool_exp            `json:"_or"`
-	Updated_at *Timestamptz_comparison_exp `json:"updated_at"`
+	And            []Users_bool_exp            `json:"_and"`
+	Not            *Users_bool_exp             `json:"_not"`
+	Or             []Users_bool_exp            `json:"_or"`
+	Country        *String_comparison_exp      `json:"country"`
+	Country_source *String_comparison_exp      `json:"country_source"`
+	Locale         *String_comparison_exp      `json:"locale"`
+	Updated_at     *Timestamptz_comparison_exp `json:"updated_at"`
 }
 
 // GetAnd returns Users_bool_exp.And, and is useful for accessing the field via an interface.
@@ -12336,8 +12570,37 @@ func (v *Users_bool_exp) GetNot() *Users_bool_exp { return v.Not }
 // GetOr returns Users_bool_exp.Or, and is useful for accessing the field via an interface.
 func (v *Users_bool_exp) GetOr() []Users_bool_exp { return v.Or }
 
+// GetCountry returns Users_bool_exp.Country, and is useful for accessing the field via an interface.
+func (v *Users_bool_exp) GetCountry() *String_comparison_exp { return v.Country }
+
+// GetCountry_source returns Users_bool_exp.Country_source, and is useful for accessing the field via an interface.
+func (v *Users_bool_exp) GetCountry_source() *String_comparison_exp { return v.Country_source }
+
+// GetLocale returns Users_bool_exp.Locale, and is useful for accessing the field via an interface.
+func (v *Users_bool_exp) GetLocale() *String_comparison_exp { return v.Locale }
+
 // GetUpdated_at returns Users_bool_exp.Updated_at, and is useful for accessing the field via an interface.
 func (v *Users_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp { return v.Updated_at }
+
+// Ordering options when selecting data from "users".
+type Users_order_by struct {
+	Country        *Order_by `json:"country"`
+	Country_source *Order_by `json:"country_source"`
+	Locale         *Order_by `json:"locale"`
+	Updated_at     *Order_by `json:"updated_at"`
+}
+
+// GetCountry returns Users_order_by.Country, and is useful for accessing the field via an interface.
+func (v *Users_order_by) GetCountry() *Order_by { return v.Country }
+
+// GetCountry_source returns Users_order_by.Country_source, and is useful for accessing the field via an interface.
+func (v *Users_order_by) GetCountry_source() *Order_by { return v.Country_source }
+
+// GetLocale returns Users_order_by.Locale, and is useful for accessing the field via an interface.
+func (v *Users_order_by) GetLocale() *Order_by { return v.Locale }
+
+// GetUpdated_at returns Users_order_by.Updated_at, and is useful for accessing the field via an interface.
+func (v *Users_order_by) GetUpdated_at() *Order_by { return v.Updated_at }
 
 // Boolean expression to compare columns of type "uuid". All fields are combined with logical 'AND'.
 type Uuid_comparison_exp struct {
@@ -12378,6 +12641,34 @@ func (v *Uuid_comparison_exp) GetNeq() *string { return v.Neq }
 
 // GetNin returns Uuid_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Uuid_comparison_exp) GetNin() []string { return v.Nin }
+
+// WatchAccountRegionResponse is returned by WatchAccountRegion on success.
+type WatchAccountRegionResponse struct {
+	// fetch data from the table: "users"
+	Users []WatchAccountRegionUsers `json:"users"`
+}
+
+// GetUsers returns WatchAccountRegionResponse.Users, and is useful for accessing the field via an interface.
+func (v *WatchAccountRegionResponse) GetUsers() []WatchAccountRegionUsers { return v.Users }
+
+// WatchAccountRegionUsers includes the requested fields of the GraphQL type users.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "users"
+type WatchAccountRegionUsers struct {
+	Country        *string `json:"country"`
+	Country_source *string `json:"country_source"`
+	Locale         *string `json:"locale"`
+}
+
+// GetCountry returns WatchAccountRegionUsers.Country, and is useful for accessing the field via an interface.
+func (v *WatchAccountRegionUsers) GetCountry() *string { return v.Country }
+
+// GetCountry_source returns WatchAccountRegionUsers.Country_source, and is useful for accessing the field via an interface.
+func (v *WatchAccountRegionUsers) GetCountry_source() *string { return v.Country_source }
+
+// GetLocale returns WatchAccountRegionUsers.Locale, and is useful for accessing the field via an interface.
+func (v *WatchAccountRegionUsers) GetLocale() *string { return v.Locale }
 
 // WatchActivePipelineRunsPipeline_runs includes the requested fields of the GraphQL type pipeline_runs.
 // The GraphQL type's documentation follows.
@@ -14554,6 +14845,14 @@ func (v *__GetDashboardRunsInput) GetOffset() *int { return v.Offset }
 // GetWhere returns __GetDashboardRunsInput.Where, and is useful for accessing the field via an interface.
 func (v *__GetDashboardRunsInput) GetWhere() *Pipeline_runs_bool_exp { return v.Where }
 
+// __GetFailedTurnsInput is used internally by genqlient
+type __GetFailedTurnsInput struct {
+	Ids []string `json:"ids"`
+}
+
+// GetIds returns __GetFailedTurnsInput.Ids, and is useful for accessing the field via an interface.
+func (v *__GetFailedTurnsInput) GetIds() []string { return v.Ids }
+
 // __GetLatestTurnInput is used internally by genqlient
 type __GetLatestTurnInput struct {
 	Conversation_id string `json:"conversation_id"`
@@ -14605,6 +14904,26 @@ func (v *__GetMyApiKeysInput) GetLimit() int { return v.Limit }
 
 // GetOffset returns __GetMyApiKeysInput.Offset, and is useful for accessing the field via an interface.
 func (v *__GetMyApiKeysInput) GetOffset() int { return v.Offset }
+
+// __GetMyAuditEventsInput is used internally by genqlient
+type __GetMyAuditEventsInput struct {
+	Where    *User_audit_events_bool_exp  `json:"where"`
+	Order_by []User_audit_events_order_by `json:"order_by"`
+	Limit    int                          `json:"limit"`
+	Offset   int                          `json:"offset"`
+}
+
+// GetWhere returns __GetMyAuditEventsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetMyAuditEventsInput) GetWhere() *User_audit_events_bool_exp { return v.Where }
+
+// GetOrder_by returns __GetMyAuditEventsInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__GetMyAuditEventsInput) GetOrder_by() []User_audit_events_order_by { return v.Order_by }
+
+// GetLimit returns __GetMyAuditEventsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetMyAuditEventsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetMyAuditEventsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetMyAuditEventsInput) GetOffset() int { return v.Offset }
 
 // __GetMyStyleKitsInput is used internally by genqlient
 type __GetMyStyleKitsInput struct {
@@ -14878,26 +15197,6 @@ func (v *__RateMessageInput) GetMessage_id() string { return v.Message_id }
 // GetRating returns __RateMessageInput.Rating, and is useful for accessing the field via an interface.
 func (v *__RateMessageInput) GetRating() string { return v.Rating }
 
-// __RegisterInput is used internally by genqlient
-type __RegisterInput struct {
-	Email         string  `json:"email"`
-	Password      string  `json:"password"`
-	Name          string  `json:"name"`
-	Referral_code *string `json:"referral_code"`
-}
-
-// GetEmail returns __RegisterInput.Email, and is useful for accessing the field via an interface.
-func (v *__RegisterInput) GetEmail() string { return v.Email }
-
-// GetPassword returns __RegisterInput.Password, and is useful for accessing the field via an interface.
-func (v *__RegisterInput) GetPassword() string { return v.Password }
-
-// GetName returns __RegisterInput.Name, and is useful for accessing the field via an interface.
-func (v *__RegisterInput) GetName() string { return v.Name }
-
-// GetReferral_code returns __RegisterInput.Referral_code, and is useful for accessing the field via an interface.
-func (v *__RegisterInput) GetReferral_code() *string { return v.Referral_code }
-
 // __RenameConversationInput is used internally by genqlient
 type __RenameConversationInput struct {
 	Id    string `json:"id"`
@@ -15025,6 +15324,22 @@ func (v *__SearchPipelinesInput) GetOffset() *int { return v.Offset }
 
 // GetSearch returns __SearchPipelinesInput.Search, and is useful for accessing the field via an interface.
 func (v *__SearchPipelinesInput) GetSearch() *string { return v.Search }
+
+// __SetAccountCountryInput is used internally by genqlient
+type __SetAccountCountryInput struct {
+	Country string `json:"country"`
+}
+
+// GetCountry returns __SetAccountCountryInput.Country, and is useful for accessing the field via an interface.
+func (v *__SetAccountCountryInput) GetCountry() string { return v.Country }
+
+// __SetAccountLocaleInput is used internally by genqlient
+type __SetAccountLocaleInput struct {
+	Locale string `json:"locale"`
+}
+
+// GetLocale returns __SetAccountLocaleInput.Locale, and is useful for accessing the field via an interface.
+func (v *__SetAccountLocaleInput) GetLocale() string { return v.Locale }
 
 // __SetAssistantMemoryInput is used internally by genqlient
 type __SetAssistantMemoryInput struct {
@@ -16586,6 +16901,7 @@ mutation CreatePayment ($provider: String!, $attempt_id: uuid!, $credit_pack_slu
 		deposit_address
 		expected_usdt
 		credits
+		bonus_credits
 		network
 		currency_id
 		expires_at
@@ -18370,6 +18686,42 @@ func GetExpiringCredits(
 	return data_, err_
 }
 
+// The query executed by GetFailedTurns.
+const GetFailedTurns_Operation = `
+query GetFailedTurns ($ids: [uuid!]!) {
+	turns(where: {id:{_in:$ids},status:{_eq:"failed"}}) {
+		id
+		error
+	}
+}
+`
+
+// Earlier turns that failed among the messages the chat shows: each keeps its error under its own message, after newer turns.
+func GetFailedTurns(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	ids []string,
+) (data_ *GetFailedTurnsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetFailedTurns",
+		Query:  GetFailedTurns_Operation,
+		Variables: &__GetFailedTurnsInput{
+			Ids: ids,
+		},
+	}
+
+	data_ = &GetFailedTurnsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetHouseStyle.
 const GetHouseStyle_Operation = `
 query GetHouseStyle {
@@ -18710,6 +19062,60 @@ func GetMyApiKeys(
 	return data_, err_
 }
 
+// The query executed by GetMyAuditEvents.
+const GetMyAuditEvents_Operation = `
+query GetMyAuditEvents ($where: user_audit_events_bool_exp, $order_by: [user_audit_events_order_by!], $limit: Int!, $offset: Int!) {
+	user_audit_events(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		category
+		action
+		actor_kind
+		actor_id
+		ip_address
+		country_code
+		user_agent
+		metadata
+		created_at
+	}
+	user_audit_events_aggregate(where: $where) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+func GetMyAuditEvents(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where *User_audit_events_bool_exp,
+	order_by []User_audit_events_order_by,
+	limit int,
+	offset int,
+) (data_ *GetMyAuditEventsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetMyAuditEvents",
+		Query:  GetMyAuditEvents_Operation,
+		Variables: &__GetMyAuditEventsInput{
+			Where:    where,
+			Order_by: order_by,
+			Limit:    limit,
+			Offset:   offset,
+		},
+	}
+
+	data_ = &GetMyAuditEventsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetMyReferrals.
 const GetMyReferrals_Operation = `
 query GetMyReferrals {
@@ -18924,6 +19330,7 @@ query GetPayment ($provider: String!, $id: uuid!) {
 		provider
 		status
 		credits
+		bonus_credits
 		expected_usdt
 		amount_paid_usdt
 		deposit_address
@@ -20470,48 +20877,6 @@ func RateMessage(
 	return data_, err_
 }
 
-// The mutation executed by Register.
-const Register_Operation = `
-mutation Register ($email: String!, $password: String!, $name: String!, $referral_code: String) {
-	register(email: $email, password: $password, name: $name, referral_code: $referral_code) {
-		success
-		message
-		token
-	}
-}
-`
-
-func Register(
-	ctx_ context.Context,
-	client_ graphql.Client,
-	email string,
-	password string,
-	name string,
-	referral_code *string,
-) (data_ *RegisterResponse, err_ error) {
-	req_ := &graphql.Request{
-		OpName: "Register",
-		Query:  Register_Operation,
-		Variables: &__RegisterInput{
-			Email:         email,
-			Password:      password,
-			Name:          name,
-			Referral_code: referral_code,
-		},
-	}
-
-	data_ = &RegisterResponse{}
-	resp_ := &graphql.Response{Data: data_}
-
-	err_ = client_.MakeRequest(
-		ctx_,
-		req_,
-		resp_,
-	)
-
-	return data_, err_
-}
-
 // The mutation executed by RenameConversation.
 const RenameConversation_Operation = `
 mutation RenameConversation ($id: uuid!, $title: String!) {
@@ -20951,6 +21316,76 @@ func SearchPipelines(
 	return data_, err_
 }
 
+// The mutation executed by SetAccountCountry.
+const SetAccountCountry_Operation = `
+mutation SetAccountCountry ($country: String!) {
+	update_users(where: {}, _set: {country:$country}) {
+		affected_rows
+	}
+}
+`
+
+// The person sets the country they pay from: from then on it is theirs (chosen), and no detection replaces it.
+func SetAccountCountry(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	country string,
+) (data_ *SetAccountCountryResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "SetAccountCountry",
+		Query:  SetAccountCountry_Operation,
+		Variables: &__SetAccountCountryInput{
+			Country: country,
+		},
+	}
+
+	data_ = &SetAccountCountryResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by SetAccountLocale.
+const SetAccountLocale_Operation = `
+mutation SetAccountLocale ($locale: String!) {
+	update_users(where: {}, _set: {locale:$locale}) {
+		affected_rows
+	}
+}
+`
+
+// The language of the person's site, kept with the account.
+func SetAccountLocale(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	locale string,
+) (data_ *SetAccountLocaleResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "SetAccountLocale",
+		Query:  SetAccountLocale_Operation,
+		Variables: &__SetAccountLocaleInput{
+			Locale: locale,
+		},
+	}
+
+	data_ = &SetAccountLocaleResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by SetAssistantMemory.
 const SetAssistantMemory_Operation = `
 mutation SetAssistantMemory ($memory_enabled: Boolean!) {
@@ -21248,6 +21683,60 @@ func UserAssetImports(
 	)
 
 	return data_, err_
+}
+
+// The subscription executed by WatchAccountRegion.
+const WatchAccountRegion_Operation = `
+subscription WatchAccountRegion {
+	users(limit: 1) {
+		country
+		country_source
+		locale
+	}
+}
+`
+
+// The country the account pays from and the language of its site. country_source says whether the address the account came from set the
+// country (detected) or the person did (chosen). Read as a subscription: users is not a query root.
+// To unsubscribe, use [graphql.WebSocketClient.Unsubscribe]
+func WatchAccountRegion(
+	ctx_ context.Context,
+	client_ graphql.WebSocketClient,
+) (dataChan_ chan WatchAccountRegionWsResponse, subscriptionID_ string, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "WatchAccountRegion",
+		Query:  WatchAccountRegion_Operation,
+	}
+
+	dataChan_ = make(chan WatchAccountRegionWsResponse)
+	subscriptionID_, err_ = client_.Subscribe(req_, dataChan_, WatchAccountRegionForwardData)
+
+	return dataChan_, subscriptionID_, err_
+}
+
+type WatchAccountRegionWsResponse graphql.BaseResponse[*WatchAccountRegionResponse]
+
+func WatchAccountRegionForwardData(interfaceChan interface{}, jsonRawMsg json.RawMessage) error {
+	var gqlResp graphql.Response
+	var wsResp WatchAccountRegionWsResponse
+	err := json.Unmarshal(jsonRawMsg, &gqlResp)
+	if err != nil {
+		return err
+	}
+	if len(gqlResp.Errors) == 0 {
+		err = json.Unmarshal(jsonRawMsg, &wsResp)
+		if err != nil {
+			return err
+		}
+	} else {
+		wsResp.Errors = gqlResp.Errors
+	}
+	dataChan_, ok := interfaceChan.(chan WatchAccountRegionWsResponse)
+	if !ok {
+		return errors.New("failed to cast interface into 'chan WatchAccountRegionWsResponse'")
+	}
+	dataChan_ <- wsResp
+	return nil
 }
 
 // The subscription executed by WatchActivePipelineRuns.
