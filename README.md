@@ -82,5 +82,6 @@ first. Use `RequestUpload` for ordinary files, or `RequestMultipartUpload` /
 ## Related
 
 - [Pipe2.ai](https://pipe2.ai) — pipeline catalog, pricing, and docs
+- [Pipe2.ai Chrome Extension](https://pipe2.ai/chrome-extension) — edit videos, burn captions, and run AI pipelines from Chrome's side panel
 - [pipe2-cli](https://github.com/pipe2-ai/pipe2-cli) — agent-native command line tool
 - [`@pipe2-ai/sdk`](https://www.npmjs.com/package/@pipe2-ai/sdk) — TypeScript client
