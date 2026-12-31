@@ -2108,6 +2108,68 @@ func (v *CreateStyleKitResponse) GetInsert_style_kits_one() *CreateStyleKitInser
 	return v.Insert_style_kits_one
 }
 
+// CreateSubAccountCreate_sub_accountCreate_sub_account_output includes the requested fields of the GraphQL type create_sub_account_output.
+type CreateSubAccountCreate_sub_accountCreate_sub_account_output struct {
+	Success      bool   `json:"success"`
+	Id           string `json:"id"`
+	External_ref string `json:"external_ref"`
+	Name         string `json:"name"`
+	Created      bool   `json:"created"`
+	Token        string `json:"token"`
+	Jti          string `json:"jti"`
+	Expires_at   string `json:"expires_at"`
+	Balance_mc   int64  `json:"balance_mc"`
+}
+
+// GetSuccess returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Success, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetId returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Id, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetId() string { return v.Id }
+
+// GetExternal_ref returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.External_ref, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetExternal_ref() string {
+	return v.External_ref
+}
+
+// GetName returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Name, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetName() string { return v.Name }
+
+// GetCreated returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Created, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetCreated() bool {
+	return v.Created
+}
+
+// GetToken returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Token, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetToken() string {
+	return v.Token
+}
+
+// GetJti returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Jti, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetJti() string { return v.Jti }
+
+// GetExpires_at returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Expires_at, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetExpires_at() string {
+	return v.Expires_at
+}
+
+// GetBalance_mc returns CreateSubAccountCreate_sub_accountCreate_sub_account_output.Balance_mc, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountCreate_sub_accountCreate_sub_account_output) GetBalance_mc() int64 {
+	return v.Balance_mc
+}
+
+// CreateSubAccountResponse is returned by CreateSubAccount on success.
+type CreateSubAccountResponse struct {
+	Create_sub_account CreateSubAccountCreate_sub_accountCreate_sub_account_output `json:"create_sub_account"`
+}
+
+// GetCreate_sub_account returns CreateSubAccountResponse.Create_sub_account, and is useful for accessing the field via an interface.
+func (v *CreateSubAccountResponse) GetCreate_sub_account() CreateSubAccountCreate_sub_accountCreate_sub_account_output {
+	return v.Create_sub_account
+}
+
 // Boolean expression to compare columns of type "date". All fields are combined with logical 'AND'.
 type Date_comparison_exp struct {
 	Eq      *string  `json:"_eq"`
@@ -5021,13 +5083,14 @@ func (v *GetCryptoPaymentCurrenciesResponse) GetCrypto_payment_currencies() []Ge
 
 // GetCurrentUserCurrent_userCurrent_user_output includes the requested fields of the GraphQL type current_user_output.
 type GetCurrentUserCurrent_userCurrent_user_output struct {
-	Id                    string  `json:"id"`
-	Email                 string  `json:"email"`
-	Name                  string  `json:"name"`
-	Email_verified        bool    `json:"email_verified"`
-	Avatar_url            *string `json:"avatar_url"`
-	Deletion_scheduled_at *string `json:"deletion_scheduled_at"`
-	Deletion_effective_at *string `json:"deletion_effective_at"`
+	Id                    string   `json:"id"`
+	Email                 string   `json:"email"`
+	Name                  string   `json:"name"`
+	Email_verified        bool     `json:"email_verified"`
+	Flags                 []string `json:"flags"`
+	Avatar_url            *string  `json:"avatar_url"`
+	Deletion_scheduled_at *string  `json:"deletion_scheduled_at"`
+	Deletion_effective_at *string  `json:"deletion_effective_at"`
 }
 
 // GetId returns GetCurrentUserCurrent_userCurrent_user_output.Id, and is useful for accessing the field via an interface.
@@ -5043,6 +5106,9 @@ func (v *GetCurrentUserCurrent_userCurrent_user_output) GetName() string { retur
 func (v *GetCurrentUserCurrent_userCurrent_user_output) GetEmail_verified() bool {
 	return v.Email_verified
 }
+
+// GetFlags returns GetCurrentUserCurrent_userCurrent_user_output.Flags, and is useful for accessing the field via an interface.
+func (v *GetCurrentUserCurrent_userCurrent_user_output) GetFlags() []string { return v.Flags }
 
 // GetAvatar_url returns GetCurrentUserCurrent_userCurrent_user_output.Avatar_url, and is useful for accessing the field via an interface.
 func (v *GetCurrentUserCurrent_userCurrent_user_output) GetAvatar_url() *string { return v.Avatar_url }
@@ -9073,6 +9139,847 @@ func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetCreated_at() string { ret
 // GetUpdated_at returns GetStyleKitByIdStyle_kits_by_pkStyle_kits.Updated_at, and is useful for accessing the field via an interface.
 func (v *GetStyleKitByIdStyle_kits_by_pkStyle_kits) GetUpdated_at() string { return v.Updated_at }
 
+// GetSubAccountAssetsResponse is returned by GetSubAccountAssets on success.
+type GetSubAccountAssetsResponse struct {
+	// fetch data from the table: "sub_account_assets"
+	Sub_account_assets []GetSubAccountAssetsSub_account_assets `json:"sub_account_assets"`
+	// fetch aggregated fields from the table: "sub_account_assets"
+	Sub_account_assets_aggregate GetSubAccountAssetsSub_account_assets_aggregate `json:"sub_account_assets_aggregate"`
+}
+
+// GetSub_account_assets returns GetSubAccountAssetsResponse.Sub_account_assets, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsResponse) GetSub_account_assets() []GetSubAccountAssetsSub_account_assets {
+	return v.Sub_account_assets
+}
+
+// GetSub_account_assets_aggregate returns GetSubAccountAssetsResponse.Sub_account_assets_aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsResponse) GetSub_account_assets_aggregate() GetSubAccountAssetsSub_account_assets_aggregate {
+	return v.Sub_account_assets_aggregate
+}
+
+// GetSubAccountAssetsSub_account_assets includes the requested fields of the GraphQL type sub_account_assets.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_assets"
+type GetSubAccountAssetsSub_account_assets struct {
+	Id                *string          `json:"id"`
+	Sub_account_id    *string          `json:"sub_account_id"`
+	Pipeline_run_id   *string          `json:"pipeline_run_id"`
+	Type              *string          `json:"type"`
+	Url               *string          `json:"url"`
+	Thumbnail_url     *string          `json:"thumbnail_url"`
+	Preview_frames    []string         `json:"preview_frames"`
+	Metadata          *json.RawMessage `json:"metadata"`
+	Tags              []string         `json:"tags"`
+	Duration_sec      *float64         `json:"duration_sec"`
+	Size_bytes        *int64           `json:"size_bytes"`
+	Hidden_in_library *bool            `json:"hidden_in_library"`
+	Created_at        *string          `json:"created_at"`
+	Last_used_at      *string          `json:"last_used_at"`
+}
+
+// GetId returns GetSubAccountAssetsSub_account_assets.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetId() *string { return v.Id }
+
+// GetSub_account_id returns GetSubAccountAssetsSub_account_assets.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetSub_account_id() *string { return v.Sub_account_id }
+
+// GetPipeline_run_id returns GetSubAccountAssetsSub_account_assets.Pipeline_run_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetPipeline_run_id() *string {
+	return v.Pipeline_run_id
+}
+
+// GetType returns GetSubAccountAssetsSub_account_assets.Type, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetType() *string { return v.Type }
+
+// GetUrl returns GetSubAccountAssetsSub_account_assets.Url, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetUrl() *string { return v.Url }
+
+// GetThumbnail_url returns GetSubAccountAssetsSub_account_assets.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetThumbnail_url() *string { return v.Thumbnail_url }
+
+// GetPreview_frames returns GetSubAccountAssetsSub_account_assets.Preview_frames, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetPreview_frames() []string { return v.Preview_frames }
+
+// GetMetadata returns GetSubAccountAssetsSub_account_assets.Metadata, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetMetadata() *json.RawMessage { return v.Metadata }
+
+// GetTags returns GetSubAccountAssetsSub_account_assets.Tags, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetTags() []string { return v.Tags }
+
+// GetDuration_sec returns GetSubAccountAssetsSub_account_assets.Duration_sec, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetDuration_sec() *float64 { return v.Duration_sec }
+
+// GetSize_bytes returns GetSubAccountAssetsSub_account_assets.Size_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetSize_bytes() *int64 { return v.Size_bytes }
+
+// GetHidden_in_library returns GetSubAccountAssetsSub_account_assets.Hidden_in_library, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetHidden_in_library() *bool {
+	return v.Hidden_in_library
+}
+
+// GetCreated_at returns GetSubAccountAssetsSub_account_assets.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetCreated_at() *string { return v.Created_at }
+
+// GetLast_used_at returns GetSubAccountAssetsSub_account_assets.Last_used_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets) GetLast_used_at() *string { return v.Last_used_at }
+
+// GetSubAccountAssetsSub_account_assets_aggregate includes the requested fields of the GraphQL type sub_account_assets_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_assets"
+type GetSubAccountAssetsSub_account_assets_aggregate struct {
+	Aggregate *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetSubAccountAssetsSub_account_assets_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets_aggregate) GetAggregate() *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields includes the requested fields of the GraphQL type sub_account_assets_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_assets"
+type GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields struct {
+	Count int                                                                                                                          `json:"count"`
+	Sum   *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields `json:"sum"`
+}
+
+// GetCount returns GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fields) GetSum() *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields {
+	return v.Sum
+}
+
+// GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields includes the requested fields of the GraphQL type sub_account_assets_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields struct {
+	Size_bytes *int64 `json:"size_bytes"`
+}
+
+// GetSize_bytes returns GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields.Size_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountAssetsSub_account_assets_aggregateAggregateSub_account_assets_aggregate_fieldsSumSub_account_assets_sum_fields) GetSize_bytes() *int64 {
+	return v.Size_bytes
+}
+
+// GetSubAccountBalancesResponse is returned by GetSubAccountBalances on success.
+type GetSubAccountBalancesResponse struct {
+	Sub_account_balances []GetSubAccountBalancesSub_account_balancesSub_account_balance_entry `json:"sub_account_balances"`
+}
+
+// GetSub_account_balances returns GetSubAccountBalancesResponse.Sub_account_balances, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBalancesResponse) GetSub_account_balances() []GetSubAccountBalancesSub_account_balancesSub_account_balance_entry {
+	return v.Sub_account_balances
+}
+
+// GetSubAccountBalancesSub_account_balancesSub_account_balance_entry includes the requested fields of the GraphQL type sub_account_balance_entry.
+type GetSubAccountBalancesSub_account_balancesSub_account_balance_entry struct {
+	Sub_account_id string `json:"sub_account_id"`
+	Balance        int64  `json:"balance"`
+}
+
+// GetSub_account_id returns GetSubAccountBalancesSub_account_balancesSub_account_balance_entry.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBalancesSub_account_balancesSub_account_balance_entry) GetSub_account_id() string {
+	return v.Sub_account_id
+}
+
+// GetBalance returns GetSubAccountBalancesSub_account_balancesSub_account_balance_entry.Balance, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBalancesSub_account_balancesSub_account_balance_entry) GetBalance() int64 {
+	return v.Balance
+}
+
+// GetSubAccountBillingResponse is returned by GetSubAccountBilling on success.
+type GetSubAccountBillingResponse struct {
+	Sub_account_billing GetSubAccountBillingSub_account_billingSub_account_billing_output `json:"sub_account_billing"`
+}
+
+// GetSub_account_billing returns GetSubAccountBillingResponse.Sub_account_billing, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingResponse) GetSub_account_billing() GetSubAccountBillingSub_account_billingSub_account_billing_output {
+	return v.Sub_account_billing
+}
+
+// GetSubAccountBillingSub_account_billingSub_account_billing_output includes the requested fields of the GraphQL type sub_account_billing_output.
+type GetSubAccountBillingSub_account_billingSub_account_billing_output struct {
+	Balance   int64                                                                                          `json:"balance"`
+	Reserved  int64                                                                                          `json:"reserved"`
+	Available int64                                                                                          `json:"available"`
+	History   []GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry `json:"history"`
+}
+
+// GetBalance returns GetSubAccountBillingSub_account_billingSub_account_billing_output.Balance, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_output) GetBalance() int64 {
+	return v.Balance
+}
+
+// GetReserved returns GetSubAccountBillingSub_account_billingSub_account_billing_output.Reserved, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_output) GetReserved() int64 {
+	return v.Reserved
+}
+
+// GetAvailable returns GetSubAccountBillingSub_account_billingSub_account_billing_output.Available, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_output) GetAvailable() int64 {
+	return v.Available
+}
+
+// GetHistory returns GetSubAccountBillingSub_account_billingSub_account_billing_output.History, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_output) GetHistory() []GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry {
+	return v.History
+}
+
+// GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry includes the requested fields of the GraphQL type credit_history_entry.
+type GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry struct {
+	Type            string  `json:"type"`
+	Amount          int     `json:"amount"`
+	Description     string  `json:"description"`
+	Created_at      string  `json:"created_at"`
+	Pipeline_run_id *string `json:"pipeline_run_id"`
+	Pipeline_slug   *string `json:"pipeline_slug"`
+	Pipeline_name   *string `json:"pipeline_name"`
+	Status          *string `json:"status"`
+	Reservation_mc  *int    `json:"reservation_mc"`
+	Conversation_id *string `json:"conversation_id"`
+}
+
+// GetType returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Type, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetType() string {
+	return v.Type
+}
+
+// GetAmount returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Amount, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetAmount() int {
+	return v.Amount
+}
+
+// GetDescription returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Description, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetDescription() string {
+	return v.Description
+}
+
+// GetCreated_at returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetCreated_at() string {
+	return v.Created_at
+}
+
+// GetPipeline_run_id returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Pipeline_run_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetPipeline_run_id() *string {
+	return v.Pipeline_run_id
+}
+
+// GetPipeline_slug returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetPipeline_slug() *string {
+	return v.Pipeline_slug
+}
+
+// GetPipeline_name returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetPipeline_name() *string {
+	return v.Pipeline_name
+}
+
+// GetStatus returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Status, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetStatus() *string {
+	return v.Status
+}
+
+// GetReservation_mc returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Reservation_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetReservation_mc() *int {
+	return v.Reservation_mc
+}
+
+// GetConversation_id returns GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountBillingSub_account_billingSub_account_billing_outputHistoryCredit_history_entry) GetConversation_id() *string {
+	return v.Conversation_id
+}
+
+// GetSubAccountConversationsResponse is returned by GetSubAccountConversations on success.
+type GetSubAccountConversationsResponse struct {
+	// fetch data from the table: "sub_account_conversations"
+	Sub_account_conversations []GetSubAccountConversationsSub_account_conversations `json:"sub_account_conversations"`
+	// fetch aggregated fields from the table: "sub_account_conversations"
+	Sub_account_conversations_aggregate GetSubAccountConversationsSub_account_conversations_aggregate `json:"sub_account_conversations_aggregate"`
+}
+
+// GetSub_account_conversations returns GetSubAccountConversationsResponse.Sub_account_conversations, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsResponse) GetSub_account_conversations() []GetSubAccountConversationsSub_account_conversations {
+	return v.Sub_account_conversations
+}
+
+// GetSub_account_conversations_aggregate returns GetSubAccountConversationsResponse.Sub_account_conversations_aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsResponse) GetSub_account_conversations_aggregate() GetSubAccountConversationsSub_account_conversations_aggregate {
+	return v.Sub_account_conversations_aggregate
+}
+
+// GetSubAccountConversationsSub_account_conversations includes the requested fields of the GraphQL type sub_account_conversations.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_conversations"
+type GetSubAccountConversationsSub_account_conversations struct {
+	Id              *string `json:"id"`
+	Sub_account_id  *string `json:"sub_account_id"`
+	Title           *string `json:"title"`
+	Last_line       *string `json:"last_line"`
+	Last_message_at *string `json:"last_message_at"`
+	Created_at      *string `json:"created_at"`
+	Updated_at      *string `json:"updated_at"`
+	Archived_at     *string `json:"archived_at"`
+	Status          *string `json:"status"`
+	Files           *int64  `json:"files"`
+	Credits_mc      *int64  `json:"credits_mc"`
+}
+
+// GetId returns GetSubAccountConversationsSub_account_conversations.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetId() *string { return v.Id }
+
+// GetSub_account_id returns GetSubAccountConversationsSub_account_conversations.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetSub_account_id() *string {
+	return v.Sub_account_id
+}
+
+// GetTitle returns GetSubAccountConversationsSub_account_conversations.Title, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetTitle() *string { return v.Title }
+
+// GetLast_line returns GetSubAccountConversationsSub_account_conversations.Last_line, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetLast_line() *string {
+	return v.Last_line
+}
+
+// GetLast_message_at returns GetSubAccountConversationsSub_account_conversations.Last_message_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetLast_message_at() *string {
+	return v.Last_message_at
+}
+
+// GetCreated_at returns GetSubAccountConversationsSub_account_conversations.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetCreated_at() *string {
+	return v.Created_at
+}
+
+// GetUpdated_at returns GetSubAccountConversationsSub_account_conversations.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetUpdated_at() *string {
+	return v.Updated_at
+}
+
+// GetArchived_at returns GetSubAccountConversationsSub_account_conversations.Archived_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetArchived_at() *string {
+	return v.Archived_at
+}
+
+// GetStatus returns GetSubAccountConversationsSub_account_conversations.Status, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetStatus() *string { return v.Status }
+
+// GetFiles returns GetSubAccountConversationsSub_account_conversations.Files, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetFiles() *int64 { return v.Files }
+
+// GetCredits_mc returns GetSubAccountConversationsSub_account_conversations.Credits_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations) GetCredits_mc() *int64 {
+	return v.Credits_mc
+}
+
+// GetSubAccountConversationsSub_account_conversations_aggregate includes the requested fields of the GraphQL type sub_account_conversations_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_conversations"
+type GetSubAccountConversationsSub_account_conversations_aggregate struct {
+	Aggregate *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetSubAccountConversationsSub_account_conversations_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations_aggregate) GetAggregate() *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields includes the requested fields of the GraphQL type sub_account_conversations_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_conversations"
+type GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields struct {
+	Count int                                                                                                                                                      `json:"count"`
+	Sum   *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields `json:"sum"`
+}
+
+// GetCount returns GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fields) GetSum() *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields {
+	return v.Sum
+}
+
+// GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields includes the requested fields of the GraphQL type sub_account_conversations_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields struct {
+	Credits_mc *int64 `json:"credits_mc"`
+}
+
+// GetCredits_mc returns GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields.Credits_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountConversationsSub_account_conversations_aggregateAggregateSub_account_conversations_aggregate_fieldsSumSub_account_conversations_sum_fields) GetCredits_mc() *int64 {
+	return v.Credits_mc
+}
+
+// GetSubAccountDetailResponse is returned by GetSubAccountDetail on success.
+type GetSubAccountDetailResponse struct {
+	// fetch data from the table: "sub_account_overview"
+	Sub_account_overview []GetSubAccountDetailSub_account_overview `json:"sub_account_overview"`
+}
+
+// GetSub_account_overview returns GetSubAccountDetailResponse.Sub_account_overview, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailResponse) GetSub_account_overview() []GetSubAccountDetailSub_account_overview {
+	return v.Sub_account_overview
+}
+
+// GetSubAccountDetailSub_account_overview includes the requested fields of the GraphQL type sub_account_overview.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_overview"
+type GetSubAccountDetailSub_account_overview struct {
+	Id                      *string `json:"id"`
+	Parent_user_id          *string `json:"parent_user_id"`
+	External_ref            *string `json:"external_ref"`
+	Name                    *string `json:"name"`
+	Sub_storage_limit_bytes *int64  `json:"sub_storage_limit_bytes"`
+	Disabled_at             *string `json:"disabled_at"`
+	Created_at              *string `json:"created_at"`
+	Updated_at              *string `json:"updated_at"`
+	Pipeline_runs_count     *int64  `json:"pipeline_runs_count"`
+	Active_runs_count       *int64  `json:"active_runs_count"`
+	Failed_runs_count       *int64  `json:"failed_runs_count"`
+	Credits_spent_mc        *int64  `json:"credits_spent_mc"`
+	Last_run_at             *string `json:"last_run_at"`
+	Assets_count            *int64  `json:"assets_count"`
+	Assets_bytes            *int64  `json:"assets_bytes"`
+	Projects_count          *int64  `json:"projects_count"`
+	Projects_bytes          *int64  `json:"projects_bytes"`
+	Storage_bytes           *int64  `json:"storage_bytes"`
+	Conversations_count     *int64  `json:"conversations_count"`
+	Last_message_at         *string `json:"last_message_at"`
+	Active_keys_count       *int64  `json:"active_keys_count"`
+	Total_keys_count        *int64  `json:"total_keys_count"`
+	Last_key_used_at        *string `json:"last_key_used_at"`
+}
+
+// GetId returns GetSubAccountDetailSub_account_overview.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetId() *string { return v.Id }
+
+// GetParent_user_id returns GetSubAccountDetailSub_account_overview.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetParent_user_id() *string {
+	return v.Parent_user_id
+}
+
+// GetExternal_ref returns GetSubAccountDetailSub_account_overview.External_ref, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetExternal_ref() *string { return v.External_ref }
+
+// GetName returns GetSubAccountDetailSub_account_overview.Name, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetName() *string { return v.Name }
+
+// GetSub_storage_limit_bytes returns GetSubAccountDetailSub_account_overview.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetSub_storage_limit_bytes() *int64 {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetDisabled_at returns GetSubAccountDetailSub_account_overview.Disabled_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetDisabled_at() *string { return v.Disabled_at }
+
+// GetCreated_at returns GetSubAccountDetailSub_account_overview.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetCreated_at() *string { return v.Created_at }
+
+// GetUpdated_at returns GetSubAccountDetailSub_account_overview.Updated_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetUpdated_at() *string { return v.Updated_at }
+
+// GetPipeline_runs_count returns GetSubAccountDetailSub_account_overview.Pipeline_runs_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetPipeline_runs_count() *int64 {
+	return v.Pipeline_runs_count
+}
+
+// GetActive_runs_count returns GetSubAccountDetailSub_account_overview.Active_runs_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetActive_runs_count() *int64 {
+	return v.Active_runs_count
+}
+
+// GetFailed_runs_count returns GetSubAccountDetailSub_account_overview.Failed_runs_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetFailed_runs_count() *int64 {
+	return v.Failed_runs_count
+}
+
+// GetCredits_spent_mc returns GetSubAccountDetailSub_account_overview.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetCredits_spent_mc() *int64 {
+	return v.Credits_spent_mc
+}
+
+// GetLast_run_at returns GetSubAccountDetailSub_account_overview.Last_run_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetLast_run_at() *string { return v.Last_run_at }
+
+// GetAssets_count returns GetSubAccountDetailSub_account_overview.Assets_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetAssets_count() *int64 { return v.Assets_count }
+
+// GetAssets_bytes returns GetSubAccountDetailSub_account_overview.Assets_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetAssets_bytes() *int64 { return v.Assets_bytes }
+
+// GetProjects_count returns GetSubAccountDetailSub_account_overview.Projects_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetProjects_count() *int64 { return v.Projects_count }
+
+// GetProjects_bytes returns GetSubAccountDetailSub_account_overview.Projects_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetProjects_bytes() *int64 { return v.Projects_bytes }
+
+// GetStorage_bytes returns GetSubAccountDetailSub_account_overview.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetStorage_bytes() *int64 { return v.Storage_bytes }
+
+// GetConversations_count returns GetSubAccountDetailSub_account_overview.Conversations_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetConversations_count() *int64 {
+	return v.Conversations_count
+}
+
+// GetLast_message_at returns GetSubAccountDetailSub_account_overview.Last_message_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetLast_message_at() *string {
+	return v.Last_message_at
+}
+
+// GetActive_keys_count returns GetSubAccountDetailSub_account_overview.Active_keys_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetActive_keys_count() *int64 {
+	return v.Active_keys_count
+}
+
+// GetTotal_keys_count returns GetSubAccountDetailSub_account_overview.Total_keys_count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetTotal_keys_count() *int64 {
+	return v.Total_keys_count
+}
+
+// GetLast_key_used_at returns GetSubAccountDetailSub_account_overview.Last_key_used_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountDetailSub_account_overview) GetLast_key_used_at() *string {
+	return v.Last_key_used_at
+}
+
+// GetSubAccountMessagesResponse is returned by GetSubAccountMessages on success.
+type GetSubAccountMessagesResponse struct {
+	// fetch data from the table: "sub_account_messages"
+	Sub_account_messages []GetSubAccountMessagesSub_account_messages `json:"sub_account_messages"`
+}
+
+// GetSub_account_messages returns GetSubAccountMessagesResponse.Sub_account_messages, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesResponse) GetSub_account_messages() []GetSubAccountMessagesSub_account_messages {
+	return v.Sub_account_messages
+}
+
+// GetSubAccountMessagesSub_account_messages includes the requested fields of the GraphQL type sub_account_messages.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_messages"
+type GetSubAccountMessagesSub_account_messages struct {
+	Id              *string          `json:"id"`
+	Sub_account_id  *string          `json:"sub_account_id"`
+	Conversation_id *string          `json:"conversation_id"`
+	Turn_id         *string          `json:"turn_id"`
+	Seq             *int64           `json:"seq"`
+	Role            *string          `json:"role"`
+	Kind            *string          `json:"kind"`
+	Status          *string          `json:"status"`
+	Parts           *json.RawMessage `json:"parts"`
+	Text            *string          `json:"text"`
+	Created_at      *string          `json:"created_at"`
+}
+
+// GetId returns GetSubAccountMessagesSub_account_messages.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetId() *string { return v.Id }
+
+// GetSub_account_id returns GetSubAccountMessagesSub_account_messages.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetSub_account_id() *string {
+	return v.Sub_account_id
+}
+
+// GetConversation_id returns GetSubAccountMessagesSub_account_messages.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetConversation_id() *string {
+	return v.Conversation_id
+}
+
+// GetTurn_id returns GetSubAccountMessagesSub_account_messages.Turn_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetTurn_id() *string { return v.Turn_id }
+
+// GetSeq returns GetSubAccountMessagesSub_account_messages.Seq, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetSeq() *int64 { return v.Seq }
+
+// GetRole returns GetSubAccountMessagesSub_account_messages.Role, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetRole() *string { return v.Role }
+
+// GetKind returns GetSubAccountMessagesSub_account_messages.Kind, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetKind() *string { return v.Kind }
+
+// GetStatus returns GetSubAccountMessagesSub_account_messages.Status, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetStatus() *string { return v.Status }
+
+// GetParts returns GetSubAccountMessagesSub_account_messages.Parts, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetParts() *json.RawMessage { return v.Parts }
+
+// GetText returns GetSubAccountMessagesSub_account_messages.Text, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetText() *string { return v.Text }
+
+// GetCreated_at returns GetSubAccountMessagesSub_account_messages.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountMessagesSub_account_messages) GetCreated_at() *string { return v.Created_at }
+
+// GetSubAccountRunsResponse is returned by GetSubAccountRuns on success.
+type GetSubAccountRunsResponse struct {
+	// fetch data from the table: "sub_account_runs"
+	Sub_account_runs []GetSubAccountRunsSub_account_runs `json:"sub_account_runs"`
+	// fetch aggregated fields from the table: "sub_account_runs"
+	Sub_account_runs_aggregate GetSubAccountRunsSub_account_runs_aggregate `json:"sub_account_runs_aggregate"`
+}
+
+// GetSub_account_runs returns GetSubAccountRunsResponse.Sub_account_runs, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsResponse) GetSub_account_runs() []GetSubAccountRunsSub_account_runs {
+	return v.Sub_account_runs
+}
+
+// GetSub_account_runs_aggregate returns GetSubAccountRunsResponse.Sub_account_runs_aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsResponse) GetSub_account_runs_aggregate() GetSubAccountRunsSub_account_runs_aggregate {
+	return v.Sub_account_runs_aggregate
+}
+
+// GetSubAccountRunsSub_account_runs includes the requested fields of the GraphQL type sub_account_runs.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_runs"
+type GetSubAccountRunsSub_account_runs struct {
+	Id                      *string          `json:"id"`
+	Sub_account_id          *string          `json:"sub_account_id"`
+	Pipeline_id             *string          `json:"pipeline_id"`
+	Pipeline_slug           *string          `json:"pipeline_slug"`
+	Pipeline_name           *string          `json:"pipeline_name"`
+	Internal                *bool            `json:"internal"`
+	Status                  *string          `json:"status"`
+	Input                   *json.RawMessage `json:"input"`
+	Output                  *json.RawMessage `json:"output"`
+	Error_message           *string          `json:"error_message"`
+	Credits_charged         *int             `json:"credits_charged"`
+	Agent_actual_credits_mc *int             `json:"agent_actual_credits_mc"`
+	Parent_run_id           *string          `json:"parent_run_id"`
+	Conversation_id         *string          `json:"conversation_id"`
+	Started_at              *string          `json:"started_at"`
+	Completed_at            *string          `json:"completed_at"`
+	Created_at              *string          `json:"created_at"`
+}
+
+// GetId returns GetSubAccountRunsSub_account_runs.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetId() *string { return v.Id }
+
+// GetSub_account_id returns GetSubAccountRunsSub_account_runs.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetSub_account_id() *string { return v.Sub_account_id }
+
+// GetPipeline_id returns GetSubAccountRunsSub_account_runs.Pipeline_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetPipeline_id() *string { return v.Pipeline_id }
+
+// GetPipeline_slug returns GetSubAccountRunsSub_account_runs.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetPipeline_slug() *string { return v.Pipeline_slug }
+
+// GetPipeline_name returns GetSubAccountRunsSub_account_runs.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetPipeline_name() *string { return v.Pipeline_name }
+
+// GetInternal returns GetSubAccountRunsSub_account_runs.Internal, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetInternal() *bool { return v.Internal }
+
+// GetStatus returns GetSubAccountRunsSub_account_runs.Status, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetStatus() *string { return v.Status }
+
+// GetInput returns GetSubAccountRunsSub_account_runs.Input, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetInput() *json.RawMessage { return v.Input }
+
+// GetOutput returns GetSubAccountRunsSub_account_runs.Output, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetOutput() *json.RawMessage { return v.Output }
+
+// GetError_message returns GetSubAccountRunsSub_account_runs.Error_message, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetError_message() *string { return v.Error_message }
+
+// GetCredits_charged returns GetSubAccountRunsSub_account_runs.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetCredits_charged() *int { return v.Credits_charged }
+
+// GetAgent_actual_credits_mc returns GetSubAccountRunsSub_account_runs.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetParent_run_id returns GetSubAccountRunsSub_account_runs.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetParent_run_id() *string { return v.Parent_run_id }
+
+// GetConversation_id returns GetSubAccountRunsSub_account_runs.Conversation_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetConversation_id() *string { return v.Conversation_id }
+
+// GetStarted_at returns GetSubAccountRunsSub_account_runs.Started_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetStarted_at() *string { return v.Started_at }
+
+// GetCompleted_at returns GetSubAccountRunsSub_account_runs.Completed_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetCompleted_at() *string { return v.Completed_at }
+
+// GetCreated_at returns GetSubAccountRunsSub_account_runs.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs) GetCreated_at() *string { return v.Created_at }
+
+// GetSubAccountRunsSub_account_runs_aggregate includes the requested fields of the GraphQL type sub_account_runs_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_runs"
+type GetSubAccountRunsSub_account_runs_aggregate struct {
+	Aggregate *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetSubAccountRunsSub_account_runs_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs_aggregate) GetAggregate() *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields includes the requested fields of the GraphQL type sub_account_runs_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_runs"
+type GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields struct {
+	Count int                                                                                                                  `json:"count"`
+	Sum   *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields `json:"sum"`
+}
+
+// GetCount returns GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fields) GetSum() *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields {
+	return v.Sum
+}
+
+// GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields includes the requested fields of the GraphQL type sub_account_runs_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields struct {
+	Credits_charged         *int `json:"credits_charged"`
+	Agent_actual_credits_mc *int `json:"agent_actual_credits_mc"`
+}
+
+// GetCredits_charged returns GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields.Credits_charged, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields) GetCredits_charged() *int {
+	return v.Credits_charged
+}
+
+// GetAgent_actual_credits_mc returns GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountRunsSub_account_runs_aggregateAggregateSub_account_runs_aggregate_fieldsSumSub_account_runs_sum_fields) GetAgent_actual_credits_mc() *int {
+	return v.Agent_actual_credits_mc
+}
+
+// GetSubAccountTokensResponse is returned by GetSubAccountTokens on success.
+type GetSubAccountTokensResponse struct {
+	// fetch data from the table: "sub_account_tokens"
+	Sub_account_tokens []GetSubAccountTokensSub_account_tokens `json:"sub_account_tokens"`
+	// fetch aggregated fields from the table: "sub_account_tokens"
+	Sub_account_tokens_aggregate GetSubAccountTokensSub_account_tokens_aggregate `json:"sub_account_tokens_aggregate"`
+}
+
+// GetSub_account_tokens returns GetSubAccountTokensResponse.Sub_account_tokens, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensResponse) GetSub_account_tokens() []GetSubAccountTokensSub_account_tokens {
+	return v.Sub_account_tokens
+}
+
+// GetSub_account_tokens_aggregate returns GetSubAccountTokensResponse.Sub_account_tokens_aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensResponse) GetSub_account_tokens_aggregate() GetSubAccountTokensSub_account_tokens_aggregate {
+	return v.Sub_account_tokens_aggregate
+}
+
+// GetSubAccountTokensSub_account_tokens includes the requested fields of the GraphQL type sub_account_tokens.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_tokens"
+type GetSubAccountTokensSub_account_tokens struct {
+	Id                 *string  `json:"id"`
+	Sub_account_id     *string  `json:"sub_account_id"`
+	Name               *string  `json:"name"`
+	Scopes             []string `json:"scopes"`
+	Last_used_at       *string  `json:"last_used_at"`
+	Created_at         *string  `json:"created_at"`
+	Expires_at         *string  `json:"expires_at"`
+	Revoked_at         *string  `json:"revoked_at"`
+	Credit_limit_mc    *int64   `json:"credit_limit_mc"`
+	Reset_period       *string  `json:"reset_period"`
+	Window_start       *string  `json:"window_start"`
+	Window_used_mc     *int64   `json:"window_used_mc"`
+	Window_reserved_mc *int64   `json:"window_reserved_mc"`
+	Lifetime_used_mc   *int64   `json:"lifetime_used_mc"`
+}
+
+// GetId returns GetSubAccountTokensSub_account_tokens.Id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetId() *string { return v.Id }
+
+// GetSub_account_id returns GetSubAccountTokensSub_account_tokens.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetSub_account_id() *string { return v.Sub_account_id }
+
+// GetName returns GetSubAccountTokensSub_account_tokens.Name, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetName() *string { return v.Name }
+
+// GetScopes returns GetSubAccountTokensSub_account_tokens.Scopes, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetScopes() []string { return v.Scopes }
+
+// GetLast_used_at returns GetSubAccountTokensSub_account_tokens.Last_used_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetLast_used_at() *string { return v.Last_used_at }
+
+// GetCreated_at returns GetSubAccountTokensSub_account_tokens.Created_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetCreated_at() *string { return v.Created_at }
+
+// GetExpires_at returns GetSubAccountTokensSub_account_tokens.Expires_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetExpires_at() *string { return v.Expires_at }
+
+// GetRevoked_at returns GetSubAccountTokensSub_account_tokens.Revoked_at, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetRevoked_at() *string { return v.Revoked_at }
+
+// GetCredit_limit_mc returns GetSubAccountTokensSub_account_tokens.Credit_limit_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetCredit_limit_mc() *int64 { return v.Credit_limit_mc }
+
+// GetReset_period returns GetSubAccountTokensSub_account_tokens.Reset_period, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetReset_period() *string { return v.Reset_period }
+
+// GetWindow_start returns GetSubAccountTokensSub_account_tokens.Window_start, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetWindow_start() *string { return v.Window_start }
+
+// GetWindow_used_mc returns GetSubAccountTokensSub_account_tokens.Window_used_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetWindow_used_mc() *int64 { return v.Window_used_mc }
+
+// GetWindow_reserved_mc returns GetSubAccountTokensSub_account_tokens.Window_reserved_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetWindow_reserved_mc() *int64 {
+	return v.Window_reserved_mc
+}
+
+// GetLifetime_used_mc returns GetSubAccountTokensSub_account_tokens.Lifetime_used_mc, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens) GetLifetime_used_mc() *int64 {
+	return v.Lifetime_used_mc
+}
+
+// GetSubAccountTokensSub_account_tokens_aggregate includes the requested fields of the GraphQL type sub_account_tokens_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_tokens"
+type GetSubAccountTokensSub_account_tokens_aggregate struct {
+	Aggregate *GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns GetSubAccountTokensSub_account_tokens_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens_aggregate) GetAggregate() *GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields {
+	return v.Aggregate
+}
+
+// GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields includes the requested fields of the GraphQL type sub_account_tokens_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_tokens"
+type GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *GetSubAccountTokensSub_account_tokens_aggregateAggregateSub_account_tokens_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
 // GetTurnChunksMessage_chunks includes the requested fields of the GraphQL type message_chunks.
 // The GraphQL type's documentation follows.
 //
@@ -9323,6 +10230,50 @@ func (v *Int_comparison_exp) GetNeq() *int { return v.Neq }
 // GetNin returns Int_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Int_comparison_exp) GetNin() []int { return v.Nin }
 
+// IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output includes the requested fields of the GraphQL type issue_sub_account_token_output.
+type IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output struct {
+	Success    bool   `json:"success"`
+	Id         string `json:"id"`
+	Token      string `json:"token"`
+	Jti        string `json:"jti"`
+	Expires_at string `json:"expires_at"`
+}
+
+// GetSuccess returns IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output.Success, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetId returns IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output.Id, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output) GetId() string {
+	return v.Id
+}
+
+// GetToken returns IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output.Token, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output) GetToken() string {
+	return v.Token
+}
+
+// GetJti returns IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output.Jti, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output) GetJti() string {
+	return v.Jti
+}
+
+// GetExpires_at returns IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output.Expires_at, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output) GetExpires_at() string {
+	return v.Expires_at
+}
+
+// IssueSubAccountTokenResponse is returned by IssueSubAccountToken on success.
+type IssueSubAccountTokenResponse struct {
+	Issue_sub_account_token IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output `json:"issue_sub_account_token"`
+}
+
+// GetIssue_sub_account_token returns IssueSubAccountTokenResponse.Issue_sub_account_token, and is useful for accessing the field via an interface.
+func (v *IssueSubAccountTokenResponse) GetIssue_sub_account_token() IssueSubAccountTokenIssue_sub_account_tokenIssue_sub_account_token_output {
+	return v.Issue_sub_account_token
+}
+
 type Jsonb_cast_exp struct {
 	String *String_comparison_exp `json:"String"`
 }
@@ -9398,6 +10349,91 @@ func (v *Jsonb_comparison_exp) GetNeq() *json.RawMessage { return v.Neq }
 
 // GetNin returns Jsonb_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Jsonb_comparison_exp) GetNin() []json.RawMessage { return v.Nin }
+
+// ListSubAccountsResponse is returned by ListSubAccounts on success.
+type ListSubAccountsResponse struct {
+	// fetch data from the table: "sub_accounts"
+	Sub_accounts []ListSubAccountsSub_accounts `json:"sub_accounts"`
+	// fetch aggregated fields from the table: "sub_accounts"
+	Sub_accounts_aggregate ListSubAccountsSub_accounts_aggregate `json:"sub_accounts_aggregate"`
+}
+
+// GetSub_accounts returns ListSubAccountsResponse.Sub_accounts, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsResponse) GetSub_accounts() []ListSubAccountsSub_accounts {
+	return v.Sub_accounts
+}
+
+// GetSub_accounts_aggregate returns ListSubAccountsResponse.Sub_accounts_aggregate, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsResponse) GetSub_accounts_aggregate() ListSubAccountsSub_accounts_aggregate {
+	return v.Sub_accounts_aggregate
+}
+
+// ListSubAccountsSub_accounts includes the requested fields of the GraphQL type sub_accounts.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_accounts"
+type ListSubAccountsSub_accounts struct {
+	Id                      *string `json:"id"`
+	Parent_user_id          *string `json:"parent_user_id"`
+	External_ref            *string `json:"external_ref"`
+	Name                    *string `json:"name"`
+	Sub_storage_limit_bytes *int64  `json:"sub_storage_limit_bytes"`
+	Disabled_at             *string `json:"disabled_at"`
+	Created_at              *string `json:"created_at"`
+	Updated_at              *string `json:"updated_at"`
+}
+
+// GetId returns ListSubAccountsSub_accounts.Id, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetId() *string { return v.Id }
+
+// GetParent_user_id returns ListSubAccountsSub_accounts.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetParent_user_id() *string { return v.Parent_user_id }
+
+// GetExternal_ref returns ListSubAccountsSub_accounts.External_ref, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetExternal_ref() *string { return v.External_ref }
+
+// GetName returns ListSubAccountsSub_accounts.Name, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetName() *string { return v.Name }
+
+// GetSub_storage_limit_bytes returns ListSubAccountsSub_accounts.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetSub_storage_limit_bytes() *int64 {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetDisabled_at returns ListSubAccountsSub_accounts.Disabled_at, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetDisabled_at() *string { return v.Disabled_at }
+
+// GetCreated_at returns ListSubAccountsSub_accounts.Created_at, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetCreated_at() *string { return v.Created_at }
+
+// GetUpdated_at returns ListSubAccountsSub_accounts.Updated_at, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts) GetUpdated_at() *string { return v.Updated_at }
+
+// ListSubAccountsSub_accounts_aggregate includes the requested fields of the GraphQL type sub_accounts_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_accounts"
+type ListSubAccountsSub_accounts_aggregate struct {
+	Aggregate *ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns ListSubAccountsSub_accounts_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts_aggregate) GetAggregate() *ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields {
+	return v.Aggregate
+}
+
+// ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields includes the requested fields of the GraphQL type sub_accounts_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_accounts"
+type ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *ListSubAccountsSub_accounts_aggregateAggregateSub_accounts_aggregate_fields) GetCount() int {
+	return v.Count
+}
 
 // LoginLoginAuth_result includes the requested fields of the GraphQL type auth_result.
 type LoginLoginAuth_result struct {
@@ -11764,6 +12800,44 @@ func (v *RateMessageResponse) GetInsert_message_ratings_one() *RateMessageInsert
 	return v.Insert_message_ratings_one
 }
 
+// ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output includes the requested fields of the GraphQL type reclaim_sub_account_credits_output.
+type ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output struct {
+	Success           bool  `json:"success"`
+	Reclaimed_mc      int64 `json:"reclaimed_mc"`
+	Sub_balance_mc    int64 `json:"sub_balance_mc"`
+	Parent_balance_mc int64 `json:"parent_balance_mc"`
+}
+
+// GetSuccess returns ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output.Success, and is useful for accessing the field via an interface.
+func (v *ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetReclaimed_mc returns ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output.Reclaimed_mc, and is useful for accessing the field via an interface.
+func (v *ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output) GetReclaimed_mc() int64 {
+	return v.Reclaimed_mc
+}
+
+// GetSub_balance_mc returns ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output.Sub_balance_mc, and is useful for accessing the field via an interface.
+func (v *ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output) GetSub_balance_mc() int64 {
+	return v.Sub_balance_mc
+}
+
+// GetParent_balance_mc returns ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output.Parent_balance_mc, and is useful for accessing the field via an interface.
+func (v *ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output) GetParent_balance_mc() int64 {
+	return v.Parent_balance_mc
+}
+
+// ReclaimSubAccountCreditsResponse is returned by ReclaimSubAccountCredits on success.
+type ReclaimSubAccountCreditsResponse struct {
+	Reclaim_sub_account_credits ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output `json:"reclaim_sub_account_credits"`
+}
+
+// GetReclaim_sub_account_credits returns ReclaimSubAccountCreditsResponse.Reclaim_sub_account_credits, and is useful for accessing the field via an interface.
+func (v *ReclaimSubAccountCreditsResponse) GetReclaim_sub_account_credits() ReclaimSubAccountCreditsReclaim_sub_account_creditsReclaim_sub_account_credits_output {
+	return v.Reclaim_sub_account_credits
+}
+
 // RenameConversationResponse is returned by RenameConversation on success.
 type RenameConversationResponse struct {
 	// update single row of the table: "conversations"
@@ -12029,6 +13103,58 @@ func (v *RevokePersonalAccessTokenRevoke_personal_access_tokenRevoke_personal_ac
 // GetRevoked_at returns RevokePersonalAccessTokenRevoke_personal_access_tokenRevoke_personal_access_token_output.Revoked_at, and is useful for accessing the field via an interface.
 func (v *RevokePersonalAccessTokenRevoke_personal_access_tokenRevoke_personal_access_token_output) GetRevoked_at() string {
 	return v.Revoked_at
+}
+
+// RevokeSubAccountResponse is returned by RevokeSubAccount on success.
+type RevokeSubAccountResponse struct {
+	Revoke_sub_account RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output `json:"revoke_sub_account"`
+}
+
+// GetRevoke_sub_account returns RevokeSubAccountResponse.Revoke_sub_account, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountResponse) GetRevoke_sub_account() RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output {
+	return v.Revoke_sub_account
+}
+
+// RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output includes the requested fields of the GraphQL type revoke_sub_account_output.
+type RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output struct {
+	Success      bool  `json:"success"`
+	Reclaimed_mc int64 `json:"reclaimed_mc"`
+}
+
+// GetSuccess returns RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output.Success, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetReclaimed_mc returns RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output.Reclaimed_mc, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountRevoke_sub_accountRevoke_sub_account_output) GetReclaimed_mc() int64 {
+	return v.Reclaimed_mc
+}
+
+// RevokeSubAccountTokenResponse is returned by RevokeSubAccountToken on success.
+type RevokeSubAccountTokenResponse struct {
+	Revoke_sub_account_token RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output `json:"revoke_sub_account_token"`
+}
+
+// GetRevoke_sub_account_token returns RevokeSubAccountTokenResponse.Revoke_sub_account_token, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountTokenResponse) GetRevoke_sub_account_token() RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output {
+	return v.Revoke_sub_account_token
+}
+
+// RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output includes the requested fields of the GraphQL type revoke_sub_account_token_output.
+type RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output struct {
+	Success bool   `json:"success"`
+	Id      string `json:"id"`
+}
+
+// GetSuccess returns RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output.Success, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetId returns RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output.Id, and is useful for accessing the field via an interface.
+func (v *RevokeSubAccountTokenRevoke_sub_account_tokenRevoke_sub_account_token_output) GetId() string {
+	return v.Id
 }
 
 // RunPipelineResponse is returned by RunPipeline on success.
@@ -12927,6 +14053,1045 @@ func (v *Style_kits_set_input) GetTags() *json.RawMessage { return v.Tags }
 // GetUpdated_at returns Style_kits_set_input.Updated_at, and is useful for accessing the field via an interface.
 func (v *Style_kits_set_input) GetUpdated_at() *string { return v.Updated_at }
 
+// SubAccountsOverviewActiveTotalsSub_account_overview_aggregate includes the requested fields of the GraphQL type sub_account_overview_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_overview"
+type SubAccountsOverviewActiveTotalsSub_account_overview_aggregate struct {
+	Aggregate *SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns SubAccountsOverviewActiveTotalsSub_account_overview_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewActiveTotalsSub_account_overview_aggregate) GetAggregate() *SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields {
+	return v.Aggregate
+}
+
+// SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields includes the requested fields of the GraphQL type sub_account_overview_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_overview"
+type SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields struct {
+	Count int `json:"count"`
+}
+
+// GetCount returns SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewActiveTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// SubAccountsOverviewFilteredSub_account_overview_aggregate includes the requested fields of the GraphQL type sub_account_overview_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_overview"
+type SubAccountsOverviewFilteredSub_account_overview_aggregate struct {
+	Aggregate *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns SubAccountsOverviewFilteredSub_account_overview_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewFilteredSub_account_overview_aggregate) GetAggregate() *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields {
+	return v.Aggregate
+}
+
+// SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields includes the requested fields of the GraphQL type sub_account_overview_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_overview"
+type SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields struct {
+	Count int                                                                                                                                        `json:"count"`
+	Sum   *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields `json:"sum"`
+}
+
+// GetCount returns SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields) GetSum() *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields {
+	return v.Sum
+}
+
+// SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields includes the requested fields of the GraphQL type sub_account_overview_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields struct {
+	Credits_spent_mc *int64 `json:"credits_spent_mc"`
+	Storage_bytes    *int64 `json:"storage_bytes"`
+}
+
+// GetCredits_spent_mc returns SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetCredits_spent_mc() *int64 {
+	return v.Credits_spent_mc
+}
+
+// GetStorage_bytes returns SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewFilteredSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetStorage_bytes() *int64 {
+	return v.Storage_bytes
+}
+
+// SubAccountsOverviewResponse is returned by SubAccountsOverview on success.
+type SubAccountsOverviewResponse struct {
+	// fetch data from the table: "sub_account_overview"
+	Sub_account_overview []SubAccountsOverviewSub_account_overview `json:"sub_account_overview"`
+	// fetch aggregated fields from the table: "sub_account_overview"
+	Filtered SubAccountsOverviewFilteredSub_account_overview_aggregate `json:"filtered"`
+	// fetch aggregated fields from the table: "sub_account_overview"
+	Totals SubAccountsOverviewTotalsSub_account_overview_aggregate `json:"totals"`
+	// fetch aggregated fields from the table: "sub_account_overview"
+	ActiveTotals SubAccountsOverviewActiveTotalsSub_account_overview_aggregate `json:"activeTotals"`
+}
+
+// GetSub_account_overview returns SubAccountsOverviewResponse.Sub_account_overview, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewResponse) GetSub_account_overview() []SubAccountsOverviewSub_account_overview {
+	return v.Sub_account_overview
+}
+
+// GetFiltered returns SubAccountsOverviewResponse.Filtered, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewResponse) GetFiltered() SubAccountsOverviewFilteredSub_account_overview_aggregate {
+	return v.Filtered
+}
+
+// GetTotals returns SubAccountsOverviewResponse.Totals, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewResponse) GetTotals() SubAccountsOverviewTotalsSub_account_overview_aggregate {
+	return v.Totals
+}
+
+// GetActiveTotals returns SubAccountsOverviewResponse.ActiveTotals, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewResponse) GetActiveTotals() SubAccountsOverviewActiveTotalsSub_account_overview_aggregate {
+	return v.ActiveTotals
+}
+
+// SubAccountsOverviewSub_account_overview includes the requested fields of the GraphQL type sub_account_overview.
+// The GraphQL type's documentation follows.
+//
+// columns and relationships of "sub_account_overview"
+type SubAccountsOverviewSub_account_overview struct {
+	Id                      *string `json:"id"`
+	Parent_user_id          *string `json:"parent_user_id"`
+	External_ref            *string `json:"external_ref"`
+	Name                    *string `json:"name"`
+	Sub_storage_limit_bytes *int64  `json:"sub_storage_limit_bytes"`
+	Disabled_at             *string `json:"disabled_at"`
+	Created_at              *string `json:"created_at"`
+	Updated_at              *string `json:"updated_at"`
+	Pipeline_runs_count     *int64  `json:"pipeline_runs_count"`
+	Active_runs_count       *int64  `json:"active_runs_count"`
+	Failed_runs_count       *int64  `json:"failed_runs_count"`
+	Credits_spent_mc        *int64  `json:"credits_spent_mc"`
+	Last_run_at             *string `json:"last_run_at"`
+	Assets_count            *int64  `json:"assets_count"`
+	Assets_bytes            *int64  `json:"assets_bytes"`
+	Projects_count          *int64  `json:"projects_count"`
+	Projects_bytes          *int64  `json:"projects_bytes"`
+	Storage_bytes           *int64  `json:"storage_bytes"`
+	Conversations_count     *int64  `json:"conversations_count"`
+	Last_message_at         *string `json:"last_message_at"`
+	Active_keys_count       *int64  `json:"active_keys_count"`
+	Total_keys_count        *int64  `json:"total_keys_count"`
+	Last_key_used_at        *string `json:"last_key_used_at"`
+}
+
+// GetId returns SubAccountsOverviewSub_account_overview.Id, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetId() *string { return v.Id }
+
+// GetParent_user_id returns SubAccountsOverviewSub_account_overview.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetParent_user_id() *string {
+	return v.Parent_user_id
+}
+
+// GetExternal_ref returns SubAccountsOverviewSub_account_overview.External_ref, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetExternal_ref() *string { return v.External_ref }
+
+// GetName returns SubAccountsOverviewSub_account_overview.Name, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetName() *string { return v.Name }
+
+// GetSub_storage_limit_bytes returns SubAccountsOverviewSub_account_overview.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetSub_storage_limit_bytes() *int64 {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetDisabled_at returns SubAccountsOverviewSub_account_overview.Disabled_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetDisabled_at() *string { return v.Disabled_at }
+
+// GetCreated_at returns SubAccountsOverviewSub_account_overview.Created_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetCreated_at() *string { return v.Created_at }
+
+// GetUpdated_at returns SubAccountsOverviewSub_account_overview.Updated_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetUpdated_at() *string { return v.Updated_at }
+
+// GetPipeline_runs_count returns SubAccountsOverviewSub_account_overview.Pipeline_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetPipeline_runs_count() *int64 {
+	return v.Pipeline_runs_count
+}
+
+// GetActive_runs_count returns SubAccountsOverviewSub_account_overview.Active_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetActive_runs_count() *int64 {
+	return v.Active_runs_count
+}
+
+// GetFailed_runs_count returns SubAccountsOverviewSub_account_overview.Failed_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetFailed_runs_count() *int64 {
+	return v.Failed_runs_count
+}
+
+// GetCredits_spent_mc returns SubAccountsOverviewSub_account_overview.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetCredits_spent_mc() *int64 {
+	return v.Credits_spent_mc
+}
+
+// GetLast_run_at returns SubAccountsOverviewSub_account_overview.Last_run_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetLast_run_at() *string { return v.Last_run_at }
+
+// GetAssets_count returns SubAccountsOverviewSub_account_overview.Assets_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetAssets_count() *int64 { return v.Assets_count }
+
+// GetAssets_bytes returns SubAccountsOverviewSub_account_overview.Assets_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetAssets_bytes() *int64 { return v.Assets_bytes }
+
+// GetProjects_count returns SubAccountsOverviewSub_account_overview.Projects_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetProjects_count() *int64 { return v.Projects_count }
+
+// GetProjects_bytes returns SubAccountsOverviewSub_account_overview.Projects_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetProjects_bytes() *int64 { return v.Projects_bytes }
+
+// GetStorage_bytes returns SubAccountsOverviewSub_account_overview.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetStorage_bytes() *int64 { return v.Storage_bytes }
+
+// GetConversations_count returns SubAccountsOverviewSub_account_overview.Conversations_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetConversations_count() *int64 {
+	return v.Conversations_count
+}
+
+// GetLast_message_at returns SubAccountsOverviewSub_account_overview.Last_message_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetLast_message_at() *string {
+	return v.Last_message_at
+}
+
+// GetActive_keys_count returns SubAccountsOverviewSub_account_overview.Active_keys_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetActive_keys_count() *int64 {
+	return v.Active_keys_count
+}
+
+// GetTotal_keys_count returns SubAccountsOverviewSub_account_overview.Total_keys_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetTotal_keys_count() *int64 {
+	return v.Total_keys_count
+}
+
+// GetLast_key_used_at returns SubAccountsOverviewSub_account_overview.Last_key_used_at, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewSub_account_overview) GetLast_key_used_at() *string {
+	return v.Last_key_used_at
+}
+
+// SubAccountsOverviewTotalsSub_account_overview_aggregate includes the requested fields of the GraphQL type sub_account_overview_aggregate.
+// The GraphQL type's documentation follows.
+//
+// aggregated selection of "sub_account_overview"
+type SubAccountsOverviewTotalsSub_account_overview_aggregate struct {
+	Aggregate *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields `json:"aggregate"`
+}
+
+// GetAggregate returns SubAccountsOverviewTotalsSub_account_overview_aggregate.Aggregate, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregate) GetAggregate() *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields {
+	return v.Aggregate
+}
+
+// SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields includes the requested fields of the GraphQL type sub_account_overview_aggregate_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate fields of "sub_account_overview"
+type SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields struct {
+	Count int                                                                                                                                      `json:"count"`
+	Sum   *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields `json:"sum"`
+}
+
+// GetCount returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields.Count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields) GetCount() int {
+	return v.Count
+}
+
+// GetSum returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields.Sum, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fields) GetSum() *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields {
+	return v.Sum
+}
+
+// SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields includes the requested fields of the GraphQL type sub_account_overview_sum_fields.
+// The GraphQL type's documentation follows.
+//
+// aggregate sum on columns
+type SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields struct {
+	Pipeline_runs_count *int64 `json:"pipeline_runs_count"`
+	Active_runs_count   *int64 `json:"active_runs_count"`
+	Failed_runs_count   *int64 `json:"failed_runs_count"`
+	Credits_spent_mc    *int64 `json:"credits_spent_mc"`
+	Assets_count        *int64 `json:"assets_count"`
+	Storage_bytes       *int64 `json:"storage_bytes"`
+	Conversations_count *int64 `json:"conversations_count"`
+	Active_keys_count   *int64 `json:"active_keys_count"`
+}
+
+// GetPipeline_runs_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Pipeline_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetPipeline_runs_count() *int64 {
+	return v.Pipeline_runs_count
+}
+
+// GetActive_runs_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Active_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetActive_runs_count() *int64 {
+	return v.Active_runs_count
+}
+
+// GetFailed_runs_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Failed_runs_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetFailed_runs_count() *int64 {
+	return v.Failed_runs_count
+}
+
+// GetCredits_spent_mc returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetCredits_spent_mc() *int64 {
+	return v.Credits_spent_mc
+}
+
+// GetAssets_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Assets_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetAssets_count() *int64 {
+	return v.Assets_count
+}
+
+// GetStorage_bytes returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetStorage_bytes() *int64 {
+	return v.Storage_bytes
+}
+
+// GetConversations_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Conversations_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetConversations_count() *int64 {
+	return v.Conversations_count
+}
+
+// GetActive_keys_count returns SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields.Active_keys_count, and is useful for accessing the field via an interface.
+func (v *SubAccountsOverviewTotalsSub_account_overview_aggregateAggregateSub_account_overview_aggregate_fieldsSumSub_account_overview_sum_fields) GetActive_keys_count() *int64 {
+	return v.Active_keys_count
+}
+
+// Boolean expression to filter rows from the table "sub_account_assets". All fields are combined with a logical 'AND'.
+type Sub_account_assets_bool_exp struct {
+	And               []Sub_account_assets_bool_exp `json:"_and"`
+	Not               *Sub_account_assets_bool_exp  `json:"_not"`
+	Or                []Sub_account_assets_bool_exp `json:"_or"`
+	Created_at        *Timestamptz_comparison_exp   `json:"created_at"`
+	Duration_sec      *Numeric_comparison_exp       `json:"duration_sec"`
+	Hidden_in_library *Boolean_comparison_exp       `json:"hidden_in_library"`
+	Id                *Uuid_comparison_exp          `json:"id"`
+	Last_used_at      *Timestamptz_comparison_exp   `json:"last_used_at"`
+	Metadata          *Jsonb_comparison_exp         `json:"metadata"`
+	Parent_user_id    *Uuid_comparison_exp          `json:"parent_user_id"`
+	Pipeline_run_id   *Uuid_comparison_exp          `json:"pipeline_run_id"`
+	Preview_frames    *String_array_comparison_exp  `json:"preview_frames"`
+	Size_bytes        *Bigint_comparison_exp        `json:"size_bytes"`
+	Sub_account_id    *Uuid_comparison_exp          `json:"sub_account_id"`
+	Tags              *String_array_comparison_exp  `json:"tags"`
+	Thumbnail_url     *String_comparison_exp        `json:"thumbnail_url"`
+	Type              *String_comparison_exp        `json:"type"`
+	Url               *String_comparison_exp        `json:"url"`
+}
+
+// GetAnd returns Sub_account_assets_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetAnd() []Sub_account_assets_bool_exp { return v.And }
+
+// GetNot returns Sub_account_assets_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetNot() *Sub_account_assets_bool_exp { return v.Not }
+
+// GetOr returns Sub_account_assets_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetOr() []Sub_account_assets_bool_exp { return v.Or }
+
+// GetCreated_at returns Sub_account_assets_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetCreated_at() *Timestamptz_comparison_exp {
+	return v.Created_at
+}
+
+// GetDuration_sec returns Sub_account_assets_bool_exp.Duration_sec, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetDuration_sec() *Numeric_comparison_exp {
+	return v.Duration_sec
+}
+
+// GetHidden_in_library returns Sub_account_assets_bool_exp.Hidden_in_library, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetHidden_in_library() *Boolean_comparison_exp {
+	return v.Hidden_in_library
+}
+
+// GetId returns Sub_account_assets_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetLast_used_at returns Sub_account_assets_bool_exp.Last_used_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetLast_used_at() *Timestamptz_comparison_exp {
+	return v.Last_used_at
+}
+
+// GetMetadata returns Sub_account_assets_bool_exp.Metadata, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetMetadata() *Jsonb_comparison_exp { return v.Metadata }
+
+// GetParent_user_id returns Sub_account_assets_bool_exp.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetParent_user_id() *Uuid_comparison_exp {
+	return v.Parent_user_id
+}
+
+// GetPipeline_run_id returns Sub_account_assets_bool_exp.Pipeline_run_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetPipeline_run_id() *Uuid_comparison_exp {
+	return v.Pipeline_run_id
+}
+
+// GetPreview_frames returns Sub_account_assets_bool_exp.Preview_frames, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetPreview_frames() *String_array_comparison_exp {
+	return v.Preview_frames
+}
+
+// GetSize_bytes returns Sub_account_assets_bool_exp.Size_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetSize_bytes() *Bigint_comparison_exp { return v.Size_bytes }
+
+// GetSub_account_id returns Sub_account_assets_bool_exp.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetSub_account_id() *Uuid_comparison_exp {
+	return v.Sub_account_id
+}
+
+// GetTags returns Sub_account_assets_bool_exp.Tags, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetTags() *String_array_comparison_exp { return v.Tags }
+
+// GetThumbnail_url returns Sub_account_assets_bool_exp.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetThumbnail_url() *String_comparison_exp {
+	return v.Thumbnail_url
+}
+
+// GetType returns Sub_account_assets_bool_exp.Type, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetType() *String_comparison_exp { return v.Type }
+
+// GetUrl returns Sub_account_assets_bool_exp.Url, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_bool_exp) GetUrl() *String_comparison_exp { return v.Url }
+
+// Ordering options when selecting data from "sub_account_assets".
+type Sub_account_assets_order_by struct {
+	Created_at        *Order_by `json:"created_at"`
+	Duration_sec      *Order_by `json:"duration_sec"`
+	Hidden_in_library *Order_by `json:"hidden_in_library"`
+	Id                *Order_by `json:"id"`
+	Last_used_at      *Order_by `json:"last_used_at"`
+	Metadata          *Order_by `json:"metadata"`
+	Parent_user_id    *Order_by `json:"parent_user_id"`
+	Pipeline_run_id   *Order_by `json:"pipeline_run_id"`
+	Preview_frames    *Order_by `json:"preview_frames"`
+	Size_bytes        *Order_by `json:"size_bytes"`
+	Sub_account_id    *Order_by `json:"sub_account_id"`
+	Tags              *Order_by `json:"tags"`
+	Thumbnail_url     *Order_by `json:"thumbnail_url"`
+	Type              *Order_by `json:"type"`
+	Url               *Order_by `json:"url"`
+}
+
+// GetCreated_at returns Sub_account_assets_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetDuration_sec returns Sub_account_assets_order_by.Duration_sec, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetDuration_sec() *Order_by { return v.Duration_sec }
+
+// GetHidden_in_library returns Sub_account_assets_order_by.Hidden_in_library, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetHidden_in_library() *Order_by { return v.Hidden_in_library }
+
+// GetId returns Sub_account_assets_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetId() *Order_by { return v.Id }
+
+// GetLast_used_at returns Sub_account_assets_order_by.Last_used_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetLast_used_at() *Order_by { return v.Last_used_at }
+
+// GetMetadata returns Sub_account_assets_order_by.Metadata, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetMetadata() *Order_by { return v.Metadata }
+
+// GetParent_user_id returns Sub_account_assets_order_by.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetParent_user_id() *Order_by { return v.Parent_user_id }
+
+// GetPipeline_run_id returns Sub_account_assets_order_by.Pipeline_run_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetPipeline_run_id() *Order_by { return v.Pipeline_run_id }
+
+// GetPreview_frames returns Sub_account_assets_order_by.Preview_frames, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetPreview_frames() *Order_by { return v.Preview_frames }
+
+// GetSize_bytes returns Sub_account_assets_order_by.Size_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetSize_bytes() *Order_by { return v.Size_bytes }
+
+// GetSub_account_id returns Sub_account_assets_order_by.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetSub_account_id() *Order_by { return v.Sub_account_id }
+
+// GetTags returns Sub_account_assets_order_by.Tags, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetTags() *Order_by { return v.Tags }
+
+// GetThumbnail_url returns Sub_account_assets_order_by.Thumbnail_url, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetThumbnail_url() *Order_by { return v.Thumbnail_url }
+
+// GetType returns Sub_account_assets_order_by.Type, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetType() *Order_by { return v.Type }
+
+// GetUrl returns Sub_account_assets_order_by.Url, and is useful for accessing the field via an interface.
+func (v *Sub_account_assets_order_by) GetUrl() *Order_by { return v.Url }
+
+// Boolean expression to filter rows from the table "sub_account_conversations". All fields are combined with a logical 'AND'.
+type Sub_account_conversations_bool_exp struct {
+	And             []Sub_account_conversations_bool_exp `json:"_and"`
+	Not             *Sub_account_conversations_bool_exp  `json:"_not"`
+	Or              []Sub_account_conversations_bool_exp `json:"_or"`
+	Archived_at     *Timestamptz_comparison_exp          `json:"archived_at"`
+	Created_at      *Timestamptz_comparison_exp          `json:"created_at"`
+	Credits_mc      *Bigint_comparison_exp               `json:"credits_mc"`
+	Files           *Bigint_comparison_exp               `json:"files"`
+	Id              *Uuid_comparison_exp                 `json:"id"`
+	Last_line       *String_comparison_exp               `json:"last_line"`
+	Last_message_at *Timestamptz_comparison_exp          `json:"last_message_at"`
+	Parent_user_id  *Uuid_comparison_exp                 `json:"parent_user_id"`
+	Status          *String_comparison_exp               `json:"status"`
+	Sub_account_id  *Uuid_comparison_exp                 `json:"sub_account_id"`
+	Title           *String_comparison_exp               `json:"title"`
+	Updated_at      *Timestamptz_comparison_exp          `json:"updated_at"`
+}
+
+// GetAnd returns Sub_account_conversations_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetAnd() []Sub_account_conversations_bool_exp {
+	return v.And
+}
+
+// GetNot returns Sub_account_conversations_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetNot() *Sub_account_conversations_bool_exp {
+	return v.Not
+}
+
+// GetOr returns Sub_account_conversations_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetOr() []Sub_account_conversations_bool_exp {
+	return v.Or
+}
+
+// GetArchived_at returns Sub_account_conversations_bool_exp.Archived_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetArchived_at() *Timestamptz_comparison_exp {
+	return v.Archived_at
+}
+
+// GetCreated_at returns Sub_account_conversations_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetCreated_at() *Timestamptz_comparison_exp {
+	return v.Created_at
+}
+
+// GetCredits_mc returns Sub_account_conversations_bool_exp.Credits_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetCredits_mc() *Bigint_comparison_exp {
+	return v.Credits_mc
+}
+
+// GetFiles returns Sub_account_conversations_bool_exp.Files, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetFiles() *Bigint_comparison_exp { return v.Files }
+
+// GetId returns Sub_account_conversations_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetLast_line returns Sub_account_conversations_bool_exp.Last_line, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetLast_line() *String_comparison_exp {
+	return v.Last_line
+}
+
+// GetLast_message_at returns Sub_account_conversations_bool_exp.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetLast_message_at() *Timestamptz_comparison_exp {
+	return v.Last_message_at
+}
+
+// GetParent_user_id returns Sub_account_conversations_bool_exp.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetParent_user_id() *Uuid_comparison_exp {
+	return v.Parent_user_id
+}
+
+// GetStatus returns Sub_account_conversations_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetSub_account_id returns Sub_account_conversations_bool_exp.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetSub_account_id() *Uuid_comparison_exp {
+	return v.Sub_account_id
+}
+
+// GetTitle returns Sub_account_conversations_bool_exp.Title, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetTitle() *String_comparison_exp { return v.Title }
+
+// GetUpdated_at returns Sub_account_conversations_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp {
+	return v.Updated_at
+}
+
+// Ordering options when selecting data from "sub_account_conversations".
+type Sub_account_conversations_order_by struct {
+	Archived_at     *Order_by `json:"archived_at"`
+	Created_at      *Order_by `json:"created_at"`
+	Credits_mc      *Order_by `json:"credits_mc"`
+	Files           *Order_by `json:"files"`
+	Id              *Order_by `json:"id"`
+	Last_line       *Order_by `json:"last_line"`
+	Last_message_at *Order_by `json:"last_message_at"`
+	Parent_user_id  *Order_by `json:"parent_user_id"`
+	Status          *Order_by `json:"status"`
+	Sub_account_id  *Order_by `json:"sub_account_id"`
+	Title           *Order_by `json:"title"`
+	Updated_at      *Order_by `json:"updated_at"`
+}
+
+// GetArchived_at returns Sub_account_conversations_order_by.Archived_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetArchived_at() *Order_by { return v.Archived_at }
+
+// GetCreated_at returns Sub_account_conversations_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetCredits_mc returns Sub_account_conversations_order_by.Credits_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetCredits_mc() *Order_by { return v.Credits_mc }
+
+// GetFiles returns Sub_account_conversations_order_by.Files, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetFiles() *Order_by { return v.Files }
+
+// GetId returns Sub_account_conversations_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetId() *Order_by { return v.Id }
+
+// GetLast_line returns Sub_account_conversations_order_by.Last_line, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetLast_line() *Order_by { return v.Last_line }
+
+// GetLast_message_at returns Sub_account_conversations_order_by.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetLast_message_at() *Order_by { return v.Last_message_at }
+
+// GetParent_user_id returns Sub_account_conversations_order_by.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetParent_user_id() *Order_by { return v.Parent_user_id }
+
+// GetStatus returns Sub_account_conversations_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetSub_account_id returns Sub_account_conversations_order_by.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetSub_account_id() *Order_by { return v.Sub_account_id }
+
+// GetTitle returns Sub_account_conversations_order_by.Title, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetTitle() *Order_by { return v.Title }
+
+// GetUpdated_at returns Sub_account_conversations_order_by.Updated_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_conversations_order_by) GetUpdated_at() *Order_by { return v.Updated_at }
+
+// Boolean expression to filter rows from the table "sub_account_overview". All fields are combined with a logical 'AND'.
+type Sub_account_overview_bool_exp struct {
+	And                     []Sub_account_overview_bool_exp `json:"_and"`
+	Not                     *Sub_account_overview_bool_exp  `json:"_not"`
+	Or                      []Sub_account_overview_bool_exp `json:"_or"`
+	Active_keys_count       *Bigint_comparison_exp          `json:"active_keys_count"`
+	Active_runs_count       *Bigint_comparison_exp          `json:"active_runs_count"`
+	Assets_bytes            *Bigint_comparison_exp          `json:"assets_bytes"`
+	Assets_count            *Bigint_comparison_exp          `json:"assets_count"`
+	Conversations_count     *Bigint_comparison_exp          `json:"conversations_count"`
+	Created_at              *Timestamptz_comparison_exp     `json:"created_at"`
+	Credits_spent_mc        *Bigint_comparison_exp          `json:"credits_spent_mc"`
+	Disabled_at             *Timestamptz_comparison_exp     `json:"disabled_at"`
+	External_ref            *String_comparison_exp          `json:"external_ref"`
+	Failed_runs_count       *Bigint_comparison_exp          `json:"failed_runs_count"`
+	Id                      *Uuid_comparison_exp            `json:"id"`
+	Last_key_used_at        *Timestamptz_comparison_exp     `json:"last_key_used_at"`
+	Last_message_at         *Timestamptz_comparison_exp     `json:"last_message_at"`
+	Last_run_at             *Timestamptz_comparison_exp     `json:"last_run_at"`
+	Name                    *String_comparison_exp          `json:"name"`
+	Parent_user_id          *Uuid_comparison_exp            `json:"parent_user_id"`
+	Pipeline_runs_count     *Bigint_comparison_exp          `json:"pipeline_runs_count"`
+	Projects_bytes          *Bigint_comparison_exp          `json:"projects_bytes"`
+	Projects_count          *Bigint_comparison_exp          `json:"projects_count"`
+	Storage_bytes           *Bigint_comparison_exp          `json:"storage_bytes"`
+	Sub_storage_limit_bytes *Bigint_comparison_exp          `json:"sub_storage_limit_bytes"`
+	Total_keys_count        *Bigint_comparison_exp          `json:"total_keys_count"`
+	Updated_at              *Timestamptz_comparison_exp     `json:"updated_at"`
+}
+
+// GetAnd returns Sub_account_overview_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetAnd() []Sub_account_overview_bool_exp { return v.And }
+
+// GetNot returns Sub_account_overview_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetNot() *Sub_account_overview_bool_exp { return v.Not }
+
+// GetOr returns Sub_account_overview_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetOr() []Sub_account_overview_bool_exp { return v.Or }
+
+// GetActive_keys_count returns Sub_account_overview_bool_exp.Active_keys_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetActive_keys_count() *Bigint_comparison_exp {
+	return v.Active_keys_count
+}
+
+// GetActive_runs_count returns Sub_account_overview_bool_exp.Active_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetActive_runs_count() *Bigint_comparison_exp {
+	return v.Active_runs_count
+}
+
+// GetAssets_bytes returns Sub_account_overview_bool_exp.Assets_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetAssets_bytes() *Bigint_comparison_exp {
+	return v.Assets_bytes
+}
+
+// GetAssets_count returns Sub_account_overview_bool_exp.Assets_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetAssets_count() *Bigint_comparison_exp {
+	return v.Assets_count
+}
+
+// GetConversations_count returns Sub_account_overview_bool_exp.Conversations_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetConversations_count() *Bigint_comparison_exp {
+	return v.Conversations_count
+}
+
+// GetCreated_at returns Sub_account_overview_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetCreated_at() *Timestamptz_comparison_exp {
+	return v.Created_at
+}
+
+// GetCredits_spent_mc returns Sub_account_overview_bool_exp.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetCredits_spent_mc() *Bigint_comparison_exp {
+	return v.Credits_spent_mc
+}
+
+// GetDisabled_at returns Sub_account_overview_bool_exp.Disabled_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetDisabled_at() *Timestamptz_comparison_exp {
+	return v.Disabled_at
+}
+
+// GetExternal_ref returns Sub_account_overview_bool_exp.External_ref, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetExternal_ref() *String_comparison_exp {
+	return v.External_ref
+}
+
+// GetFailed_runs_count returns Sub_account_overview_bool_exp.Failed_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetFailed_runs_count() *Bigint_comparison_exp {
+	return v.Failed_runs_count
+}
+
+// GetId returns Sub_account_overview_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetLast_key_used_at returns Sub_account_overview_bool_exp.Last_key_used_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetLast_key_used_at() *Timestamptz_comparison_exp {
+	return v.Last_key_used_at
+}
+
+// GetLast_message_at returns Sub_account_overview_bool_exp.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetLast_message_at() *Timestamptz_comparison_exp {
+	return v.Last_message_at
+}
+
+// GetLast_run_at returns Sub_account_overview_bool_exp.Last_run_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetLast_run_at() *Timestamptz_comparison_exp {
+	return v.Last_run_at
+}
+
+// GetName returns Sub_account_overview_bool_exp.Name, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetName() *String_comparison_exp { return v.Name }
+
+// GetParent_user_id returns Sub_account_overview_bool_exp.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetParent_user_id() *Uuid_comparison_exp {
+	return v.Parent_user_id
+}
+
+// GetPipeline_runs_count returns Sub_account_overview_bool_exp.Pipeline_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetPipeline_runs_count() *Bigint_comparison_exp {
+	return v.Pipeline_runs_count
+}
+
+// GetProjects_bytes returns Sub_account_overview_bool_exp.Projects_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetProjects_bytes() *Bigint_comparison_exp {
+	return v.Projects_bytes
+}
+
+// GetProjects_count returns Sub_account_overview_bool_exp.Projects_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetProjects_count() *Bigint_comparison_exp {
+	return v.Projects_count
+}
+
+// GetStorage_bytes returns Sub_account_overview_bool_exp.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetStorage_bytes() *Bigint_comparison_exp {
+	return v.Storage_bytes
+}
+
+// GetSub_storage_limit_bytes returns Sub_account_overview_bool_exp.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetSub_storage_limit_bytes() *Bigint_comparison_exp {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetTotal_keys_count returns Sub_account_overview_bool_exp.Total_keys_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetTotal_keys_count() *Bigint_comparison_exp {
+	return v.Total_keys_count
+}
+
+// GetUpdated_at returns Sub_account_overview_bool_exp.Updated_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_bool_exp) GetUpdated_at() *Timestamptz_comparison_exp {
+	return v.Updated_at
+}
+
+// Ordering options when selecting data from "sub_account_overview".
+type Sub_account_overview_order_by struct {
+	Active_keys_count       *Order_by `json:"active_keys_count"`
+	Active_runs_count       *Order_by `json:"active_runs_count"`
+	Assets_bytes            *Order_by `json:"assets_bytes"`
+	Assets_count            *Order_by `json:"assets_count"`
+	Conversations_count     *Order_by `json:"conversations_count"`
+	Created_at              *Order_by `json:"created_at"`
+	Credits_spent_mc        *Order_by `json:"credits_spent_mc"`
+	Disabled_at             *Order_by `json:"disabled_at"`
+	External_ref            *Order_by `json:"external_ref"`
+	Failed_runs_count       *Order_by `json:"failed_runs_count"`
+	Id                      *Order_by `json:"id"`
+	Last_key_used_at        *Order_by `json:"last_key_used_at"`
+	Last_message_at         *Order_by `json:"last_message_at"`
+	Last_run_at             *Order_by `json:"last_run_at"`
+	Name                    *Order_by `json:"name"`
+	Parent_user_id          *Order_by `json:"parent_user_id"`
+	Pipeline_runs_count     *Order_by `json:"pipeline_runs_count"`
+	Projects_bytes          *Order_by `json:"projects_bytes"`
+	Projects_count          *Order_by `json:"projects_count"`
+	Storage_bytes           *Order_by `json:"storage_bytes"`
+	Sub_storage_limit_bytes *Order_by `json:"sub_storage_limit_bytes"`
+	Total_keys_count        *Order_by `json:"total_keys_count"`
+	Updated_at              *Order_by `json:"updated_at"`
+}
+
+// GetActive_keys_count returns Sub_account_overview_order_by.Active_keys_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetActive_keys_count() *Order_by { return v.Active_keys_count }
+
+// GetActive_runs_count returns Sub_account_overview_order_by.Active_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetActive_runs_count() *Order_by { return v.Active_runs_count }
+
+// GetAssets_bytes returns Sub_account_overview_order_by.Assets_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetAssets_bytes() *Order_by { return v.Assets_bytes }
+
+// GetAssets_count returns Sub_account_overview_order_by.Assets_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetAssets_count() *Order_by { return v.Assets_count }
+
+// GetConversations_count returns Sub_account_overview_order_by.Conversations_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetConversations_count() *Order_by {
+	return v.Conversations_count
+}
+
+// GetCreated_at returns Sub_account_overview_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetCredits_spent_mc returns Sub_account_overview_order_by.Credits_spent_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetCredits_spent_mc() *Order_by { return v.Credits_spent_mc }
+
+// GetDisabled_at returns Sub_account_overview_order_by.Disabled_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetDisabled_at() *Order_by { return v.Disabled_at }
+
+// GetExternal_ref returns Sub_account_overview_order_by.External_ref, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetExternal_ref() *Order_by { return v.External_ref }
+
+// GetFailed_runs_count returns Sub_account_overview_order_by.Failed_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetFailed_runs_count() *Order_by { return v.Failed_runs_count }
+
+// GetId returns Sub_account_overview_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetId() *Order_by { return v.Id }
+
+// GetLast_key_used_at returns Sub_account_overview_order_by.Last_key_used_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetLast_key_used_at() *Order_by { return v.Last_key_used_at }
+
+// GetLast_message_at returns Sub_account_overview_order_by.Last_message_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetLast_message_at() *Order_by { return v.Last_message_at }
+
+// GetLast_run_at returns Sub_account_overview_order_by.Last_run_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetLast_run_at() *Order_by { return v.Last_run_at }
+
+// GetName returns Sub_account_overview_order_by.Name, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetName() *Order_by { return v.Name }
+
+// GetParent_user_id returns Sub_account_overview_order_by.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetParent_user_id() *Order_by { return v.Parent_user_id }
+
+// GetPipeline_runs_count returns Sub_account_overview_order_by.Pipeline_runs_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetPipeline_runs_count() *Order_by {
+	return v.Pipeline_runs_count
+}
+
+// GetProjects_bytes returns Sub_account_overview_order_by.Projects_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetProjects_bytes() *Order_by { return v.Projects_bytes }
+
+// GetProjects_count returns Sub_account_overview_order_by.Projects_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetProjects_count() *Order_by { return v.Projects_count }
+
+// GetStorage_bytes returns Sub_account_overview_order_by.Storage_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetStorage_bytes() *Order_by { return v.Storage_bytes }
+
+// GetSub_storage_limit_bytes returns Sub_account_overview_order_by.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetSub_storage_limit_bytes() *Order_by {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetTotal_keys_count returns Sub_account_overview_order_by.Total_keys_count, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetTotal_keys_count() *Order_by { return v.Total_keys_count }
+
+// GetUpdated_at returns Sub_account_overview_order_by.Updated_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_overview_order_by) GetUpdated_at() *Order_by { return v.Updated_at }
+
+// Boolean expression to filter rows from the table "sub_account_runs". All fields are combined with a logical 'AND'.
+type Sub_account_runs_bool_exp struct {
+	And                     []Sub_account_runs_bool_exp `json:"_and"`
+	Not                     *Sub_account_runs_bool_exp  `json:"_not"`
+	Or                      []Sub_account_runs_bool_exp `json:"_or"`
+	Agent_actual_credits_mc *Int_comparison_exp         `json:"agent_actual_credits_mc"`
+	Completed_at            *Timestamptz_comparison_exp `json:"completed_at"`
+	Conversation_id         *Uuid_comparison_exp        `json:"conversation_id"`
+	Created_at              *Timestamptz_comparison_exp `json:"created_at"`
+	Credits_charged         *Int_comparison_exp         `json:"credits_charged"`
+	Error_message           *String_comparison_exp      `json:"error_message"`
+	Id                      *Uuid_comparison_exp        `json:"id"`
+	Input                   *Jsonb_comparison_exp       `json:"input"`
+	Internal                *Boolean_comparison_exp     `json:"internal"`
+	Output                  *Jsonb_comparison_exp       `json:"output"`
+	Parent_run_id           *Uuid_comparison_exp        `json:"parent_run_id"`
+	Parent_user_id          *Uuid_comparison_exp        `json:"parent_user_id"`
+	Pipeline_id             *Uuid_comparison_exp        `json:"pipeline_id"`
+	Pipeline_name           *String_comparison_exp      `json:"pipeline_name"`
+	Pipeline_slug           *String_comparison_exp      `json:"pipeline_slug"`
+	Started_at              *Timestamptz_comparison_exp `json:"started_at"`
+	Status                  *String_comparison_exp      `json:"status"`
+	Sub_account_id          *Uuid_comparison_exp        `json:"sub_account_id"`
+}
+
+// GetAnd returns Sub_account_runs_bool_exp.And, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetAnd() []Sub_account_runs_bool_exp { return v.And }
+
+// GetNot returns Sub_account_runs_bool_exp.Not, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetNot() *Sub_account_runs_bool_exp { return v.Not }
+
+// GetOr returns Sub_account_runs_bool_exp.Or, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetOr() []Sub_account_runs_bool_exp { return v.Or }
+
+// GetAgent_actual_credits_mc returns Sub_account_runs_bool_exp.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetAgent_actual_credits_mc() *Int_comparison_exp {
+	return v.Agent_actual_credits_mc
+}
+
+// GetCompleted_at returns Sub_account_runs_bool_exp.Completed_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetCompleted_at() *Timestamptz_comparison_exp {
+	return v.Completed_at
+}
+
+// GetConversation_id returns Sub_account_runs_bool_exp.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetConversation_id() *Uuid_comparison_exp {
+	return v.Conversation_id
+}
+
+// GetCreated_at returns Sub_account_runs_bool_exp.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetCreated_at() *Timestamptz_comparison_exp { return v.Created_at }
+
+// GetCredits_charged returns Sub_account_runs_bool_exp.Credits_charged, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetCredits_charged() *Int_comparison_exp {
+	return v.Credits_charged
+}
+
+// GetError_message returns Sub_account_runs_bool_exp.Error_message, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetError_message() *String_comparison_exp { return v.Error_message }
+
+// GetId returns Sub_account_runs_bool_exp.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetId() *Uuid_comparison_exp { return v.Id }
+
+// GetInput returns Sub_account_runs_bool_exp.Input, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetInput() *Jsonb_comparison_exp { return v.Input }
+
+// GetInternal returns Sub_account_runs_bool_exp.Internal, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetInternal() *Boolean_comparison_exp { return v.Internal }
+
+// GetOutput returns Sub_account_runs_bool_exp.Output, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetOutput() *Jsonb_comparison_exp { return v.Output }
+
+// GetParent_run_id returns Sub_account_runs_bool_exp.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetParent_run_id() *Uuid_comparison_exp { return v.Parent_run_id }
+
+// GetParent_user_id returns Sub_account_runs_bool_exp.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetParent_user_id() *Uuid_comparison_exp { return v.Parent_user_id }
+
+// GetPipeline_id returns Sub_account_runs_bool_exp.Pipeline_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetPipeline_id() *Uuid_comparison_exp { return v.Pipeline_id }
+
+// GetPipeline_name returns Sub_account_runs_bool_exp.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetPipeline_name() *String_comparison_exp { return v.Pipeline_name }
+
+// GetPipeline_slug returns Sub_account_runs_bool_exp.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetPipeline_slug() *String_comparison_exp { return v.Pipeline_slug }
+
+// GetStarted_at returns Sub_account_runs_bool_exp.Started_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetStarted_at() *Timestamptz_comparison_exp { return v.Started_at }
+
+// GetStatus returns Sub_account_runs_bool_exp.Status, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetStatus() *String_comparison_exp { return v.Status }
+
+// GetSub_account_id returns Sub_account_runs_bool_exp.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_bool_exp) GetSub_account_id() *Uuid_comparison_exp { return v.Sub_account_id }
+
+// Ordering options when selecting data from "sub_account_runs".
+type Sub_account_runs_order_by struct {
+	Agent_actual_credits_mc *Order_by `json:"agent_actual_credits_mc"`
+	Completed_at            *Order_by `json:"completed_at"`
+	Conversation_id         *Order_by `json:"conversation_id"`
+	Created_at              *Order_by `json:"created_at"`
+	Credits_charged         *Order_by `json:"credits_charged"`
+	Error_message           *Order_by `json:"error_message"`
+	Id                      *Order_by `json:"id"`
+	Input                   *Order_by `json:"input"`
+	Internal                *Order_by `json:"internal"`
+	Output                  *Order_by `json:"output"`
+	Parent_run_id           *Order_by `json:"parent_run_id"`
+	Parent_user_id          *Order_by `json:"parent_user_id"`
+	Pipeline_id             *Order_by `json:"pipeline_id"`
+	Pipeline_name           *Order_by `json:"pipeline_name"`
+	Pipeline_slug           *Order_by `json:"pipeline_slug"`
+	Started_at              *Order_by `json:"started_at"`
+	Status                  *Order_by `json:"status"`
+	Sub_account_id          *Order_by `json:"sub_account_id"`
+}
+
+// GetAgent_actual_credits_mc returns Sub_account_runs_order_by.Agent_actual_credits_mc, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetAgent_actual_credits_mc() *Order_by {
+	return v.Agent_actual_credits_mc
+}
+
+// GetCompleted_at returns Sub_account_runs_order_by.Completed_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetCompleted_at() *Order_by { return v.Completed_at }
+
+// GetConversation_id returns Sub_account_runs_order_by.Conversation_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetConversation_id() *Order_by { return v.Conversation_id }
+
+// GetCreated_at returns Sub_account_runs_order_by.Created_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetCreated_at() *Order_by { return v.Created_at }
+
+// GetCredits_charged returns Sub_account_runs_order_by.Credits_charged, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetCredits_charged() *Order_by { return v.Credits_charged }
+
+// GetError_message returns Sub_account_runs_order_by.Error_message, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetError_message() *Order_by { return v.Error_message }
+
+// GetId returns Sub_account_runs_order_by.Id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetId() *Order_by { return v.Id }
+
+// GetInput returns Sub_account_runs_order_by.Input, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetInput() *Order_by { return v.Input }
+
+// GetInternal returns Sub_account_runs_order_by.Internal, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetInternal() *Order_by { return v.Internal }
+
+// GetOutput returns Sub_account_runs_order_by.Output, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetOutput() *Order_by { return v.Output }
+
+// GetParent_run_id returns Sub_account_runs_order_by.Parent_run_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetParent_run_id() *Order_by { return v.Parent_run_id }
+
+// GetParent_user_id returns Sub_account_runs_order_by.Parent_user_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetParent_user_id() *Order_by { return v.Parent_user_id }
+
+// GetPipeline_id returns Sub_account_runs_order_by.Pipeline_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetPipeline_id() *Order_by { return v.Pipeline_id }
+
+// GetPipeline_name returns Sub_account_runs_order_by.Pipeline_name, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetPipeline_name() *Order_by { return v.Pipeline_name }
+
+// GetPipeline_slug returns Sub_account_runs_order_by.Pipeline_slug, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetPipeline_slug() *Order_by { return v.Pipeline_slug }
+
+// GetStarted_at returns Sub_account_runs_order_by.Started_at, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetStarted_at() *Order_by { return v.Started_at }
+
+// GetStatus returns Sub_account_runs_order_by.Status, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetStatus() *Order_by { return v.Status }
+
+// GetSub_account_id returns Sub_account_runs_order_by.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *Sub_account_runs_order_by) GetSub_account_id() *Order_by { return v.Sub_account_id }
+
 // SubmitVerificationCodeResponse is returned by SubmitVerificationCode on success.
 type SubmitVerificationCodeResponse struct {
 	// Submit an email verification code
@@ -12993,6 +15158,38 @@ func (v *Timestamptz_comparison_exp) GetNeq() *string { return v.Neq }
 
 // GetNin returns Timestamptz_comparison_exp.Nin, and is useful for accessing the field via an interface.
 func (v *Timestamptz_comparison_exp) GetNin() []string { return v.Nin }
+
+// TransferSubAccountCreditsResponse is returned by TransferSubAccountCredits on success.
+type TransferSubAccountCreditsResponse struct {
+	Transfer_sub_account_credits TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output `json:"transfer_sub_account_credits"`
+}
+
+// GetTransfer_sub_account_credits returns TransferSubAccountCreditsResponse.Transfer_sub_account_credits, and is useful for accessing the field via an interface.
+func (v *TransferSubAccountCreditsResponse) GetTransfer_sub_account_credits() TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output {
+	return v.Transfer_sub_account_credits
+}
+
+// TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output includes the requested fields of the GraphQL type transfer_sub_account_credits_output.
+type TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output struct {
+	Success           bool  `json:"success"`
+	Sub_balance_mc    int64 `json:"sub_balance_mc"`
+	Parent_balance_mc int64 `json:"parent_balance_mc"`
+}
+
+// GetSuccess returns TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output.Success, and is useful for accessing the field via an interface.
+func (v *TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetSub_balance_mc returns TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output.Sub_balance_mc, and is useful for accessing the field via an interface.
+func (v *TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output) GetSub_balance_mc() int64 {
+	return v.Sub_balance_mc
+}
+
+// GetParent_balance_mc returns TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output.Parent_balance_mc, and is useful for accessing the field via an interface.
+func (v *TransferSubAccountCreditsTransfer_sub_account_creditsTransfer_sub_account_credits_output) GetParent_balance_mc() int64 {
+	return v.Parent_balance_mc
+}
 
 // order by aggregate values of table "turns"
 type Turns_aggregate_order_by struct {
@@ -13728,6 +15925,46 @@ func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetCreated_at() string
 
 // GetUpdated_at returns UpdateStyleKitUpdate_style_kits_by_pkStyle_kits.Updated_at, and is useful for accessing the field via an interface.
 func (v *UpdateStyleKitUpdate_style_kits_by_pkStyle_kits) GetUpdated_at() string { return v.Updated_at }
+
+// UpdateSubAccountResponse is returned by UpdateSubAccount on success.
+type UpdateSubAccountResponse struct {
+	Update_sub_account UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output `json:"update_sub_account"`
+}
+
+// GetUpdate_sub_account returns UpdateSubAccountResponse.Update_sub_account, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountResponse) GetUpdate_sub_account() UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output {
+	return v.Update_sub_account
+}
+
+// UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output includes the requested fields of the GraphQL type update_sub_account_output.
+type UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output struct {
+	Success                 bool    `json:"success"`
+	Id                      string  `json:"id"`
+	Name                    string  `json:"name"`
+	Sub_storage_limit_bytes *int64  `json:"sub_storage_limit_bytes"`
+	Disabled_at             *string `json:"disabled_at"`
+}
+
+// GetSuccess returns UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output.Success, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output) GetSuccess() bool {
+	return v.Success
+}
+
+// GetId returns UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output.Id, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output) GetId() string { return v.Id }
+
+// GetName returns UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output.Name, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output) GetName() string { return v.Name }
+
+// GetSub_storage_limit_bytes returns UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output.Sub_storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output) GetSub_storage_limit_bytes() *int64 {
+	return v.Sub_storage_limit_bytes
+}
+
+// GetDisabled_at returns UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output.Disabled_at, and is useful for accessing the field via an interface.
+func (v *UpdateSubAccountUpdate_sub_accountUpdate_sub_account_output) GetDisabled_at() *string {
+	return v.Disabled_at
+}
 
 // UserAssetImportsAsset_imports includes the requested fields of the GraphQL type asset_imports.
 // The GraphQL type's documentation follows.
@@ -15976,6 +18213,42 @@ type __CreateStyleKitInput struct {
 // GetObject returns __CreateStyleKitInput.Object, and is useful for accessing the field via an interface.
 func (v *__CreateStyleKitInput) GetObject() Style_kits_insert_input { return v.Object }
 
+// __CreateSubAccountInput is used internally by genqlient
+type __CreateSubAccountInput struct {
+	External_ref        string   `json:"external_ref"`
+	Name                *string  `json:"name"`
+	Scopes              []string `json:"scopes"`
+	Initial_credits_mc  *int64   `json:"initial_credits_mc"`
+	Storage_limit_bytes *int64   `json:"storage_limit_bytes"`
+	Credit_limit        *int     `json:"credit_limit"`
+	Reset_period        *string  `json:"reset_period"`
+	Expires_in_days     *int     `json:"expires_in_days"`
+}
+
+// GetExternal_ref returns __CreateSubAccountInput.External_ref, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetExternal_ref() string { return v.External_ref }
+
+// GetName returns __CreateSubAccountInput.Name, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetName() *string { return v.Name }
+
+// GetScopes returns __CreateSubAccountInput.Scopes, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetScopes() []string { return v.Scopes }
+
+// GetInitial_credits_mc returns __CreateSubAccountInput.Initial_credits_mc, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetInitial_credits_mc() *int64 { return v.Initial_credits_mc }
+
+// GetStorage_limit_bytes returns __CreateSubAccountInput.Storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetStorage_limit_bytes() *int64 { return v.Storage_limit_bytes }
+
+// GetCredit_limit returns __CreateSubAccountInput.Credit_limit, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetCredit_limit() *int { return v.Credit_limit }
+
+// GetReset_period returns __CreateSubAccountInput.Reset_period, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetReset_period() *string { return v.Reset_period }
+
+// GetExpires_in_days returns __CreateSubAccountInput.Expires_in_days, and is useful for accessing the field via an interface.
+func (v *__CreateSubAccountInput) GetExpires_in_days() *int { return v.Expires_in_days }
+
 // __DeleteAssetActionInput is used internally by genqlient
 type __DeleteAssetActionInput struct {
 	Id string `json:"id"`
@@ -16462,6 +18735,126 @@ type __GetStyleKitByIdInput struct {
 // GetId returns __GetStyleKitByIdInput.Id, and is useful for accessing the field via an interface.
 func (v *__GetStyleKitByIdInput) GetId() string { return v.Id }
 
+// __GetSubAccountAssetsInput is used internally by genqlient
+type __GetSubAccountAssetsInput struct {
+	Where    Sub_account_assets_bool_exp   `json:"where"`
+	Order_by []Sub_account_assets_order_by `json:"order_by"`
+	Limit    int                           `json:"limit"`
+	Offset   int                           `json:"offset"`
+}
+
+// GetWhere returns __GetSubAccountAssetsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountAssetsInput) GetWhere() Sub_account_assets_bool_exp { return v.Where }
+
+// GetOrder_by returns __GetSubAccountAssetsInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountAssetsInput) GetOrder_by() []Sub_account_assets_order_by { return v.Order_by }
+
+// GetLimit returns __GetSubAccountAssetsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountAssetsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetSubAccountAssetsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountAssetsInput) GetOffset() int { return v.Offset }
+
+// __GetSubAccountBalancesInput is used internally by genqlient
+type __GetSubAccountBalancesInput struct {
+	Sub_account_ids []string `json:"sub_account_ids"`
+}
+
+// GetSub_account_ids returns __GetSubAccountBalancesInput.Sub_account_ids, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountBalancesInput) GetSub_account_ids() []string { return v.Sub_account_ids }
+
+// __GetSubAccountBillingInput is used internally by genqlient
+type __GetSubAccountBillingInput struct {
+	Sub_account_id string `json:"sub_account_id"`
+}
+
+// GetSub_account_id returns __GetSubAccountBillingInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountBillingInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// __GetSubAccountConversationsInput is used internally by genqlient
+type __GetSubAccountConversationsInput struct {
+	Where    Sub_account_conversations_bool_exp   `json:"where"`
+	Order_by []Sub_account_conversations_order_by `json:"order_by"`
+	Limit    int                                  `json:"limit"`
+	Offset   int                                  `json:"offset"`
+}
+
+// GetWhere returns __GetSubAccountConversationsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountConversationsInput) GetWhere() Sub_account_conversations_bool_exp {
+	return v.Where
+}
+
+// GetOrder_by returns __GetSubAccountConversationsInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountConversationsInput) GetOrder_by() []Sub_account_conversations_order_by {
+	return v.Order_by
+}
+
+// GetLimit returns __GetSubAccountConversationsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountConversationsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetSubAccountConversationsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountConversationsInput) GetOffset() int { return v.Offset }
+
+// __GetSubAccountDetailInput is used internally by genqlient
+type __GetSubAccountDetailInput struct {
+	Id string `json:"id"`
+}
+
+// GetId returns __GetSubAccountDetailInput.Id, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountDetailInput) GetId() string { return v.Id }
+
+// __GetSubAccountMessagesInput is used internally by genqlient
+type __GetSubAccountMessagesInput struct {
+	Conversation_id string `json:"conversation_id"`
+	After           *int64 `json:"after"`
+	Limit           *int   `json:"limit"`
+}
+
+// GetConversation_id returns __GetSubAccountMessagesInput.Conversation_id, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountMessagesInput) GetConversation_id() string { return v.Conversation_id }
+
+// GetAfter returns __GetSubAccountMessagesInput.After, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountMessagesInput) GetAfter() *int64 { return v.After }
+
+// GetLimit returns __GetSubAccountMessagesInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountMessagesInput) GetLimit() *int { return v.Limit }
+
+// __GetSubAccountRunsInput is used internally by genqlient
+type __GetSubAccountRunsInput struct {
+	Where    Sub_account_runs_bool_exp   `json:"where"`
+	Order_by []Sub_account_runs_order_by `json:"order_by"`
+	Limit    int                         `json:"limit"`
+	Offset   int                         `json:"offset"`
+}
+
+// GetWhere returns __GetSubAccountRunsInput.Where, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountRunsInput) GetWhere() Sub_account_runs_bool_exp { return v.Where }
+
+// GetOrder_by returns __GetSubAccountRunsInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountRunsInput) GetOrder_by() []Sub_account_runs_order_by { return v.Order_by }
+
+// GetLimit returns __GetSubAccountRunsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountRunsInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetSubAccountRunsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountRunsInput) GetOffset() int { return v.Offset }
+
+// __GetSubAccountTokensInput is used internally by genqlient
+type __GetSubAccountTokensInput struct {
+	Sub_account_id string `json:"sub_account_id"`
+	Limit          int    `json:"limit"`
+	Offset         int    `json:"offset"`
+}
+
+// GetSub_account_id returns __GetSubAccountTokensInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountTokensInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetLimit returns __GetSubAccountTokensInput.Limit, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountTokensInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __GetSubAccountTokensInput.Offset, and is useful for accessing the field via an interface.
+func (v *__GetSubAccountTokensInput) GetOffset() int { return v.Offset }
+
 // __GetTurnChunksInput is used internally by genqlient
 type __GetTurnChunksInput struct {
 	Turn_id   string `json:"turn_id"`
@@ -16538,6 +18931,46 @@ func (v *__InitVerificationFlowInput) GetEmail() *string { return v.Email }
 // GetForce returns __InitVerificationFlowInput.Force, and is useful for accessing the field via an interface.
 func (v *__InitVerificationFlowInput) GetForce() *bool { return v.Force }
 
+// __IssueSubAccountTokenInput is used internally by genqlient
+type __IssueSubAccountTokenInput struct {
+	Sub_account_id  string   `json:"sub_account_id"`
+	Name            *string  `json:"name"`
+	Scopes          []string `json:"scopes"`
+	Credit_limit    *int     `json:"credit_limit"`
+	Reset_period    *string  `json:"reset_period"`
+	Expires_in_days *int     `json:"expires_in_days"`
+}
+
+// GetSub_account_id returns __IssueSubAccountTokenInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetName returns __IssueSubAccountTokenInput.Name, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetName() *string { return v.Name }
+
+// GetScopes returns __IssueSubAccountTokenInput.Scopes, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetScopes() []string { return v.Scopes }
+
+// GetCredit_limit returns __IssueSubAccountTokenInput.Credit_limit, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetCredit_limit() *int { return v.Credit_limit }
+
+// GetReset_period returns __IssueSubAccountTokenInput.Reset_period, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetReset_period() *string { return v.Reset_period }
+
+// GetExpires_in_days returns __IssueSubAccountTokenInput.Expires_in_days, and is useful for accessing the field via an interface.
+func (v *__IssueSubAccountTokenInput) GetExpires_in_days() *int { return v.Expires_in_days }
+
+// __ListSubAccountsInput is used internally by genqlient
+type __ListSubAccountsInput struct {
+	Limit  *int `json:"limit"`
+	Offset *int `json:"offset"`
+}
+
+// GetLimit returns __ListSubAccountsInput.Limit, and is useful for accessing the field via an interface.
+func (v *__ListSubAccountsInput) GetLimit() *int { return v.Limit }
+
+// GetOffset returns __ListSubAccountsInput.Offset, and is useful for accessing the field via an interface.
+func (v *__ListSubAccountsInput) GetOffset() *int { return v.Offset }
+
 // __LoginInput is used internally by genqlient
 type __LoginInput struct {
 	Email         string  `json:"email"`
@@ -16589,6 +19022,22 @@ func (v *__RateMessageInput) GetMessage_id() string { return v.Message_id }
 
 // GetRating returns __RateMessageInput.Rating, and is useful for accessing the field via an interface.
 func (v *__RateMessageInput) GetRating() string { return v.Rating }
+
+// __ReclaimSubAccountCreditsInput is used internally by genqlient
+type __ReclaimSubAccountCreditsInput struct {
+	Sub_account_id  string `json:"sub_account_id"`
+	Amount_mc       *int64 `json:"amount_mc"`
+	Idempotency_key string `json:"idempotency_key"`
+}
+
+// GetSub_account_id returns __ReclaimSubAccountCreditsInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__ReclaimSubAccountCreditsInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetAmount_mc returns __ReclaimSubAccountCreditsInput.Amount_mc, and is useful for accessing the field via an interface.
+func (v *__ReclaimSubAccountCreditsInput) GetAmount_mc() *int64 { return v.Amount_mc }
+
+// GetIdempotency_key returns __ReclaimSubAccountCreditsInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__ReclaimSubAccountCreditsInput) GetIdempotency_key() string { return v.Idempotency_key }
 
 // __RenameConversationInput is used internally by genqlient
 type __RenameConversationInput struct {
@@ -16678,6 +19127,30 @@ type __RevokePersonalAccessTokenInput struct {
 // GetId returns __RevokePersonalAccessTokenInput.Id, and is useful for accessing the field via an interface.
 func (v *__RevokePersonalAccessTokenInput) GetId() string { return v.Id }
 
+// __RevokeSubAccountInput is used internally by genqlient
+type __RevokeSubAccountInput struct {
+	Sub_account_id  string `json:"sub_account_id"`
+	Reclaim_credits *bool  `json:"reclaim_credits"`
+}
+
+// GetSub_account_id returns __RevokeSubAccountInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__RevokeSubAccountInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetReclaim_credits returns __RevokeSubAccountInput.Reclaim_credits, and is useful for accessing the field via an interface.
+func (v *__RevokeSubAccountInput) GetReclaim_credits() *bool { return v.Reclaim_credits }
+
+// __RevokeSubAccountTokenInput is used internally by genqlient
+type __RevokeSubAccountTokenInput struct {
+	Sub_account_id string `json:"sub_account_id"`
+	Token_id       string `json:"token_id"`
+}
+
+// GetSub_account_id returns __RevokeSubAccountTokenInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__RevokeSubAccountTokenInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetToken_id returns __RevokeSubAccountTokenInput.Token_id, and is useful for accessing the field via an interface.
+func (v *__RevokeSubAccountTokenInput) GetToken_id() string { return v.Token_id }
+
 // __RunPipelineInput is used internally by genqlient
 type __RunPipelineInput struct {
 	Pipeline_slug string          `json:"pipeline_slug"`
@@ -16758,6 +19231,26 @@ func (v *__SetRunShareInput) GetToken() *string { return v.Token }
 // GetWatermark returns __SetRunShareInput.Watermark, and is useful for accessing the field via an interface.
 func (v *__SetRunShareInput) GetWatermark() bool { return v.Watermark }
 
+// __SubAccountsOverviewInput is used internally by genqlient
+type __SubAccountsOverviewInput struct {
+	Where    *Sub_account_overview_bool_exp  `json:"where"`
+	Order_by []Sub_account_overview_order_by `json:"order_by"`
+	Limit    int                             `json:"limit"`
+	Offset   int                             `json:"offset"`
+}
+
+// GetWhere returns __SubAccountsOverviewInput.Where, and is useful for accessing the field via an interface.
+func (v *__SubAccountsOverviewInput) GetWhere() *Sub_account_overview_bool_exp { return v.Where }
+
+// GetOrder_by returns __SubAccountsOverviewInput.Order_by, and is useful for accessing the field via an interface.
+func (v *__SubAccountsOverviewInput) GetOrder_by() []Sub_account_overview_order_by { return v.Order_by }
+
+// GetLimit returns __SubAccountsOverviewInput.Limit, and is useful for accessing the field via an interface.
+func (v *__SubAccountsOverviewInput) GetLimit() int { return v.Limit }
+
+// GetOffset returns __SubAccountsOverviewInput.Offset, and is useful for accessing the field via an interface.
+func (v *__SubAccountsOverviewInput) GetOffset() int { return v.Offset }
+
 // __SubmitVerificationCodeInput is used internally by genqlient
 type __SubmitVerificationCodeInput struct {
 	FlowId     string `json:"flowId"`
@@ -16773,6 +19266,22 @@ func (v *__SubmitVerificationCodeInput) GetCode() string { return v.Code }
 
 // GetCsrf_token returns __SubmitVerificationCodeInput.Csrf_token, and is useful for accessing the field via an interface.
 func (v *__SubmitVerificationCodeInput) GetCsrf_token() string { return v.Csrf_token }
+
+// __TransferSubAccountCreditsInput is used internally by genqlient
+type __TransferSubAccountCreditsInput struct {
+	Sub_account_id  string `json:"sub_account_id"`
+	Amount_mc       int64  `json:"amount_mc"`
+	Idempotency_key string `json:"idempotency_key"`
+}
+
+// GetSub_account_id returns __TransferSubAccountCreditsInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__TransferSubAccountCreditsInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetAmount_mc returns __TransferSubAccountCreditsInput.Amount_mc, and is useful for accessing the field via an interface.
+func (v *__TransferSubAccountCreditsInput) GetAmount_mc() int64 { return v.Amount_mc }
+
+// GetIdempotency_key returns __TransferSubAccountCreditsInput.Idempotency_key, and is useful for accessing the field via an interface.
+func (v *__TransferSubAccountCreditsInput) GetIdempotency_key() string { return v.Idempotency_key }
 
 // __UndoSavedFactInput is used internally by genqlient
 type __UndoSavedFactInput struct {
@@ -16809,6 +19318,30 @@ func (v *__UpdateStyleKitInput) GetId() string { return v.Id }
 
 // GetSet returns __UpdateStyleKitInput.Set, and is useful for accessing the field via an interface.
 func (v *__UpdateStyleKitInput) GetSet() Style_kits_set_input { return v.Set }
+
+// __UpdateSubAccountInput is used internally by genqlient
+type __UpdateSubAccountInput struct {
+	Sub_account_id      string  `json:"sub_account_id"`
+	Name                *string `json:"name"`
+	Storage_limit_bytes *int64  `json:"storage_limit_bytes"`
+	Clear_storage_limit *bool   `json:"clear_storage_limit"`
+	Disabled            *bool   `json:"disabled"`
+}
+
+// GetSub_account_id returns __UpdateSubAccountInput.Sub_account_id, and is useful for accessing the field via an interface.
+func (v *__UpdateSubAccountInput) GetSub_account_id() string { return v.Sub_account_id }
+
+// GetName returns __UpdateSubAccountInput.Name, and is useful for accessing the field via an interface.
+func (v *__UpdateSubAccountInput) GetName() *string { return v.Name }
+
+// GetStorage_limit_bytes returns __UpdateSubAccountInput.Storage_limit_bytes, and is useful for accessing the field via an interface.
+func (v *__UpdateSubAccountInput) GetStorage_limit_bytes() *int64 { return v.Storage_limit_bytes }
+
+// GetClear_storage_limit returns __UpdateSubAccountInput.Clear_storage_limit, and is useful for accessing the field via an interface.
+func (v *__UpdateSubAccountInput) GetClear_storage_limit() *bool { return v.Clear_storage_limit }
+
+// GetDisabled returns __UpdateSubAccountInput.Disabled, and is useful for accessing the field via an interface.
+func (v *__UpdateSubAccountInput) GetDisabled() *bool { return v.Disabled }
 
 // __UserAssetImportsInput is used internally by genqlient
 type __UserAssetImportsInput struct {
@@ -18460,6 +20993,62 @@ func CreateStyleKit(
 	return data_, err_
 }
 
+// The mutation executed by CreateSubAccount.
+const CreateSubAccount_Operation = `
+mutation CreateSubAccount ($external_ref: String!, $name: String, $scopes: [String!], $initial_credits_mc: bigint, $storage_limit_bytes: bigint, $credit_limit: Int, $reset_period: String, $expires_in_days: Int) {
+	create_sub_account(external_ref: $external_ref, name: $name, scopes: $scopes, initial_credits_mc: $initial_credits_mc, storage_limit_bytes: $storage_limit_bytes, credit_limit: $credit_limit, reset_period: $reset_period, expires_in_days: $expires_in_days) {
+		success
+		id
+		external_ref
+		name
+		created
+		token
+		jti
+		expires_at
+		balance_mc
+	}
+}
+`
+
+func CreateSubAccount(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	external_ref string,
+	name *string,
+	scopes []string,
+	initial_credits_mc *int64,
+	storage_limit_bytes *int64,
+	credit_limit *int,
+	reset_period *string,
+	expires_in_days *int,
+) (data_ *CreateSubAccountResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "CreateSubAccount",
+		Query:  CreateSubAccount_Operation,
+		Variables: &__CreateSubAccountInput{
+			External_ref:        external_ref,
+			Name:                name,
+			Scopes:              scopes,
+			Initial_credits_mc:  initial_credits_mc,
+			Storage_limit_bytes: storage_limit_bytes,
+			Credit_limit:        credit_limit,
+			Reset_period:        reset_period,
+			Expires_in_days:     expires_in_days,
+		},
+	}
+
+	data_ = &CreateSubAccountResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by DeleteAssetAction.
 const DeleteAssetAction_Operation = `
 mutation DeleteAssetAction ($id: uuid!) {
@@ -19899,6 +22488,7 @@ query GetCurrentUser {
 		email
 		name
 		email_verified
+		flags
 		avatar_url
 		deletion_scheduled_at
 		deletion_effective_at
@@ -21674,6 +24264,433 @@ func GetStyleKitById(
 	return data_, err_
 }
 
+// The query executed by GetSubAccountAssets.
+const GetSubAccountAssets_Operation = `
+query GetSubAccountAssets ($where: sub_account_assets_bool_exp!, $order_by: [sub_account_assets_order_by!] = [{created_at:desc}], $limit: Int!, $offset: Int!) {
+	sub_account_assets(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		sub_account_id
+		pipeline_run_id
+		type
+		url
+		thumbnail_url
+		preview_frames
+		metadata
+		tags
+		duration_sec
+		size_bytes
+		hidden_in_library
+		created_at
+		last_used_at
+	}
+	sub_account_assets_aggregate(where: $where) {
+		aggregate {
+			count
+			sum {
+				size_bytes
+			}
+		}
+	}
+}
+`
+
+func GetSubAccountAssets(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where Sub_account_assets_bool_exp,
+	order_by []Sub_account_assets_order_by,
+	limit int,
+	offset int,
+) (data_ *GetSubAccountAssetsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountAssets",
+		Query:  GetSubAccountAssets_Operation,
+		Variables: &__GetSubAccountAssetsInput{
+			Where:    where,
+			Order_by: order_by,
+			Limit:    limit,
+			Offset:   offset,
+		},
+	}
+
+	data_ = &GetSubAccountAssetsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountBalances.
+const GetSubAccountBalances_Operation = `
+query GetSubAccountBalances ($sub_account_ids: [uuid!]) {
+	sub_account_balances(sub_account_ids: $sub_account_ids) {
+		sub_account_id
+		balance
+	}
+}
+`
+
+func GetSubAccountBalances(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_ids []string,
+) (data_ *GetSubAccountBalancesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountBalances",
+		Query:  GetSubAccountBalances_Operation,
+		Variables: &__GetSubAccountBalancesInput{
+			Sub_account_ids: sub_account_ids,
+		},
+	}
+
+	data_ = &GetSubAccountBalancesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountBilling.
+const GetSubAccountBilling_Operation = `
+query GetSubAccountBilling ($sub_account_id: uuid!) {
+	sub_account_billing(sub_account_id: $sub_account_id) {
+		balance
+		reserved
+		available
+		history {
+			type
+			amount
+			description
+			created_at
+			pipeline_run_id
+			pipeline_slug
+			pipeline_name
+			status
+			reservation_mc
+			conversation_id
+		}
+	}
+}
+`
+
+func GetSubAccountBilling(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+) (data_ *GetSubAccountBillingResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountBilling",
+		Query:  GetSubAccountBilling_Operation,
+		Variables: &__GetSubAccountBillingInput{
+			Sub_account_id: sub_account_id,
+		},
+	}
+
+	data_ = &GetSubAccountBillingResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountConversations.
+const GetSubAccountConversations_Operation = `
+query GetSubAccountConversations ($where: sub_account_conversations_bool_exp!, $order_by: [sub_account_conversations_order_by!] = [{last_message_at:desc_nulls_last},{updated_at:desc}], $limit: Int!, $offset: Int!) {
+	sub_account_conversations(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		sub_account_id
+		title
+		last_line
+		last_message_at
+		created_at
+		updated_at
+		archived_at
+		status
+		files
+		credits_mc
+	}
+	sub_account_conversations_aggregate(where: $where) {
+		aggregate {
+			count
+			sum {
+				credits_mc
+			}
+		}
+	}
+}
+`
+
+func GetSubAccountConversations(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where Sub_account_conversations_bool_exp,
+	order_by []Sub_account_conversations_order_by,
+	limit int,
+	offset int,
+) (data_ *GetSubAccountConversationsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountConversations",
+		Query:  GetSubAccountConversations_Operation,
+		Variables: &__GetSubAccountConversationsInput{
+			Where:    where,
+			Order_by: order_by,
+			Limit:    limit,
+			Offset:   offset,
+		},
+	}
+
+	data_ = &GetSubAccountConversationsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountDetail.
+const GetSubAccountDetail_Operation = `
+query GetSubAccountDetail ($id: uuid!) {
+	sub_account_overview(where: {id:{_eq:$id}}) {
+		id
+		parent_user_id
+		external_ref
+		name
+		sub_storage_limit_bytes
+		disabled_at
+		created_at
+		updated_at
+		pipeline_runs_count
+		active_runs_count
+		failed_runs_count
+		credits_spent_mc
+		last_run_at
+		assets_count
+		assets_bytes
+		projects_count
+		projects_bytes
+		storage_bytes
+		conversations_count
+		last_message_at
+		active_keys_count
+		total_keys_count
+		last_key_used_at
+	}
+}
+`
+
+func GetSubAccountDetail(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	id string,
+) (data_ *GetSubAccountDetailResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountDetail",
+		Query:  GetSubAccountDetail_Operation,
+		Variables: &__GetSubAccountDetailInput{
+			Id: id,
+		},
+	}
+
+	data_ = &GetSubAccountDetailResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountMessages.
+const GetSubAccountMessages_Operation = `
+query GetSubAccountMessages ($conversation_id: uuid!, $after: bigint = 0, $limit: Int = 200) {
+	sub_account_messages(where: {conversation_id:{_eq:$conversation_id},seq:{_gt:$after}}, order_by: {seq:asc}, limit: $limit) {
+		id
+		sub_account_id
+		conversation_id
+		turn_id
+		seq
+		role
+		kind
+		status
+		parts
+		text
+		created_at
+	}
+}
+`
+
+func GetSubAccountMessages(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	conversation_id string,
+	after *int64,
+	limit *int,
+) (data_ *GetSubAccountMessagesResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountMessages",
+		Query:  GetSubAccountMessages_Operation,
+		Variables: &__GetSubAccountMessagesInput{
+			Conversation_id: conversation_id,
+			After:           after,
+			Limit:           limit,
+		},
+	}
+
+	data_ = &GetSubAccountMessagesResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountRuns.
+const GetSubAccountRuns_Operation = `
+query GetSubAccountRuns ($where: sub_account_runs_bool_exp!, $order_by: [sub_account_runs_order_by!] = [{created_at:desc}], $limit: Int!, $offset: Int!) {
+	sub_account_runs(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		sub_account_id
+		pipeline_id
+		pipeline_slug
+		pipeline_name
+		internal
+		status
+		input
+		output
+		error_message
+		credits_charged
+		agent_actual_credits_mc
+		parent_run_id
+		conversation_id
+		started_at
+		completed_at
+		created_at
+	}
+	sub_account_runs_aggregate(where: $where) {
+		aggregate {
+			count
+			sum {
+				credits_charged
+				agent_actual_credits_mc
+			}
+		}
+	}
+}
+`
+
+func GetSubAccountRuns(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where Sub_account_runs_bool_exp,
+	order_by []Sub_account_runs_order_by,
+	limit int,
+	offset int,
+) (data_ *GetSubAccountRunsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountRuns",
+		Query:  GetSubAccountRuns_Operation,
+		Variables: &__GetSubAccountRunsInput{
+			Where:    where,
+			Order_by: order_by,
+			Limit:    limit,
+			Offset:   offset,
+		},
+	}
+
+	data_ = &GetSubAccountRunsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by GetSubAccountTokens.
+const GetSubAccountTokens_Operation = `
+query GetSubAccountTokens ($sub_account_id: uuid!, $limit: Int!, $offset: Int!) {
+	sub_account_tokens(where: {sub_account_id:{_eq:$sub_account_id}}, order_by: {created_at:desc}, limit: $limit, offset: $offset) {
+		id
+		sub_account_id
+		name
+		scopes
+		last_used_at
+		created_at
+		expires_at
+		revoked_at
+		credit_limit_mc
+		reset_period
+		window_start
+		window_used_mc
+		window_reserved_mc
+		lifetime_used_mc
+	}
+	sub_account_tokens_aggregate(where: {sub_account_id:{_eq:$sub_account_id}}) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+func GetSubAccountTokens(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	limit int,
+	offset int,
+) (data_ *GetSubAccountTokensResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "GetSubAccountTokens",
+		Query:  GetSubAccountTokens_Operation,
+		Variables: &__GetSubAccountTokensInput{
+			Sub_account_id: sub_account_id,
+			Limit:          limit,
+			Offset:         offset,
+		},
+	}
+
+	data_ = &GetSubAccountTokensResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The query executed by GetTurnChunks.
 const GetTurnChunks_Operation = `
 query GetTurnChunks ($turn_id: uuid!, $after_seq: Int!) {
@@ -21907,6 +24924,102 @@ func InitVerificationFlow(
 	}
 
 	data_ = &InitVerificationFlowResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by IssueSubAccountToken.
+const IssueSubAccountToken_Operation = `
+mutation IssueSubAccountToken ($sub_account_id: uuid!, $name: String, $scopes: [String!], $credit_limit: Int, $reset_period: String, $expires_in_days: Int) {
+	issue_sub_account_token(sub_account_id: $sub_account_id, name: $name, scopes: $scopes, credit_limit: $credit_limit, reset_period: $reset_period, expires_in_days: $expires_in_days) {
+		success
+		id
+		token
+		jti
+		expires_at
+	}
+}
+`
+
+func IssueSubAccountToken(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	name *string,
+	scopes []string,
+	credit_limit *int,
+	reset_period *string,
+	expires_in_days *int,
+) (data_ *IssueSubAccountTokenResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "IssueSubAccountToken",
+		Query:  IssueSubAccountToken_Operation,
+		Variables: &__IssueSubAccountTokenInput{
+			Sub_account_id:  sub_account_id,
+			Name:            name,
+			Scopes:          scopes,
+			Credit_limit:    credit_limit,
+			Reset_period:    reset_period,
+			Expires_in_days: expires_in_days,
+		},
+	}
+
+	data_ = &IssueSubAccountTokenResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The query executed by ListSubAccounts.
+const ListSubAccounts_Operation = `
+query ListSubAccounts ($limit: Int = 50, $offset: Int = 0) {
+	sub_accounts(limit: $limit, offset: $offset, order_by: {created_at:desc}) {
+		id
+		parent_user_id
+		external_ref
+		name
+		sub_storage_limit_bytes
+		disabled_at
+		created_at
+		updated_at
+	}
+	sub_accounts_aggregate {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+func ListSubAccounts(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	limit *int,
+	offset *int,
+) (data_ *ListSubAccountsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ListSubAccounts",
+		Query:  ListSubAccounts_Operation,
+		Variables: &__ListSubAccountsInput{
+			Limit:  limit,
+			Offset: offset,
+		},
+	}
+
+	data_ = &ListSubAccountsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -22373,6 +25486,47 @@ func RateMessage(
 	return data_, err_
 }
 
+// The mutation executed by ReclaimSubAccountCredits.
+const ReclaimSubAccountCredits_Operation = `
+mutation ReclaimSubAccountCredits ($sub_account_id: uuid!, $amount_mc: bigint, $idempotency_key: String!) {
+	reclaim_sub_account_credits(sub_account_id: $sub_account_id, amount_mc: $amount_mc, idempotency_key: $idempotency_key) {
+		success
+		reclaimed_mc
+		sub_balance_mc
+		parent_balance_mc
+	}
+}
+`
+
+func ReclaimSubAccountCredits(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	amount_mc *int64,
+	idempotency_key string,
+) (data_ *ReclaimSubAccountCreditsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "ReclaimSubAccountCredits",
+		Query:  ReclaimSubAccountCredits_Operation,
+		Variables: &__ReclaimSubAccountCreditsInput{
+			Sub_account_id:  sub_account_id,
+			Amount_mc:       amount_mc,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &ReclaimSubAccountCreditsResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by RenameConversation.
 const RenameConversation_Operation = `
 mutation RenameConversation ($id: uuid!, $title: String!) {
@@ -22676,6 +25830,80 @@ func RevokePersonalAccessToken(
 	return data_, err_
 }
 
+// The mutation executed by RevokeSubAccount.
+const RevokeSubAccount_Operation = `
+mutation RevokeSubAccount ($sub_account_id: uuid!, $reclaim_credits: Boolean) {
+	revoke_sub_account(sub_account_id: $sub_account_id, reclaim_credits: $reclaim_credits) {
+		success
+		reclaimed_mc
+	}
+}
+`
+
+func RevokeSubAccount(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	reclaim_credits *bool,
+) (data_ *RevokeSubAccountResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "RevokeSubAccount",
+		Query:  RevokeSubAccount_Operation,
+		Variables: &__RevokeSubAccountInput{
+			Sub_account_id:  sub_account_id,
+			Reclaim_credits: reclaim_credits,
+		},
+	}
+
+	data_ = &RevokeSubAccountResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by RevokeSubAccountToken.
+const RevokeSubAccountToken_Operation = `
+mutation RevokeSubAccountToken ($sub_account_id: uuid!, $token_id: uuid!) {
+	revoke_sub_account_token(sub_account_id: $sub_account_id, token_id: $token_id) {
+		success
+		id
+	}
+}
+`
+
+func RevokeSubAccountToken(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	token_id string,
+) (data_ *RevokeSubAccountTokenResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "RevokeSubAccountToken",
+		Query:  RevokeSubAccountToken_Operation,
+		Variables: &__RevokeSubAccountTokenInput{
+			Sub_account_id: sub_account_id,
+			Token_id:       token_id,
+		},
+	}
+
+	data_ = &RevokeSubAccountTokenResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by RunPipeline.
 const RunPipeline_Operation = `
 mutation RunPipeline ($pipeline_slug: String!, $input: jsonb!) {
@@ -22961,6 +26189,97 @@ func SetRunShare(
 	return data_, err_
 }
 
+// The query executed by SubAccountsOverview.
+const SubAccountsOverview_Operation = `
+query SubAccountsOverview ($where: sub_account_overview_bool_exp, $order_by: [sub_account_overview_order_by!], $limit: Int!, $offset: Int!) {
+	sub_account_overview(where: $where, order_by: $order_by, limit: $limit, offset: $offset) {
+		id
+		parent_user_id
+		external_ref
+		name
+		sub_storage_limit_bytes
+		disabled_at
+		created_at
+		updated_at
+		pipeline_runs_count
+		active_runs_count
+		failed_runs_count
+		credits_spent_mc
+		last_run_at
+		assets_count
+		assets_bytes
+		projects_count
+		projects_bytes
+		storage_bytes
+		conversations_count
+		last_message_at
+		active_keys_count
+		total_keys_count
+		last_key_used_at
+	}
+	filtered: sub_account_overview_aggregate(where: $where) {
+		aggregate {
+			count
+			sum {
+				credits_spent_mc
+				storage_bytes
+			}
+		}
+	}
+	totals: sub_account_overview_aggregate {
+		aggregate {
+			count
+			sum {
+				pipeline_runs_count
+				active_runs_count
+				failed_runs_count
+				credits_spent_mc
+				assets_count
+				storage_bytes
+				conversations_count
+				active_keys_count
+			}
+		}
+	}
+	activeTotals: sub_account_overview_aggregate(where: {disabled_at:{_is_null:true}}) {
+		aggregate {
+			count
+		}
+	}
+}
+`
+
+func SubAccountsOverview(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	where *Sub_account_overview_bool_exp,
+	order_by []Sub_account_overview_order_by,
+	limit int,
+	offset int,
+) (data_ *SubAccountsOverviewResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "SubAccountsOverview",
+		Query:  SubAccountsOverview_Operation,
+		Variables: &__SubAccountsOverviewInput{
+			Where:    where,
+			Order_by: order_by,
+			Limit:    limit,
+			Offset:   offset,
+		},
+	}
+
+	data_ = &SubAccountsOverviewResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
 // The mutation executed by SubmitVerificationCode.
 const SubmitVerificationCode_Operation = `
 mutation SubmitVerificationCode ($flowId: String!, $code: String!, $csrf_token: String!) {
@@ -22989,6 +26308,46 @@ func SubmitVerificationCode(
 	}
 
 	data_ = &SubmitVerificationCodeResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by TransferSubAccountCredits.
+const TransferSubAccountCredits_Operation = `
+mutation TransferSubAccountCredits ($sub_account_id: uuid!, $amount_mc: bigint!, $idempotency_key: String!) {
+	transfer_sub_account_credits(sub_account_id: $sub_account_id, amount_mc: $amount_mc, idempotency_key: $idempotency_key) {
+		success
+		sub_balance_mc
+		parent_balance_mc
+	}
+}
+`
+
+func TransferSubAccountCredits(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	amount_mc int64,
+	idempotency_key string,
+) (data_ *TransferSubAccountCreditsResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "TransferSubAccountCredits",
+		Query:  TransferSubAccountCredits_Operation,
+		Variables: &__TransferSubAccountCreditsInput{
+			Sub_account_id:  sub_account_id,
+			Amount_mc:       amount_mc,
+			Idempotency_key: idempotency_key,
+		},
+	}
+
+	data_ = &TransferSubAccountCreditsResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
@@ -23121,6 +26480,52 @@ func UpdateStyleKit(
 	}
 
 	data_ = &UpdateStyleKitResponse{}
+	resp_ := &graphql.Response{Data: data_}
+
+	err_ = client_.MakeRequest(
+		ctx_,
+		req_,
+		resp_,
+	)
+
+	return data_, err_
+}
+
+// The mutation executed by UpdateSubAccount.
+const UpdateSubAccount_Operation = `
+mutation UpdateSubAccount ($sub_account_id: uuid!, $name: String, $storage_limit_bytes: bigint, $clear_storage_limit: Boolean, $disabled: Boolean) {
+	update_sub_account(sub_account_id: $sub_account_id, name: $name, storage_limit_bytes: $storage_limit_bytes, clear_storage_limit: $clear_storage_limit, disabled: $disabled) {
+		success
+		id
+		name
+		sub_storage_limit_bytes
+		disabled_at
+	}
+}
+`
+
+func UpdateSubAccount(
+	ctx_ context.Context,
+	client_ graphql.Client,
+	sub_account_id string,
+	name *string,
+	storage_limit_bytes *int64,
+	clear_storage_limit *bool,
+	disabled *bool,
+) (data_ *UpdateSubAccountResponse, err_ error) {
+	req_ := &graphql.Request{
+		OpName: "UpdateSubAccount",
+		Query:  UpdateSubAccount_Operation,
+		Variables: &__UpdateSubAccountInput{
+			Sub_account_id:      sub_account_id,
+			Name:                name,
+			Storage_limit_bytes: storage_limit_bytes,
+			Clear_storage_limit: clear_storage_limit,
+			Disabled:            disabled,
+		},
+	}
+
+	data_ = &UpdateSubAccountResponse{}
 	resp_ := &graphql.Response{Data: data_}
 
 	err_ = client_.MakeRequest(
